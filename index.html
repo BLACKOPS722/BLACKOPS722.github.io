@@ -1,20 +1,15 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <script src="https://quge5.com/88/tag.min.js" data-zone="320657" async data-cfasync="false"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RACCOURCIS — Téléchargement officiel (Windows &amp; Android) · ALFRED JOHNNY</title>
+  <title>RACCOURCIS — Windows &amp; Android · ALFRED JOHNNY</title>
   <meta
     name="description"
-    content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Créez un projet, choisissez votre langage, codez 2× plus vite."
+    content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Disponible en Français, English, العربية et Hausa."
   />
   <meta name="author" content="ALFRED JOHNNY" />
-  <meta property="og:title" content="RACCOURCIS — Studio de programmation par ALFRED JOHNNY" />
-  <meta
-    property="og:description"
-    content="Créez un projet, choisissez votre langage, codez 2× plus vite. Disponible sur Windows (.exe) et Android (.apk)."
-  />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 
   <style>
@@ -27,7 +22,6 @@
       --muted: #94a3b8;
       --accent: #6366f1;
       --cyan: #38bdf8;
-      --green: #22c55e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,7 +47,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
       gap: 12px;
       flex-wrap: wrap;
@@ -84,6 +78,38 @@
       color: var(--muted);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
     .version-pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -96,7 +122,7 @@
 
     .hero {
       text-align: center;
-      padding: 52px 0 34px;
+      padding: 48px 0 30px;
       max-width: 760px;
       margin: 0 auto;
     }
@@ -104,7 +130,7 @@
     .hero h1 {
       font-size: clamp(1.9rem, 4.2vw, 3rem);
       font-weight: 900;
-      line-height: 1.14;
+      line-height: 1.16;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
@@ -137,6 +163,7 @@
       flex-direction: column;
       gap: 12px;
       transition: border-color 0.16s, transform 0.16s;
+      text-align: start;
     }
 
     .dl-card:hover {
@@ -205,40 +232,11 @@
 
     .btn-secondary:hover { border-color: var(--cyan); }
 
-    /* Ad Banner Slot on Main Page */
-    .ad-slot {
-      margin: 30px 0;
-      min-height: 100px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px dashed rgba(148, 163, 184, 0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      gap: 4px;
-    }
-
-    .ad-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #64748b;
-    }
-
-    .ad-placeholder-text {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 32px;
     }
 
     .feat {
@@ -273,7 +271,7 @@
       letter-spacing: 0.06em;
     }
 
-    /* Pre-download Sponsor / Ad Interstitial Modal */
+    /* Pre-download Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -285,13 +283,11 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
 
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: 20px;
@@ -321,10 +317,10 @@
     }
 
     .interstitial-ad-box {
-      min-height: 220px;
+      min-height: 170px;
       border-radius: 14px;
       background: #0b1120;
-      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -332,6 +328,14 @@
       padding: 18px;
       text-align: center;
       gap: 8px;
+    }
+
+    .ad-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
     }
 
     .progress-bar {
@@ -367,43 +371,55 @@
         <img src="./icon.svg" alt="Logo RACCOURCIS" />
         <div>
           <div class="brand-name">RACCOURCIS</div>
-          <div class="brand-author">par ALFRED JOHNNY</div>
+          <div class="brand-author" data-i18n="author">par ALFRED JOHNNY</div>
         </div>
       </a>
-      <span id="version-badge" class="version-pill">Dernière version : chargement...</span>
+
+      <div class="header-right">
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="ha">Hausa</button>
+        </div>
+        <span id="version-badge" class="version-pill">v1.1.0</span>
+      </div>
     </header>
 
     <section class="hero">
-      <h1>Créez un projet, choisissez votre langage, <span>codez 2× plus vite.</span></h1>
-      <p>
+      <h1>
+        <span-plain data-i18n="heroStart">Créez un projet, choisissez votre langage,</span-plain>
+        <span data-i18n="heroHighlight">codez 2× plus vite.</span>
+      </h1>
+      <p data-i18n="heroSub">
         Studio de développement guidé par formulaires contextuels pour Windows et Android.
-        Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur de syntaxe.
+        Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur.
       </p>
 
       <div class="download-grid">
         <article class="dl-card featured">
-          <span class="dl-tag">Windows · Recommandé</span>
-          <h2>Installateur Windows (.exe)</h2>
-          <p>Installation complète en français avec raccourci Bureau et mises à jour automatiques.</p>
-          <button type="button" class="btn btn-primary" data-target="winSetup">
+          <span class="dl-tag" data-i18n="winTag">Windows · Recommandé</span>
+          <h2 data-i18n="winTitle">Installateur Windows (.exe)</h2>
+          <p data-i18n="winDesc">Installation complète avec raccourci Bureau et mises à jour automatiques.</p>
+          <button type="button" class="btn btn-primary" data-target="winSetup" data-i18n="winBtn">
             Télécharger Windows Setup
           </button>
         </article>
 
         <article class="dl-card featured">
-          <span class="dl-tag">Android Mobile</span>
-          <h2>Application Android (.apk)</h2>
-          <p>Version officielle signée avec interface tactile et constructeurs en tiroir.</p>
-          <button type="button" class="btn btn-primary" data-target="androidApk">
+          <span class="dl-tag" data-i18n="apkTag">Android Mobile</span>
+          <h2 data-i18n="apkTitle">Application Android (.apk)</h2>
+          <p data-i18n="apkDesc">Version officielle signée avec interface tactile et constructeurs en tiroir.</p>
+          <button type="button" class="btn btn-primary" data-target="androidApk" data-i18n="apkBtn">
             Télécharger APK Android
           </button>
         </article>
 
         <article class="dl-card">
-          <span class="dl-tag">Windows · Sans installation</span>
-          <h2>Version Portable (.exe)</h2>
-          <p>Un seul fichier autonome prêt à lancer immédiatement depuis un dossier ou une clé USB.</p>
-          <button type="button" class="btn btn-secondary" data-target="winPortable">
+          <span class="dl-tag" data-i18n="portTag">Windows · Sans installation</span>
+          <h2 data-i18n="portTitle">Version Portable (.exe)</h2>
+          <p data-i18n="portDesc">Un seul fichier autonome prêt à lancer immédiatement.</p>
+          <button type="button" class="btn btn-secondary" data-target="winPortable" data-i18n="portBtn">
             Télécharger Portable
           </button>
         </article>
@@ -412,34 +428,34 @@
 
     <section class="features">
       <div class="feat">
-        <h3>Constructeurs par formulaires</h3>
-        <p>Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez uniquement vos options.</p>
+        <h3 data-i18n="f1Title">Constructeurs par formulaires</h3>
+        <p data-i18n="f1Desc">Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez vos options.</p>
       </div>
       <div class="feat">
-        <h3>Projets &amp; fichiers réels</h3>
-        <p>Votre dossier et vos fichiers sont créés automatiquement avec sauvegarde en direct.</p>
+        <h3 data-i18n="f2Title">Français, EN, العربية, Hausa</h3>
+        <p data-i18n="f2Desc">Interface disponible en 4 langues directement dans l'application.</p>
       </div>
       <div class="feat">
-        <h3>Aperçu en direct</h3>
-        <p>Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue Desktop et Mobile.</p>
+        <h3 data-i18n="f3Title">Aperçu en direct</h3>
+        <p data-i18n="f3Desc">Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue PC et Mobile.</p>
       </div>
       <div class="feat">
-        <h3>Mises à jour intégrées</h3>
-        <p>Vérification automatique des nouvelles versions tout en conservant vos projets.</p>
+        <h3 data-i18n="f4Title">Mises à jour intégrées</h3>
+        <p data-i18n="f4Desc">Vérification automatique des nouvelles versions tout en conservant vos projets.</p>
       </div>
     </section>
 
     <footer>
-      <p>© 2026 <strong>ALFRED JOHNNY</strong> — RACCOURCIS. Tous droits réservés.</p>
+      <p>© 2026 <strong>ALFRED JOHNNY</strong> — RACCOURCIS</p>
     </footer>
   </div>
 
-  <!-- FENÊTRE PUB AVANT TÉLÉCHARGEMENT (5 SECONDES) -->
+  <!-- FENÊTRE DE PRÉPARATION DE TÉLÉCHARGEMENT (5 SECONDES) -->
   <div id="ad-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h2 id="modal-title" style="font-size: 1.05rem;">Préparation de votre téléchargement</h2>
+          <h2 id="modal-title" style="font-size: 1.05rem;" data-i18n="modalTitle">Préparation de votre téléchargement</h2>
           <p id="modal-file" style="font-size: 0.78rem; color: var(--muted);"></p>
         </div>
         <button type="button" id="close-modal" class="close-btn" aria-label="Fermer">✕</button>
@@ -447,10 +463,10 @@
 
       <div class="interstitial-ad-box" id="ad-slot-interstitial">
         <span class="ad-label">RACCOURCIS · ALFRED JOHNNY</span>
-        <strong style="font-size: 0.98rem; color: #e2e8f0;">
+        <strong style="font-size: 0.98rem; color: #e2e8f0;" data-i18n="modalThanks">
           Merci d'utiliser RACCOURCIS — 100 % gratuit
         </strong>
-        <span style="font-size: 0.82rem; color: var(--muted); max-width: 390px;">
+        <span style="font-size: 0.82rem; color: var(--muted); max-width: 390px;" data-i18n="modalWaitDesc">
           Votre fichier officiel vérifié va se télécharger automatiquement dans quelques secondes.
         </span>
       </div>
@@ -460,8 +476,8 @@
       </div>
 
       <div class="countdown-row">
-        <span id="countdown-text">Démarrage automatique dans 5 secondes...</span>
-        <a id="manual-dl-btn" class="btn btn-primary" href="#" style="display: none; height: 36px; font-size: 0.82rem;">
+        <span id="countdown-text"></span>
+        <a id="manual-dl-btn" class="btn btn-primary" href="#" style="display: none; height: 36px; font-size: 0.82rem;" data-i18n="manualDl">
           Lancer le téléchargement
         </a>
       </div>
@@ -472,13 +488,164 @@
     const REPO = 'BLACKOPS722/raccourcis';
     const WAIT_SECONDS = 5;
 
+    const I18N = {
+      fr: {
+        dir: 'ltr',
+        author: 'par ALFRED JOHNNY',
+        heroStart: 'Créez un projet, choisissez votre langage,',
+        heroHighlight: 'codez 2× plus vite.',
+        heroSub: 'Studio de développement guidé par formulaires contextuels pour Windows et Android. Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur.',
+        winTag: 'Windows · Recommandé',
+        winTitle: 'Installateur Windows (.exe)',
+        winDesc: 'Installation complète avec raccourci Bureau et mises à jour automatiques.',
+        winBtn: 'Télécharger Windows Setup',
+        apkTag: 'Android Mobile',
+        apkTitle: 'Application Android (.apk)',
+        apkDesc: 'Version officielle signée avec interface tactile et constructeurs en tiroir.',
+        apkBtn: 'Télécharger APK Android',
+        portTag: 'Windows · Sans installation',
+        portTitle: 'Version Portable (.exe)',
+        portDesc: 'Un seul fichier autonome prêt à lancer immédiatement.',
+        portBtn: 'Télécharger Portable',
+        f1Title: 'Constructeurs par formulaires',
+        f1Desc: 'Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez vos options.',
+        f2Title: 'Français, EN, العربية, Hausa',
+        f2Desc: 'Interface disponible en 4 langues directement dans l’application.',
+        f3Title: 'Aperçu en direct',
+        f3Desc: 'Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue PC et Mobile.',
+        f4Title: 'Mises à jour intégrées',
+        f4Desc: 'Vérification automatique des nouvelles versions tout en conservant vos projets.',
+        modalTitle: 'Préparation de votre téléchargement',
+        modalThanks: 'Merci d’utiliser RACCOURCIS — 100 % gratuit',
+        modalWaitDesc: 'Votre fichier officiel vérifié va se télécharger automatiquement dans quelques secondes.',
+        manualDl: 'Lancer le téléchargement',
+        countdown: (s) => `Démarrage automatique dans ${s} seconde${s > 1 ? 's' : ''}...`,
+        ready: 'Téléchargement prêt !',
+      },
+      en: {
+        dir: 'ltr',
+        author: 'by ALFRED JOHNNY',
+        heroStart: 'Create a project, pick your language,',
+        heroHighlight: 'code 2× faster.',
+        heroSub: 'Contextual form-guided coding studio for Windows and Android. Build clean HTML, CSS, JavaScript, Python, PHP and SQL structures without syntax errors.',
+        winTag: 'Windows · Recommended',
+        winTitle: 'Windows Installer (.exe)',
+        winDesc: 'Full installer with Desktop shortcut and automatic updates.',
+        winBtn: 'Download Windows Setup',
+        apkTag: 'Android Mobile',
+        apkTitle: 'Android App (.apk)',
+        apkDesc: 'Officially signed mobile app with touch-friendly drawer builders.',
+        apkBtn: 'Download Android APK',
+        portTag: 'Windows · No install',
+        portTitle: 'Portable Version (.exe)',
+        portDesc: 'Single standalone executable ready to launch right away.',
+        portBtn: 'Download Portable',
+        f1Title: 'Form-Guided Builders',
+        f1Desc: 'Trigger HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID or CLICK and check your options.',
+        f2Title: 'FR, English, العربية, Hausa',
+        f2Desc: 'Full 4-language interface built right into the app.',
+        f3Title: 'Live Preview',
+        f3Desc: 'Preview your HTML, CSS and JavaScript project in Desktop & Mobile views.',
+        f4Title: 'Built-in Updates',
+        f4Desc: 'Automatic update checks while preserving all your projects.',
+        modalTitle: 'Preparing your download',
+        modalThanks: 'Thank you for using RACCOURCIS — 100% free',
+        modalWaitDesc: 'Your official verified file will begin downloading automatically in a few seconds.',
+        manualDl: 'Start download',
+        countdown: (s) => `Starting automatically in ${s} second${s > 1 ? 's' : ''}...`,
+        ready: 'Download ready!',
+      },
+      ar: {
+        dir: 'rtl',
+        author: 'من تطوير ALFRED JOHNNY',
+        heroStart: 'أنشئ مشروعك، اختر لغتك،',
+        heroHighlight: 'وبرمج بسرعة مضاعفة ×2.',
+        heroSub: 'استوديو برمجة بالنماذج التفاعلية لنظام Windows و Android. أنشئ هياكل HTML و CSS و JavaScript و Python و PHP و SQL بدون أخطاء.',
+        winTag: 'Windows · موصى به',
+        winTitle: 'مثبّت ويندوز (.exe)',
+        winDesc: 'تثبيت كامل مع اختصار على سطح المكتب وتحديثات تلقائية.',
+        winBtn: 'تنزيل نسخة Windows',
+        apkTag: 'هواتف Android',
+        apkTitle: 'تطبيق أندرويد (.apk)',
+        apkDesc: 'إصدار رسمي موقّع بواجهة لمسية مريحة.',
+        apkBtn: 'تنزيل APK للأندرويد',
+        portTag: 'Windows · بدون تثبيت',
+        portTitle: 'نسخة محمولة (.exe)',
+        portDesc: 'ملف واحد جاهز للتشغيل الفوري دون تثبيت.',
+        portBtn: 'تنزيل النسخة المحمولة',
+        f1Title: 'مكوّنات بنماذج تفاعلية',
+        f1Desc: 'اختر HEAD أو BODY أو NAV أو FORM أو TABLE أو CARD أو FLEX أو GRID واضبط خياراتك بنقرة.',
+        f2Title: 'العربية، الفرنسية، الإنجليزية والهوسا',
+        f2Desc: 'واجهة تدعم 4 لغات بالكامل داخل التطبيق.',
+        f3Title: 'معاينة مباشرة',
+        f3Desc: 'شاهد نتيجة مشروعك HTML و CSS و JS مباشرة على الكمبيوتر والهاتف.',
+        f4Title: 'تحديثات تلقائية',
+        f4Desc: 'فحص تلقائي للتحديثات الجديدة مع الحفاظ الكامل على مشاريعك.',
+        modalTitle: 'جارٍ تجهيز التنزيل',
+        modalThanks: 'شكراً لاستخدامك RACCOURCIS — مجاني 100%',
+        modalWaitDesc: 'سيبدأ تنزيل الملف الرسمي تلقائياً خلال ثوانٍ قليلة.',
+        manualDl: 'بدء التنزيل',
+        countdown: (s) => `يبدأ التنزيل تلقائياً خلال ${s} ثوانٍ...`,
+        ready: 'التنزيل جاهز!',
+      },
+      ha: {
+        dir: 'ltr',
+        author: 'daga ALFRED JOHNNY',
+        heroStart: 'Kirkiri aiki, zabi yarenka,',
+        heroHighlight: 'yi code sau 2 da sauri.',
+        heroSub: 'Dakin kirkirar code ta hanyar fom don Windows da Android. Gina HTML, CSS, JavaScript, Python, PHP da SQL ba tare da kuskure ba.',
+        winTag: 'Windows · An ba da shawara',
+        winTitle: 'Windows Setup (.exe)',
+        winDesc: 'Cikakken shigarwa tare da alamar tebur da sabuntawa kai tsaye.',
+        winBtn: 'Sauke Windows Setup',
+        apkTag: 'Wayar Android',
+        apkTitle: 'Manhajar Android (.apk)',
+        apkDesc: 'Manhajar waya ta hukuma mai saukin amfani da hannu.',
+        apkBtn: 'Sauke Android APK',
+        portTag: 'Windows · Ba tare da shigarwa ba',
+        portTitle: 'Sigar Portable (.exe)',
+        portDesc: 'Fayil daya tilo wanda ake budewa kai tsaye.',
+        portBtn: 'Sauke Portable',
+        f1Title: 'Gina Code da Fom',
+        f1Desc: 'Zabi HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ko CLICK sannan ka zabi abubuwan da kake so.',
+        f2Title: 'Hausa, FR, EN & العربية',
+        f2Desc: 'Yaruka 4 a shirye cikin manhajar.',
+        f3Title: 'Dubawa Kai Tsaye',
+        f3Desc: 'Duba yadda shafinka na HTML, CSS da JS yake aiki nan take.',
+        f4Title: 'Sabuntawa Kai Tsaye',
+        f4Desc: 'Yana duba sabon salo kai tsaye ba tare da rasa ayyukanka ba.',
+        modalTitle: 'Ana shirya saukewarka',
+        modalThanks: 'Mun gode da amfani da RACCOURCIS — Kyauta 100%',
+        modalWaitDesc: 'Fayil dinka na hukuma zai fara sauka kai tsaye bayan yan dakiku.',
+        manualDl: 'Fara saukewa',
+        countdown: (s) => `Zai fara kai tsaye bayan dakika ${s}...`,
+        ready: 'A shirye yake!',
+      },
+    };
+
+    let currentLang = 'fr';
+    let latestVersion = 'v1.1.0';
+    let countdownTimer = null;
     let downloadUrls = {
       winSetup: `https://github.com/${REPO}/releases/latest`,
       winPortable: `https://github.com/${REPO}/releases/latest`,
       androidApk: `https://github.com/${REPO}/releases/latest`,
     };
-    let latestVersion = 'v1.0.2';
-    let countdownTimer = null;
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : 'fr';
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+      });
+      try { localStorage.setItem('raccourcis.site.lang', currentLang); } catch {}
+    }
 
     async function loadLatestRelease() {
       const badge = document.getElementById('version-badge');
@@ -487,7 +654,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         latestVersion = data.tag_name || latestVersion;
-        badge.textContent = `Version officielle ${latestVersion}`;
+        badge.textContent = latestVersion;
 
         const assets = data.assets || [];
         const setup = assets.find((a) => a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.exe'));
@@ -498,11 +665,12 @@
         if (portable) downloadUrls.winPortable = portable.browser_download_url;
         if (apk) downloadUrls.androidApk = apk.browser_download_url;
       } catch {
-        badge.textContent = `Version officielle ${latestVersion}`;
+        badge.textContent = latestVersion;
       }
     }
 
     function openDownloadWithAd(targetKey) {
+      const dict = I18N[currentLang];
       const url = downloadUrls[targetKey];
       const labels = {
         winSetup: `RACCOURCIS Setup (${latestVersion}) — Windows`,
@@ -524,7 +692,7 @@
 
       clearInterval(countdownTimer);
       let remaining = WAIT_SECONDS;
-      textEl.textContent = `Démarrage automatique dans ${remaining} secondes...`;
+      textEl.textContent = dict.countdown(remaining);
 
       countdownTimer = setInterval(() => {
         remaining -= 1;
@@ -532,10 +700,10 @@
         barEl.style.width = pct + '%';
 
         if (remaining > 0) {
-          textEl.textContent = `Démarrage automatique dans ${remaining} seconde${remaining > 1 ? 's' : ''}...`;
+          textEl.textContent = dict.countdown(remaining);
         } else {
           clearInterval(countdownTimer);
-          textEl.textContent = 'Téléchargement prêt !';
+          textEl.textContent = dict.ready;
           manualBtn.style.display = 'inline-flex';
           window.location.href = url;
         }
@@ -547,15 +715,21 @@
       document.getElementById('ad-modal').classList.remove('open');
     }
 
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
     document.querySelectorAll('[data-target]').forEach((btn) => {
       btn.addEventListener('click', () => openDownloadWithAd(btn.getAttribute('data-target')));
     });
-
     document.getElementById('close-modal').addEventListener('click', closeAdModal);
     document.getElementById('ad-modal').addEventListener('click', (e) => {
       if (e.target.id === 'ad-modal') closeAdModal();
     });
 
+    const saved = (() => { try { return localStorage.getItem('raccourcis.site.lang'); } catch { return null; } })();
+    const browserLang = (navigator.language || 'fr').toLowerCase();
+    const initialLang = saved || (browserLang.startsWith('ar') ? 'ar' : browserLang.startsWith('ha') ? 'ha' : browserLang.startsWith('en') ? 'en' : 'fr');
+    applyLang(initialLang);
     loadLatestRelease();
   </script>
 </body>
