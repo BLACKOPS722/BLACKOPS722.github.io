@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RACCOURCIS — Téléchargement officiel (Windows &amp; Android) · ALFRED JOHNNY</title>
+  <meta
+    name="description"
+    content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Créez un projet, choisissez votre langage, codez 2× plus vite."
+  />
+  <meta name="author" content="ALFRED JOHNNY" />
+  <meta property="og:title" content="RACCOURCIS — Studio de programmation par ALFRED JOHNNY" />
+  <meta
+    property="og:description"
+    content="Créez un projet, choisissez votre langage, codez 2× plus vite. Disponible sur Windows (.exe) et Android (.apk)."
+  />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+  <!--
+    =========================================================================
+    ESPACE SCRIPT PUBLICITAIRE (Google AdSense / Adsterra / Monetag)
+    Collez votre balise <script> publicitaire globale ci-dessous dès que
+    votre compte publicitaire est actif :
+    =========================================================================
+  -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    :root {
+      --bg: #080c18;
+      --surface: #0f1629;
+      --panel: #141e36;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-author {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .version-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.42);
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 0 34px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s, transform 0.16s;
+    }
+
+    .dl-card:hover {
+      border-color: rgba(99, 102, 241, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .dl-card.featured {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface));
+    }
+
+    .dl-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+    }
+
+    .dl-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .dl-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-secondary {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { border-color: var(--cyan); }
+
+    /* Ad Banner Slot on Main Page */
+    .ad-slot {
+      margin: 30px 0;
+      min-height: 100px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .ad-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+    }
+
+    .ad-placeholder-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .feat h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--cyan);
+    }
+
+    .feat p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+
+    /* Pre-download Sponsor / Ad Interstitial Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .interstitial-ad-box {
+      min-height: 220px;
+      border-radius: 14px;
+      background: #0b1120;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      transition: width 0.25s linear;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="Logo RACCOURCIS" />
+        <div>
+          <div class="brand-name">RACCOURCIS</div>
+          <div class="brand-author">par ALFRED JOHNNY</div>
+        </div>
+      </a>
+      <span id="version-badge" class="version-pill">Dernière version : chargement...</span>
+    </header>
+
+    <section class="hero">
+      <h1>Créez un projet, choisissez votre langage, <span>codez 2× plus vite.</span></h1>
+      <p>
+        Studio de développement guidé par formulaires contextuels pour Windows et Android.
+        Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur de syntaxe.
+      </p>
+
+      <div class="download-grid">
+        <article class="dl-card featured">
+          <span class="dl-tag">Windows · Recommandé</span>
+          <h2>Installateur Windows (.exe)</h2>
+          <p>Installation complète en français avec raccourci Bureau et mises à jour automatiques.</p>
+          <button type="button" class="btn btn-primary" data-target="winSetup">
+            Télécharger Windows Setup
+          </button>
+        </article>
+
+        <article class="dl-card featured">
+          <span class="dl-tag">Android Mobile</span>
+          <h2>Application Android (.apk)</h2>
+          <p>Version officielle signée avec interface tactile et constructeurs en tiroir.</p>
+          <button type="button" class="btn btn-primary" data-target="androidApk">
+            Télécharger APK Android
+          </button>
+        </article>
+
+        <article class="dl-card">
+          <span class="dl-tag">Windows · Sans installation</span>
+          <h2>Version Portable (.exe)</h2>
+          <p>Un seul fichier autonome prêt à lancer immédiatement depuis un dossier ou une clé USB.</p>
+          <button type="button" class="btn btn-secondary" data-target="winPortable">
+            Télécharger Portable
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESPACE PUB #1 : BANNIÈRE PRINCIPALE (728x90 / Responsive) -->
+    <section class="ad-slot" id="ad-slot-banner" aria-label="Espace sponsorisé">
+      <span class="ad-label">Sponsor</span>
+      <!-- Collez ici votre bloc <ins class="adsbygoogle"> ou bannière Adsterra / Monetag -->
+      <p class="ad-placeholder-text">
+        Espace publicitaire principal — soutenez le développement gratuit de RACCOURCIS.
+      </p>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <h3>Constructeurs par formulaires</h3>
+        <p>Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez uniquement vos options.</p>
+      </div>
+      <div class="feat">
+        <h3>Projets &amp; fichiers réels</h3>
+        <p>Votre dossier et vos fichiers sont créés automatiquement avec sauvegarde en direct.</p>
+      </div>
+      <div class="feat">
+        <h3>Aperçu en direct</h3>
+        <p>Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue Desktop et Mobile.</p>
+      </div>
+      <div class="feat">
+        <h3>Mises à jour intégrées</h3>
+        <p>Vérification automatique des nouvelles versions tout en conservant vos projets.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 <strong>ALFRED JOHNNY</strong> — RACCOURCIS. Tous droits réservés.</p>
+    </footer>
+  </div>
+
+  <!-- FENÊTRE PUB AVANT TÉLÉCHARGEMENT (5 SECONDES) -->
+  <div id="ad-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="font-size: 1.05rem;">Préparation de votre téléchargement</h2>
+          <p id="modal-file" style="font-size: 0.78rem; color: var(--muted);"></p>
+        </div>
+        <button type="button" id="close-modal" class="close-btn" aria-label="Fermer">✕</button>
+      </div>
+
+      <!-- ESPACE PUB #2 : INTERSTITIEL AVANT TÉLÉCHARGEMENT (336x280 / Responsive) -->
+      <div class="interstitial-ad-box" id="ad-slot-interstitial">
+        <span class="ad-label">Publicité</span>
+        <!-- Collez ici votre code publicitaire (AdSense / Adsterra / Monetag / Bannière partenaire) -->
+        <strong style="font-size: 0.96rem; color: #e2e8f0;">
+          Merci d'utiliser RACCOURCIS — 100 % gratuit
+        </strong>
+        <span style="font-size: 0.8rem; color: var(--muted); max-width: 380px;">
+          Emplacement publicitaire prêt pour votre régie (AdSense, Adsterra, Monetag ou sponsor personnel).
+        </span>
+      </div>
+
+      <div class="progress-bar">
+        <div id="dl-progress" class="progress-fill"></div>
+      </div>
+
+      <div class="countdown-row">
+        <span id="countdown-text">Démarrage automatique dans 5 secondes...</span>
+        <a id="manual-dl-btn" class="btn btn-primary" href="#" style="display: none; height: 36px; font-size: 0.82rem;">
+          Lancer le téléchargement
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'BLACKOPS722/raccourcis';
+    const WAIT_SECONDS = 5;
+
+    let downloadUrls = {
+      winSetup: `https://github.com/${REPO}/releases/latest`,
+      winPortable: `https://github.com/${REPO}/releases/latest`,
+      androidApk: `https://github.com/${REPO}/releases/latest`,
+    };
+    let latestVersion = 'v1.0.2';
+    let countdownTimer = null;
+
+    async function loadLatestRelease() {
+      const badge = document.getElementById('version-badge');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        latestVersion = data.tag_name || latestVersion;
+        badge.textContent = `Version officielle ${latestVersion}`;
+
+        const assets = data.assets || [];
+        const setup = assets.find((a) => a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.exe'));
+        const portable = assets.find((a) => !a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.exe'));
+        const apk = assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
+
+        if (setup) downloadUrls.winSetup = setup.browser_download_url;
+        if (portable) downloadUrls.winPortable = portable.browser_download_url;
+        if (apk) downloadUrls.androidApk = apk.browser_download_url;
+      } catch {
+        badge.textContent = `Version officielle ${latestVersion}`;
+      }
+    }
+
+    function openDownloadWithAd(targetKey) {
+      const url = downloadUrls[targetKey];
+      const labels = {
+        winSetup: `RACCOURCIS Setup (${latestVersion}) — Windows`,
+        winPortable: `RACCOURCIS Portable (${latestVersion}) — Windows`,
+        androidApk: `RACCOURCIS (${latestVersion}) — Android APK`,
+      };
+
+      const modal = document.getElementById('ad-modal');
+      const fileEl = document.getElementById('modal-file');
+      const textEl = document.getElementById('countdown-text');
+      const barEl = document.getElementById('dl-progress');
+      const manualBtn = document.getElementById('manual-dl-btn');
+
+      fileEl.textContent = labels[targetKey] || 'RACCOURCIS';
+      manualBtn.href = url;
+      manualBtn.style.display = 'none';
+      barEl.style.width = '0%';
+      modal.classList.add('open');
+
+      clearInterval(countdownTimer);
+      let remaining = WAIT_SECONDS;
+      textEl.textContent = `Démarrage automatique dans ${remaining} secondes...`;
+
+      countdownTimer = setInterval(() => {
+        remaining -= 1;
+        const pct = Math.min(100, Math.round(((WAIT_SECONDS - remaining) / WAIT_SECONDS) * 100));
+        barEl.style.width = pct + '%';
+
+        if (remaining > 0) {
+          textEl.textContent = `Démarrage automatique dans ${remaining} seconde${remaining > 1 ? 's' : ''}...`;
+        } else {
+          clearInterval(countdownTimer);
+          textEl.textContent = 'Téléchargement prêt !';
+          manualBtn.style.display = 'inline-flex';
+          window.location.href = url;
+        }
+      }, 1000);
+    }
+
+    function closeAdModal() {
+      clearInterval(countdownTimer);
+      document.getElementById('ad-modal').classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-target]').forEach((btn) => {
+      btn.addEventListener('click', () => openDownloadWithAd(btn.getAttribute('data-target')));
+    });
+
+    document.getElementById('close-modal').addEventListener('click', closeAdModal);
+    document.getElementById('ad-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'ad-modal') closeAdModal();
+    });
+
+    loadLatestRelease();
+  </script>
+</body>
+</html>
