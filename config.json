@@ -1,9 +1,13 @@
 {
   "mode": "free",
+  "minVersion": "1.0.0",
+  "offlineGraceDays": 7,
   "platforms": ["all"],
   "price": "2 500 FCFA / mois",
   "paymentUrl": "https://blackops722.github.io/",
+  "updateUrl": "https://blackops722.github.io/",
   "contact": "ALFRED JOHNNY",
+  "blockedDevices": [],
   "messages": {
     "fr": {
       "title": "Abonnement RACCOURCIS requis",
