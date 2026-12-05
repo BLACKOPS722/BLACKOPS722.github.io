@@ -7,47 +7,168 @@
   <title>RACCOURCIS — Windows &amp; Android · ALFRED JOHNNY</title>
   <meta
     name="description"
-    content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Disponible en Français, English, العربية et Hausa."
+    content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Studio de code guidé 2× plus vite en Français, English, العربية et Hausa."
   />
   <meta name="author" content="ALFRED JOHNNY" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 
   <style>
     :root {
-      --bg: #080c18;
-      --surface: #0f1629;
-      --panel: #141e36;
+      --bg: #070b16;
+      --surface: #0e1629;
+      --panel: #131e36;
+      --code-bg: #050914;
       --border: rgba(148, 163, 184, 0.18);
+      --border-glow: rgba(56, 189, 248, 0.45);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #6366f1;
       --cyan: #38bdf8;
+      --violet: #a855f7;
+      --success: #22c55e;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 36%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated cyber-grid + ambient glowing orbs */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      top: 120px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    /* Live Remote Announcement Banner */
+    .site-announcement {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.26));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+
+    .site-announcement.visible { display: flex; }
+    .site-announcement.type-promo {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.22));
+      border-bottom-color: rgba(16, 185, 129, 0.4);
+    }
+    .site-announcement.type-warning {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(239, 68, 68, 0.22));
+      border-bottom-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .ann-badge {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ann-marquee {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ann-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerMove 22s linear infinite;
+    }
+
+    .site-announcement:hover .ann-track { animation-play-state: paused; }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .ann-cta {
+      flex-shrink: 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #06101f;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 22px 18px 72px;
     }
 
+    /* Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 22px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
       gap: 12px;
       flex-wrap: wrap;
@@ -61,21 +182,37 @@
       color: inherit;
     }
 
-    .brand img {
-      width: 42px;
-      height: 42px;
+    .brand-logo-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      animation: logoGlow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoGlow {
+      0% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.28); }
+      100% { box-shadow: 0 0 28px rgba(99, 102, 241, 0.55); }
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: block;
     }
 
     .brand-name {
-      font-size: 1.15rem;
       font-weight: 900;
+      font-size: 1.18rem;
       letter-spacing: 0.08em;
     }
 
     .brand-author {
       font-size: 0.76rem;
-      color: var(--muted);
+      color: var(--cyan);
+      font-weight: 700;
     }
 
     .header-right {
@@ -85,144 +222,396 @@
       flex-wrap: wrap;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-inline-end: 6px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.16s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
     .lang-bar {
       display: inline-flex;
+      gap: 4px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
     }
 
     .lang-btn {
-      padding: 5px 10px;
-      border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: all 0.16s;
     }
 
     .lang-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #ffffff;
     }
 
     .version-pill {
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid rgba(99, 102, 241, 0.42);
-      color: #c7d2fe;
-      font-size: 0.8rem;
-      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
     }
 
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 48px 0 30px;
-      max-width: 760px;
+      padding: 46px 0 32px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      color: #c7d2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+      animation: pingDot 1.8s infinite;
+    }
+
+    @keyframes pingDot {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
     .hero h1 {
-      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-size: clamp(2rem, 4.6vw, 3.15rem);
       font-weight: 900;
-      line-height: 1.16;
-      letter-spacing: -0.02em;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       margin-bottom: 16px;
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shimmerGrad 5s linear infinite;
+    }
+
+    @keyframes shimmerGrad {
+      to { background-position: 220% center; }
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 28px;
+      font-size: 1.04rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    /* Interactive Live RACCOURCIS Studio Demo */
+    .demo-shell {
+      margin: 0 auto 44px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(10, 15, 30, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 26px 70px rgba(2, 6, 23, 0.75), 0 0 36px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+      text-align: start;
+    }
+
+    .demo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: rgba(15, 22, 41, 0.95);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .demo-dots i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .demo-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-tab {
+      border: 1px solid var(--border);
+      background: rgba(20, 30, 54, 0.7);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .demo-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.3));
+      border-color: var(--cyan);
+      color: #e0f2fe;
+    }
+
+    .demo-speed-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      min-height: 245px;
+    }
+
+    @media (max-width: 760px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+
+    .demo-builder {
+      padding: 16px;
+      background: rgba(15, 22, 41, 0.75);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-trigger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .demo-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: var(--cyan);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blinkCursor 0.85s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .demo-kbd {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.26);
+      color: #c7d2fe;
+      font-weight: 800;
+    }
+
+    .demo-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .demo-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      opacity: 0.35;
+      transform: translateX(-4px);
+      transition: all 0.35s ease;
+    }
+
+    .demo-check.on {
+      opacity: 1;
+      transform: translateX(0);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .demo-check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .demo-code-pane {
+      padding: 16px;
+      background: var(--code-bg);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.6;
+      color: #e0f2fe;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Download Cards */
+    .section-head {
+      text-align: center;
+      margin: 56px auto 26px;
+      max-width: 720px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
     .download-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
     }
 
     .dl-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color 0.16s, transform 0.16s;
+      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
       text-align: start;
+      overflow: hidden;
     }
 
     .dl-card:hover {
-      border-color: rgba(99, 102, 241, 0.6);
-      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(2, 6, 23, 0.55);
     }
 
     .dl-card.featured {
-      border-color: rgba(56, 189, 248, 0.48);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface));
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09), var(--surface));
     }
 
     .dl-tag {
       display: inline-block;
-      width: fit-content;
+      align-self: flex-start;
       font-size: 0.72rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--cyan);
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
     }
 
-    .dl-card h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
-
-    .dl-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      flex: 1;
-    }
+    .dl-card h3 { font-size: 1.15rem; font-weight: 800; }
+    .dl-card p { font-size: 0.87rem; color: var(--muted); flex: 1; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 44px;
-      padding: 0 18px;
+      padding: 13px 18px;
       border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 800;
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: filter 0.15s;
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
     }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.38);
     }
-
-    .btn-primary:hover { filter: brightness(1.1); }
 
     .btn-secondary {
       background: var(--panel);
@@ -230,119 +619,202 @@
       color: var(--text);
     }
 
-    .btn-secondary:hover { border-color: var(--cyan); }
+    /* Step-by-Step Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
 
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.55);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.34));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-card h3 { font-size: 1rem; font-weight: 800; }
+    .step-card p { font-size: 0.85rem; color: var(--muted); }
+
+    .step-code-pill {
+      margin-top: auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #7dd3fc;
+    }
+
+    /* Languages Matrix (Active + Coming Soon) */
+    .langs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+
+    .lang-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .lang-chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .lang-chip.soon {
+      opacity: 0.5;
+      filter: grayscale(0.8);
+      border-style: dashed;
+    }
+
+    .lang-chip.soon em {
+      font-style: normal;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--muted);
+    }
+
+    /* Features */
     .features {
+      margin-top: 46px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 32px;
     }
 
     .feat {
-      background: var(--surface);
+      background: rgba(15, 22, 41, 0.8);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
     }
 
-    .feat h3 {
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-      color: var(--cyan);
+    .feat h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--cyan); }
+    .feat p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
-    .feat p {
-      font-size: 0.83rem;
-      color: var(--muted);
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     footer {
-      margin-top: 54px;
-      padding-top: 20px;
+      margin-top: 62px;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    footer strong {
-      color: var(--cyan);
-      letter-spacing: 0.06em;
-    }
+    footer strong { color: var(--cyan); }
 
-    /* Pre-download Modal */
+    /* Download Countdown Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(6px);
       display: none;
       place-items: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 60;
     }
 
     .modal-backdrop.open { display: grid; }
 
     .modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: var(--surface);
-      border: 1px solid rgba(99, 102, 241, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
     .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .close-btn {
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 1rem;
-    }
-
-    .interstitial-ad-box {
-      min-height: 170px;
-      border-radius: 14px;
-      background: #0b1120;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .ad-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #64748b;
     }
 
     .progress-bar {
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: #0b1120;
+      background: var(--bg);
       overflow: hidden;
     }
 
@@ -353,7 +825,22 @@
       transition: width 0.25s linear;
     }
 
-    .countdown-row {
+    .ad-slot {
+      min-height: 108px;
+      border-radius: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      background: rgba(8, 12, 24, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .modal-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -365,10 +852,25 @@
   </style>
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- BANNIÈRE D'ANNONCE DISTANTE (pilotée par publier-annonce.bat -> config.json) -->
+  <div id="site-announcement" class="site-announcement" role="region" aria-label="Annonce RACCOURCIS">
+    <span class="ann-badge">INFO</span>
+    <div class="ann-marquee">
+      <span id="site-announcement-text" class="ann-track"></span>
+    </div>
+    <a id="site-announcement-link" class="ann-cta" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+  </div>
+
   <div class="container">
     <header>
       <a class="brand" href="./">
-        <img src="./icon.svg" alt="Logo RACCOURCIS" />
+        <div class="brand-logo-wrap">
+          <img src="./icon.svg" alt="Logo RACCOURCIS" />
+        </div>
         <div>
           <div class="brand-name">RACCOURCIS</div>
           <div class="brand-author" data-i18n="author">par ALFRED JOHNNY</div>
@@ -376,30 +878,77 @@
       </a>
 
       <div class="header-right">
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="#telecharger" data-i18n="navDownload">Télécharger</a>
+          <a href="#guide" data-i18n="navGuide">Guide</a>
+          <a href="#langages" data-i18n="navLangs">Langages</a>
+        </nav>
+
         <div class="lang-bar" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="ar">العربية</button>
           <button type="button" class="lang-btn" data-lang="ha">Hausa</button>
         </div>
-        <span id="version-badge" class="version-pill">v1.4.1</span>
+        <span id="version-badge" class="version-pill">v1.5.0</span>
       </div>
     </header>
 
     <section class="hero">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="heroBadge">Windows &amp; Android · 100 % Gratuit · 4 Langues</span>
+      </div>
       <h1>
-        <span-plain data-i18n="heroStart">Créez un projet, choisissez votre langage,</span-plain>
-        <span data-i18n="heroHighlight">codez 2× plus vite.</span>
+        <span data-i18n="heroStart">Créez un projet, choisissez votre langage,</span>
+        <span class="grad" data-i18n="heroHighlight">codez 2× plus vite.</span>
       </h1>
       <p data-i18n="heroSub">
         Studio de développement guidé par formulaires contextuels pour Windows et Android.
-        Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur.
+        Configurez vos structures HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP et SQL sans erreur.
       </p>
+
+      <!-- DÉMO ANIMÉE EN DIRECT DU STUDIO RACCOURCIS -->
+      <div class="demo-shell" dir="ltr">
+        <div class="demo-topbar">
+          <div class="demo-dots">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#22c55e"></i>
+            <span style="margin-left:8px;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);">RACCOURCIS Studio</span>
+          </div>
+          <div class="demo-tabs">
+            <button type="button" class="demo-tab active" data-demo="html">HTML · START</button>
+            <button type="button" class="demo-tab" data-demo="cpp">C++ · CLASS</button>
+            <button type="button" class="demo-tab" data-demo="python">PYTHON · DEF</button>
+          </div>
+          <span class="demo-speed-badge">⚡ 2× PLUS VITE</span>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-builder">
+            <div class="demo-trigger-row">
+              <span><strong style="color:#38bdf8">&gt;</strong> <span id="demo-typed">start</span><span class="demo-cursor"></span></span>
+              <span class="demo-kbd">Tab ↵</span>
+            </div>
+            <div id="demo-checks" class="demo-checks"></div>
+          </div>
+          <pre id="demo-code" class="demo-code-pane"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÉLÉCHARGEMENT -->
+    <section id="telecharger" class="reveal">
+      <div class="section-head" style="margin-top:0;">
+        <span class="section-kicker" data-i18n="dlKicker">TÉLÉCHARGEMENT OFFICIEL</span>
+        <h2 data-i18n="dlHeading">Choisissez votre plateforme</h2>
+        <p data-i18n="dlSub">Versions signées et vérifiées avec mises à jour automatiques intégrées.</p>
+      </div>
 
       <div class="download-grid">
         <article class="dl-card featured">
           <span class="dl-tag" data-i18n="winTag">Windows · Recommandé</span>
-          <h2 data-i18n="winTitle">Installateur Windows (.exe)</h2>
+          <h3 data-i18n="winTitle">Installateur Windows (.exe)</h3>
           <p data-i18n="winDesc">Installation complète avec raccourci Bureau et mises à jour automatiques.</p>
           <button type="button" class="btn btn-primary" data-target="winSetup" data-i18n="winBtn">
             Télécharger Windows Setup
@@ -408,8 +957,8 @@
 
         <article class="dl-card featured">
           <span class="dl-tag" data-i18n="apkTag">Android Mobile</span>
-          <h2 data-i18n="apkTitle">Application Android (.apk)</h2>
-          <p data-i18n="apkDesc">Version officielle signée avec interface tactile et constructeurs en tiroir.</p>
+          <h3 data-i18n="apkTitle">Application Android (.apk)</h3>
+          <p data-i18n="apkDesc">Version officielle signée avec onglets défilants tactiles et constructeurs en tiroir.</p>
           <button type="button" class="btn btn-primary" data-target="androidApk" data-i18n="apkBtn">
             Télécharger APK Android
           </button>
@@ -417,8 +966,8 @@
 
         <article class="dl-card">
           <span class="dl-tag" data-i18n="portTag">Windows · Sans installation</span>
-          <h2 data-i18n="portTitle">Version Portable (.exe)</h2>
-          <p data-i18n="portDesc">Un seul fichier autonome prêt à lancer immédiatement.</p>
+          <h3 data-i18n="portTitle">Version Portable (.exe)</h3>
+          <p data-i18n="portDesc">Un seul fichier autonome prêt à lancer immédiatement depuis une clé USB ou un dossier.</p>
           <button type="button" class="btn btn-secondary" data-target="winPortable" data-i18n="portBtn">
             Télécharger Portable
           </button>
@@ -426,22 +975,92 @@
       </div>
     </section>
 
-    <section class="features">
+    <!-- GUIDE ÉTAPE PAR ÉTAPE -->
+    <section id="guide" class="reveal">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="guideKicker">MODE D'EMPLOI</span>
+        <h2 data-i18n="guideHeading">Comment utiliser RACCOURCIS étape par étape</h2>
+        <p data-i18n="guideSub">Idéal pour les débutants comme pour les développeurs qui veulent aller à l'essentiel.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">01</div>
+          <h3 data-i18n="s1Title">Créez votre projet</h3>
+          <p data-i18n="s1Desc">Ouvrez RACCOURCIS, saisissez un nom de projet et choisissez votre langage. Vos fichiers de départ sont créés automatiquement.</p>
+          <div class="step-code-pill" dir="ltr">MonProjet/index.html</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">02</div>
+          <h3 data-i18n="s2Title">Tapez un déclencheur</h3>
+          <p data-i18n="s2Desc">Tapez start, head, nav, form, class ou fn puis appuyez sur Tab / Entrée — ou cliquez un bloc dans la barre guidée.</p>
+          <div class="step-code-pill" dir="ltr">start + [Tab] ⚡</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">03</div>
+          <h3 data-i18n="s3Title">Cochez vos options</h3>
+          <p data-i18n="s3Desc">Le formulaire guidé s'ouvre avec des cases à cocher claires. Le code propre s'affiche en temps réel avant insertion.</p>
+          <div class="step-code-pill" dir="ltr">[✓] Navbar · [✓] Form</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">04</div>
+          <h3 data-i18n="s4Title">Insérez &amp; prévisualisez</h3>
+          <p data-i18n="s4Desc">Cliquez sur Insérer, enchaînez avec les blocs suivants, testez l'aperçu Live (PC/Mobile) et exportez votre projet.</p>
+          <div class="step-code-pill" dir="ltr">✓ Live Preview · Export</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LANGAGES DISPONIBLES + BIENTÔT -->
+    <section id="langages" class="reveal">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="langsKicker">MULTI-LANGAGES</span>
+        <h2 data-i18n="langsHeading">10 langages prêts à coder + 8 bientôt disponibles</h2>
+        <p data-i18n="langsSub">Des constructeurs guidés et raccourcis prêts à l'emploi, avec de nouveaux langages ajoutés à chaque mise à jour.</p>
+      </div>
+
+      <div class="langs-grid">
+        <span class="lang-chip"><span class="dot" style="background:#f97316"></span>HTML / Web</span>
+        <span class="lang-chip"><span class="dot" style="background:#38bdf8"></span>CSS</span>
+        <span class="lang-chip"><span class="dot" style="background:#facc15"></span>JavaScript</span>
+        <span class="lang-chip"><span class="dot" style="background:#3b82f6"></span>TypeScript</span>
+        <span class="lang-chip"><span class="dot" style="background:#4ade80"></span>Python</span>
+        <span class="lang-chip"><span class="dot" style="background:#a78bfa"></span>PHP</span>
+        <span class="lang-chip"><span class="dot" style="background:#f59e0b"></span>Java</span>
+        <span class="lang-chip"><span class="dot" style="background:#60a5fa"></span>C / C++</span>
+        <span class="lang-chip"><span class="dot" style="background:#fb7185"></span>SQL</span>
+        <span class="lang-chip"><span class="dot" style="background:#94a3b8"></span>Terminal / Git</span>
+
+        <span class="lang-chip soon"><span class="dot" style="background:#ea580c"></span>Rust <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#06b6d4"></span>Go <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#8b5cf6"></span>C# <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#a855f7"></span>Kotlin <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#fb923c"></span>Swift <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#0ea5e9"></span>Dart / Flutter <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#e11d48"></span>Ruby <em data-i18n="soonWord">Bientôt</em></span>
+        <span class="lang-chip soon"><span class="dot" style="background:#3b82f6"></span>Lua <em data-i18n="soonWord">Bientôt</em></span>
+      </div>
+    </section>
+
+    <section class="features reveal">
       <div class="feat">
         <h3 data-i18n="f1Title">Constructeurs par formulaires</h3>
-        <p data-i18n="f1Desc">Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez vos options.</p>
+        <p data-i18n="f1Desc">Déclenchez START, HEAD, NAV, FORM, FLEX, GRID, CLASS ou PDO et cochez vos options.</p>
       </div>
       <div class="feat">
-        <h3 data-i18n="f2Title">Français, EN, العربية, Hausa</h3>
-        <p data-i18n="f2Desc">Interface disponible en 4 langues directement dans l'application.</p>
+        <h3 data-i18n="f2Title">Didacticiel débutant intégré</h3>
+        <p data-i18n="f2Desc">Un guide interactif pas-à-pas directement dans l'application pour bien démarrer en 1 minute.</p>
       </div>
       <div class="feat">
         <h3 data-i18n="f3Title">Aperçu en direct</h3>
         <p data-i18n="f3Desc">Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue PC et Mobile.</p>
       </div>
       <div class="feat">
-        <h3 data-i18n="f4Title">Mises à jour intégrées</h3>
-        <p data-i18n="f4Desc">Vérification automatique des nouvelles versions tout en conservant vos projets.</p>
+        <h3 data-i18n="f4Title">Français, EN, العربية, Hausa</h3>
+        <p data-i18n="f4Desc">Interface multilingue complète et mises à jour automatiques sans perdre vos projets.</p>
       </div>
     </section>
 
@@ -458,279 +1077,480 @@
           <h2 id="modal-title" style="font-size: 1.05rem;" data-i18n="modalTitle">Préparation de votre téléchargement</h2>
           <p id="modal-file" style="font-size: 0.78rem; color: var(--muted);"></p>
         </div>
-        <button type="button" id="close-modal" class="close-btn" aria-label="Fermer">✕</button>
+        <button id="modal-close" type="button" class="close-btn" aria-label="Fermer">✕</button>
       </div>
-
-      <div class="interstitial-ad-box" id="ad-slot-interstitial">
-        <span class="ad-label">RACCOURCIS · ALFRED JOHNNY</span>
-        <strong style="font-size: 0.98rem; color: #e2e8f0;" data-i18n="modalThanks">
-          Merci d'utiliser RACCOURCIS — 100 % gratuit
-        </strong>
-        <span style="font-size: 0.82rem; color: var(--muted); max-width: 390px;" data-i18n="modalWaitDesc">
-          Votre fichier officiel vérifié va se télécharger automatiquement dans quelques secondes.
-        </span>
-      </div>
-
-      <div class="progress-bar">
-        <div id="dl-progress" class="progress-fill"></div>
-      </div>
-
-      <div class="countdown-row">
-        <span id="countdown-text"></span>
-        <a id="manual-dl-btn" class="btn btn-primary" href="#" style="display: none; height: 36px; font-size: 0.82rem;" data-i18n="manualDl">
-          Lancer le téléchargement
-        </a>
+      <div class="modal-body">
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="ad-slot" id="ad-slot">
+          <p style="font-weight: 700; color: var(--text); margin-bottom: 4px;" data-i18n="adTitle">
+            Soutien au développement gratuit de RACCOURCIS
+          </p>
+          <p data-i18n="adSub">
+            Votre téléchargement officiel démarre dans quelques secondes.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <span id="countdown-text"></span>
+          <a id="direct-download-btn" class="btn btn-primary" href="#" style="display: none;" data-i18n="dlNow">
+            Télécharger maintenant
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const REPO = 'BLACKOPS722/BLACKOPS722.github.io';
-    const WAIT_SECONDS = 5;
-
     const I18N = {
       fr: {
         dir: 'ltr',
         author: 'par ALFRED JOHNNY',
+        navDownload: 'Télécharger',
+        navGuide: 'Guide',
+        navLangs: 'Langages',
+        heroBadge: 'Windows & Android · 100 % Gratuit · 4 Langues',
         heroStart: 'Créez un projet, choisissez votre langage,',
         heroHighlight: 'codez 2× plus vite.',
-        heroSub: 'Studio de développement guidé par formulaires contextuels pour Windows et Android. Configurez vos structures HTML, CSS, JavaScript, Python, PHP et SQL sans erreur.',
+        heroSub: 'Studio de développement guidé par formulaires contextuels pour Windows et Android. Configurez vos structures HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP et SQL sans erreur.',
+        dlKicker: 'TÉLÉCHARGEMENT OFFICIEL',
+        dlHeading: 'Choisissez votre plateforme',
+        dlSub: 'Versions signées et vérifiées avec mises à jour automatiques intégrées.',
         winTag: 'Windows · Recommandé',
         winTitle: 'Installateur Windows (.exe)',
         winDesc: 'Installation complète avec raccourci Bureau et mises à jour automatiques.',
         winBtn: 'Télécharger Windows Setup',
         apkTag: 'Android Mobile',
         apkTitle: 'Application Android (.apk)',
-        apkDesc: 'Version officielle signée avec interface tactile et constructeurs en tiroir.',
+        apkDesc: 'Version officielle signée avec onglets défilants tactiles et constructeurs en tiroir.',
         apkBtn: 'Télécharger APK Android',
         portTag: 'Windows · Sans installation',
         portTitle: 'Version Portable (.exe)',
-        portDesc: 'Un seul fichier autonome prêt à lancer immédiatement.',
+        portDesc: 'Un seul fichier autonome prêt à lancer immédiatement depuis une clé USB ou un dossier.',
         portBtn: 'Télécharger Portable',
+        guideKicker: "MODE D'EMPLOI",
+        guideHeading: 'Comment utiliser RACCOURCIS étape par étape',
+        guideSub: "Idéal pour les débutants comme pour les développeurs qui veulent aller à l'essentiel.",
+        s1Title: 'Créez votre projet',
+        s1Desc: 'Ouvrez RACCOURCIS, saisissez un nom de projet et choisissez votre langage. Vos fichiers de départ sont créés automatiquement.',
+        s2Title: 'Tapez un déclencheur',
+        s2Desc: 'Tapez start, head, nav, form, class ou fn puis appuyez sur Tab / Entrée — ou cliquez un bloc dans la barre guidée.',
+        s3Title: 'Cochez vos options',
+        s3Desc: "Le formulaire guidé s'ouvre avec des cases à cocher claires. Le code propre s'affiche en temps réel avant insertion.",
+        s4Title: 'Insérez & prévisualisez',
+        s4Desc: "Cliquez sur Insérer, enchaînez avec les blocs suivants, testez l'aperçu Live (PC/Mobile) et exportez votre projet.",
+        langsKicker: 'MULTI-LANGAGES',
+        langsHeading: '10 langages prêts à coder + 8 bientôt disponibles',
+        langsSub: "Des constructeurs guidés et raccourcis prêts à l'emploi, avec de nouveaux langages ajoutés à chaque mise à jour.",
+        soonWord: 'Bientôt',
         f1Title: 'Constructeurs par formulaires',
-        f1Desc: 'Déclenchez HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ou CLICK et cochez vos options.',
-        f2Title: 'Français, EN, العربية, Hausa',
-        f2Desc: 'Interface disponible en 4 langues directement dans l’application.',
+        f1Desc: 'Déclenchez START, HEAD, NAV, FORM, FLEX, GRID, CLASS ou PDO et cochez vos options.',
+        f2Title: 'Didacticiel débutant intégré',
+        f2Desc: "Un guide interactif pas-à-pas directement dans l'application pour bien démarrer en 1 minute.",
         f3Title: 'Aperçu en direct',
         f3Desc: 'Visualisez le rendu HTML, CSS et JavaScript de votre projet en vue PC et Mobile.',
-        f4Title: 'Mises à jour intégrées',
-        f4Desc: 'Vérification automatique des nouvelles versions tout en conservant vos projets.',
+        f4Title: 'Français, EN, العربية, Hausa',
+        f4Desc: 'Interface multilingue complète et mises à jour automatiques sans perdre vos projets.',
         modalTitle: 'Préparation de votre téléchargement',
-        modalThanks: 'Merci d’utiliser RACCOURCIS — 100 % gratuit',
-        modalWaitDesc: 'Votre fichier officiel vérifié va se télécharger automatiquement dans quelques secondes.',
-        manualDl: 'Lancer le téléchargement',
-        countdown: (s) => `Démarrage automatique dans ${s} seconde${s > 1 ? 's' : ''}...`,
-        ready: 'Téléchargement prêt !',
+        adTitle: 'Soutien au développement gratuit de RACCOURCIS',
+        adSub: 'Votre téléchargement officiel démarre dans quelques secondes.',
+        dlNow: 'Télécharger maintenant',
+        waitMsg: (s) => `Téléchargement automatique dans ${s} seconde${s > 1 ? 's' : ''}...`,
+        readyMsg: 'Téléchargement lancé ! Cliquez sur le bouton si besoin.',
       },
       en: {
         dir: 'ltr',
         author: 'by ALFRED JOHNNY',
+        navDownload: 'Download',
+        navGuide: 'Guide',
+        navLangs: 'Languages',
+        heroBadge: 'Windows & Android · 100% Free · 4 Languages',
         heroStart: 'Create a project, pick your language,',
         heroHighlight: 'code 2× faster.',
-        heroSub: 'Contextual form-guided coding studio for Windows and Android. Build clean HTML, CSS, JavaScript, Python, PHP and SQL structures without syntax errors.',
+        heroSub: 'Form-guided development studio for Windows and Android. Build clean HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP and SQL structures without syntax errors.',
+        dlKicker: 'OFFICIAL DOWNLOAD',
+        dlHeading: 'Choose your platform',
+        dlSub: 'Signed, verified builds with built-in automatic updates.',
         winTag: 'Windows · Recommended',
         winTitle: 'Windows Installer (.exe)',
-        winDesc: 'Full installer with Desktop shortcut and automatic updates.',
+        winDesc: 'Full installation with Desktop shortcut and automatic updates.',
         winBtn: 'Download Windows Setup',
         apkTag: 'Android Mobile',
         apkTitle: 'Android App (.apk)',
-        apkDesc: 'Officially signed mobile app with touch-friendly drawer builders.',
+        apkDesc: 'Official signed APK with touch scrollable tabs and slide-up builders.',
         apkBtn: 'Download Android APK',
         portTag: 'Windows · No install',
         portTitle: 'Portable Version (.exe)',
-        portDesc: 'Single standalone executable ready to launch right away.',
+        portDesc: 'Single standalone executable ready to launch anywhere.',
         portBtn: 'Download Portable',
-        f1Title: 'Form-Guided Builders',
-        f1Desc: 'Trigger HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID or CLICK and check your options.',
-        f2Title: 'FR, English, العربية, Hausa',
-        f2Desc: 'Full 4-language interface built right into the app.',
-        f3Title: 'Live Preview',
-        f3Desc: 'Preview your HTML, CSS and JavaScript project in Desktop & Mobile views.',
-        f4Title: 'Built-in Updates',
-        f4Desc: 'Automatic update checks while preserving all your projects.',
+        guideKicker: 'HOW IT WORKS',
+        guideHeading: 'How to use RACCOURCIS step by step',
+        guideSub: 'Designed for beginners and developers who want clean code faster.',
+        s1Title: 'Create your project',
+        s1Desc: 'Open RACCOURCIS, enter a project name, and pick your language. Starter files are generated automatically.',
+        s2Title: 'Type a trigger',
+        s2Desc: 'Type start, head, nav, form, class or fn and press Tab / Enter — or tap a block in the guided toolbar.',
+        s3Title: 'Check your options',
+        s3Desc: 'The guided builder opens with clear checkboxes. Clean code previews live before insertion.',
+        s4Title: 'Insert & preview live',
+        s4Desc: 'Click Insert, chain the next suggested blocks, preview in Desktop/Mobile mode, and export.',
+        langsKicker: 'MULTI-LANGUAGE',
+        langsHeading: '10 ready languages + 8 coming soon',
+        langsSub: 'Guided builders and shortcuts out of the box, with new languages added regularly.',
+        soonWord: 'Soon',
+        f1Title: 'Form-based builders',
+        f1Desc: 'Trigger START, HEAD, NAV, FORM, FLEX, GRID, CLASS or PDO and check your options.',
+        f2Title: 'Built-in beginner tutorial',
+        f2Desc: 'Interactive step-by-step onboarding right inside the app so anyone can start in 1 minute.',
+        f3Title: 'Live preview',
+        f3Desc: 'Preview your HTML, CSS and JavaScript project live in Desktop and Mobile views.',
+        f4Title: 'French, EN, Arabic, Hausa',
+        f4Desc: 'Full 4-language interface and seamless updates keeping your projects safe.',
         modalTitle: 'Preparing your download',
-        modalThanks: 'Thank you for using RACCOURCIS — 100% free',
-        modalWaitDesc: 'Your official verified file will begin downloading automatically in a few seconds.',
-        manualDl: 'Start download',
-        countdown: (s) => `Starting automatically in ${s} second${s > 1 ? 's' : ''}...`,
-        ready: 'Download ready!',
+        adTitle: 'Supporting free RACCOURCIS development',
+        adSub: 'Your official download will begin in a few seconds.',
+        dlNow: 'Download now',
+        waitMsg: (s) => `Automatic download in ${s} second${s > 1 ? 's' : ''}...`,
+        readyMsg: 'Download started! Click the button if it did not begin.',
       },
       ar: {
         dir: 'rtl',
         author: 'من تطوير ALFRED JOHNNY',
-        heroStart: 'أنشئ مشروعك، اختر لغتك،',
-        heroHighlight: 'وبرمج بسرعة مضاعفة ×2.',
-        heroSub: 'استوديو برمجة بالنماذج التفاعلية لنظام Windows و Android. أنشئ هياكل HTML و CSS و JavaScript و Python و PHP و SQL بدون أخطاء.',
-        winTag: 'Windows · موصى به',
+        navDownload: 'تحميل',
+        navGuide: 'الدليل',
+        navLangs: 'اللغات',
+        heroBadge: 'ويندوز وأندرويد · مجاني 100% · 4 لغات',
+        heroStart: 'أنشئ مشروعاً، اختر لغتك،',
+        heroHighlight: 'وبرمج بسرعة مضاعفة 2×.',
+        heroSub: 'استوديو تطوير موجّه بالنماذج لنظامي ويندوز وأندرويد لتوليد أكواد HTML وCSS وJavaScript وTypeScript وPython وC++ وJava وPHP وSQL بدون أخطاء.',
+        dlKicker: 'التحميل الرسمي',
+        dlHeading: 'اختر منصتك',
+        dlSub: 'إصدارات رسمية موقّعة مع تحديثات تلقائية مدمجة.',
+        winTag: 'ويندوز · موصى به',
         winTitle: 'مثبّت ويندوز (.exe)',
         winDesc: 'تثبيت كامل مع اختصار على سطح المكتب وتحديثات تلقائية.',
-        winBtn: 'تنزيل نسخة Windows',
-        apkTag: 'هواتف Android',
+        winBtn: 'تحميل نسخة ويندوز',
+        apkTag: 'أندرويد للموبايل',
         apkTitle: 'تطبيق أندرويد (.apk)',
-        apkDesc: 'إصدار رسمي موقّع بواجهة لمسية مريحة.',
-        apkBtn: 'تنزيل APK للأندرويد',
-        portTag: 'Windows · بدون تثبيت',
-        portTitle: 'نسخة محمولة (.exe)',
-        portDesc: 'ملف واحد جاهز للتشغيل الفوري دون تثبيت.',
-        portBtn: 'تنزيل النسخة المحمولة',
-        f1Title: 'مكوّنات بنماذج تفاعلية',
-        f1Desc: 'اختر HEAD أو BODY أو NAV أو FORM أو TABLE أو CARD أو FLEX أو GRID واضبط خياراتك بنقرة.',
-        f2Title: 'العربية، الفرنسية، الإنجليزية والهوسا',
-        f2Desc: 'واجهة تدعم 4 لغات بالكامل داخل التطبيق.',
-        f3Title: 'معاينة مباشرة',
-        f3Desc: 'شاهد نتيجة مشروعك HTML و CSS و JS مباشرة على الكمبيوتر والهاتف.',
-        f4Title: 'تحديثات تلقائية',
-        f4Desc: 'فحص تلقائي للتحديثات الجديدة مع الحفاظ الكامل على مشاريعك.',
-        modalTitle: 'جارٍ تجهيز التنزيل',
-        modalThanks: 'شكراً لاستخدامك RACCOURCIS — مجاني 100%',
-        modalWaitDesc: 'سيبدأ تنزيل الملف الرسمي تلقائياً خلال ثوانٍ قليلة.',
-        manualDl: 'بدء التنزيل',
-        countdown: (s) => `يبدأ التنزيل تلقائياً خلال ${s} ثوانٍ...`,
-        ready: 'التنزيل جاهز!',
+        apkDesc: 'نسخة رسمية موقّعة مع ألسنة قابلة للتمرير باللمس ومنشئ سفلي.',
+        apkBtn: 'تحميل تطبيق أندرويد APK',
+        portTag: 'ويندوز · بدون تثبيت',
+        portTitle: 'النسخة المحمولة (.exe)',
+        portDesc: 'ملف واحد جاهز للتشغيل فوراً بدون تثبيت.',
+        portBtn: 'تحميل النسخة المحمولة',
+        guideKicker: 'طريقة الاستخدام',
+        guideHeading: 'كيف تستخدم RACCOURCIS خطوة بخطوة',
+        guideSub: 'مصمم للمبتدئين والمطورين لإنجاز المشاريع بسرعة ودقة.',
+        s1Title: 'أنشئ مشروعك',
+        s1Desc: 'افتح التطبيق، أدخل اسم المشروع واختر اللغة ليتم إنشاء ملفات البداية تلقائياً.',
+        s2Title: 'اكتب اختصاراً',
+        s2Desc: 'اكتب start أو head أو nav أو class واضغط Tab أو انقر على زر الكتلة في الأعلى.',
+        s3Title: 'حدد خياراتك',
+        s3Desc: 'يفتح النموذج الموجّه بخيارات واضحة ومعاينة فورية للكود قبل الإدراج.',
+        s4Title: 'أدرج وعاين مباشرة',
+        s4Desc: 'اضغط إدراج، تابع بالكتل التالية، وعاين النتيجة مباشرة على الكمبيوتر أو الهاتف.',
+        langsKicker: 'متعدد اللغات',
+        langsHeading: '10 لغات جاهزة + 8 لغات قريباً',
+        langsSub: 'منشئات موجّهة واختصارات جاهزة مع إضافة لغات جديدة باستمرار.',
+        soonWord: 'قريباً',
+        f1Title: 'منشئات عبر النماذج',
+        f1Desc: 'استدعِ START وHEAD وNAV وFORM وFLEX وGRID وCLASS وحدد خياراتك.',
+        f2Title: 'دليل مدمج للمبتدئين',
+        f2Desc: 'شرح تفاعلي خطوة بخطوة داخل التطبيق لتبدأ البرمجة في دقيقة واحدة.',
+        f3Title: 'معاينة فورية',
+        f3Desc: 'شاهد نتيجة HTML وCSS وJavaScript مباشرة بوضع الكمبيوتر والهاتف.',
+        f4Title: '4 لغات وتحديثات تلقائية',
+        f4Desc: 'يدعم العربية والفرنسية والإنجليزية والهوسا مع حفظ مشاريعك.',
+        modalTitle: 'جاري تجهيز التحميل',
+        adTitle: 'دعم التطوير المجاني لتطبيق RACCOURCIS',
+        adSub: 'سيبدأ التحميل الرسمي خلال ثوانٍ قليلة.',
+        dlNow: 'تحميل الآن',
+        waitMsg: (s) => `سيبدأ التحميل التلقائي خلال ${s} ثوانٍ...`,
+        readyMsg: 'بدأ التحميل! اضغط الزر إذا لم يبدأ تلقائياً.',
       },
       ha: {
         dir: 'ltr',
         author: 'daga ALFRED JOHNNY',
-        heroStart: 'Kirkiri aiki, zabi yarenka,',
-        heroHighlight: 'yi code sau 2 da sauri.',
-        heroSub: 'Dakin kirkirar code ta hanyar fom don Windows da Android. Gina HTML, CSS, JavaScript, Python, PHP da SQL ba tare da kuskure ba.',
-        winTag: 'Windows · An ba da shawara',
-        winTitle: 'Windows Setup (.exe)',
-        winDesc: 'Cikakken shigarwa tare da alamar tebur da sabuntawa kai tsaye.',
+        navDownload: 'Sauke',
+        navGuide: 'Jagora',
+        navLangs: 'Harsuna',
+        heroBadge: 'Windows & Android · Kyauta 100% · Harsuna 4',
+        heroStart: 'Ƙirƙiri aiki, zaɓi yarenka,',
+        heroHighlight: 'rubuta lamba ninki 2× da sauri.',
+        heroSub: 'Manhajar rubuta lamba mai fom don Windows da Android. Gina HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP da SQL ba tare da kuskure ba.',
+        dlKicker: 'SAUKEWA TA HUKUMA',
+        dlHeading: 'Zaɓi na’urarka',
+        dlSub: 'Manhaja ingantacciya mai sabuntawa kai tsaye.',
+        winTag: 'Windows · Shawara',
+        winTitle: 'Mai Sanya Windows (.exe)',
+        winDesc: 'Cikakken shigarwa tare da alamar Desktop da sabuntawa kai tsaye.',
         winBtn: 'Sauke Windows Setup',
         apkTag: 'Wayar Android',
         apkTitle: 'Manhajar Android (.apk)',
-        apkDesc: 'Manhajar waya ta hukuma mai saukin amfani da hannu.',
+        apkDesc: 'Ingantacciyar APK mai sauƙin taɓawa da gina lamba cikin sauri.',
         apkBtn: 'Sauke Android APK',
         portTag: 'Windows · Ba tare da shigarwa ba',
         portTitle: 'Sigar Portable (.exe)',
-        portDesc: 'Fayil daya tilo wanda ake budewa kai tsaye.',
+        portDesc: 'Fayil guda ɗaya wanda ke aiki nan take.',
         portBtn: 'Sauke Portable',
-        f1Title: 'Gina Code da Fom',
-        f1Desc: 'Zabi HEAD, BODY, NAV, FORM, TABLE, CARD, FLEX, GRID ko CLICK sannan ka zabi abubuwan da kake so.',
-        f2Title: 'Hausa, FR, EN & العربية',
-        f2Desc: 'Yaruka 4 a shirye cikin manhajar.',
-        f3Title: 'Dubawa Kai Tsaye',
-        f3Desc: 'Duba yadda shafinka na HTML, CSS da JS yake aiki nan take.',
-        f4Title: 'Sabuntawa Kai Tsaye',
-        f4Desc: 'Yana duba sabon salo kai tsaye ba tare da rasa ayyukanka ba.',
-        modalTitle: 'Ana shirya saukewarka',
-        modalThanks: 'Mun gode da amfani da RACCOURCIS — Kyauta 100%',
-        modalWaitDesc: 'Fayil dinka na hukuma zai fara sauka kai tsaye bayan yan dakiku.',
-        manualDl: 'Fara saukewa',
-        countdown: (s) => `Zai fara kai tsaye bayan dakika ${s}...`,
-        ready: 'A shirye yake!',
+        guideKicker: 'YADDA AKE AMFANI',
+        guideHeading: 'Yadda ake amfani da RACCOURCIS mataki-mataki',
+        guideSub: 'Mai sauƙi ga masu farawa da ƙwararrun masu shirya manhaja.',
+        s1Title: 'Ƙirƙiri aiki',
+        s1Desc: 'Buɗe RACCOURCIS, sa sunan aiki kuma zaɓi yare. Za a ƙirƙiri fayilolin farawa kai tsaye.',
+        s2Title: 'Rubuta kalmar gajere',
+        s2Desc: 'Rubuta start, head, nav, form ko class sannan ka danna Tab — ko danna maɓalli a sama.',
+        s3Title: 'Zaɓi abubuwan da kake so',
+        s3Desc: 'Fom zai buɗe da zaɓuɓɓuka masu sauƙi, kuma zaka ga lambar nan take.',
+        s4Title: 'Saka & Duba kai tsaye',
+        s4Desc: 'Danna Saka, duba sakamakon shafinka kai tsaye, sannan ka fitar da fayil.',
+        langsKicker: 'YARUKA DA DAMA',
+        langsHeading: 'Yaruka 10 a shirye + 8 nan ba da jimawa ba',
+        langsSub: 'Gajerun hanyoyi masu inganci tare da ƙara sabbin yaruka a kowane sabuntawa.',
+        soonWord: 'Nan gaba',
+        f1Title: 'Gina lamba da fom',
+        f1Desc: 'Bude START, HEAD, NAV, FORM, FLEX, GRID ko CLASS ka zaɓi abin da kake so.',
+        f2Title: 'Koyarwa ga masu farawa',
+        f2Desc: 'Jagorar mataki-mataki a cikin manhajar domin kowa ya fara cikin minti 1.',
+        f3Title: 'Dubawa nan take',
+        f3Desc: 'Kalli sakamakon HTML, CSS da JavaScript kai tsaye akan PC da waya.',
+        f4Title: 'Harsuna 4 & Sabuntawa',
+        f4Desc: 'Yana aiki da Hausa, Faransanci, Turanci da Larabci.',
+        modalTitle: 'Ana shirya saukewar ka',
+        adTitle: 'Tallafi ga ci gaban RACCOURCIS kyauta',
+        adSub: 'Saukewar za ta fara cikin daƙiƙa kaɗan.',
+        dlNow: 'Sauke yanzu',
+        waitMsg: (s) => `Saukewa za ta fara cikin daƙiƙa ${s}...`,
+        readyMsg: 'Saukewa ta fara! Danna maɓallin idan bai fara ba.',
       },
     };
 
-    let currentLang = 'fr';
-    let latestVersion = 'v1.4.1';
-    let countdownTimer = null;
-    let downloadUrls = {
-      winSetup: `https://github.com/${REPO}/releases/latest`,
-      winPortable: `https://github.com/${REPO}/releases/latest`,
-      androidApk: `https://github.com/${REPO}/releases/latest`,
+    // Interactive Studio Demo Scenarios
+    const DEMOS = {
+      html: {
+        trigger: 'start',
+        checks: ['Doctype HTML5 + UTF-8', 'Feuille style.css liée', 'Barre de navigation + Script app.js'],
+        code: `<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8" />\n  <title>MonProjet</title>\n  <link rel="stylesheet" href="style.css" />\n</head>\n<body>\n  <nav class="navbar">RACCOURCIS</nav>\n  <script src="app.js"><\/script>\n</body>\n</html>`,
+      },
+      cpp: {
+        trigger: 'class',
+        checks: ['Attributs privés (nom, email)', 'Constructeur std::move()', 'Getters const + afficher()'],
+        code: `class Utilisateur {\nprivate:\n    std::string nom;\n    std::string email;\npublic:\n    Utilisateur(std::string n, std::string e)\n        : nom(std::move(n)), email(std::move(e)) {}\n    void afficher() const {\n        std::cout << nom << " | " << email << std::endl;\n    }\n};`,
+      },
+      python: {
+        trigger: 'def',
+        checks: ['Paramètres typés (prix, qte)', 'Docstring automatique', 'Protection try / except'],
+        code: `def calculer_total(prix: float, qte: int) -> float:\n    """Calcule et retourne le montant total."""\n    try:\n        return round(prix * qte, 2)\n    except Exception as err:\n        print("Erreur :", err)\n        return 0.0`,
+      },
     };
 
-    function applyLang(lang) {
+    const DEMO_KEYS = ['html', 'cpp', 'python'];
+    let demoIdx = 0;
+    let demoTimers = [];
+
+    function clearDemoTimers() {
+      demoTimers.forEach((id) => clearTimeout(id));
+      demoTimers = [];
+    }
+
+    function runDemo(key) {
+      clearDemoTimers();
+      const d = DEMOS[key];
+      document.querySelectorAll('.demo-tab').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-demo') === key);
+      });
+
+      const typedEl = document.getElementById('demo-typed');
+      const checksEl = document.getElementById('demo-checks');
+      const codeEl = document.getElementById('demo-code');
+
+      typedEl.textContent = '';
+      codeEl.textContent = '';
+      checksEl.innerHTML = d.checks
+        .map((label) => `<div class="demo-check"><span class="demo-check-box">✓</span><span>${label}</span></div>`)
+        .join('');
+
+      // 1) Type trigger
+      for (let i = 0; i <= d.trigger.length; i++) {
+        demoTimers.push(setTimeout(() => {
+          typedEl.textContent = d.trigger.slice(0, i);
+        }, i * 85));
+      }
+
+      // 2) Tick checkboxes
+      const checkEls = checksEl.querySelectorAll('.demo-check');
+      checkEls.forEach((el, idx) => {
+        demoTimers.push(setTimeout(() => el.classList.add('on'), 620 + idx * 240));
+      });
+
+      // 3) Stream generated code rapidly
+      const lines = d.code.split('\n');
+      lines.forEach((_, idx) => {
+        demoTimers.push(setTimeout(() => {
+          codeEl.textContent = lines.slice(0, idx + 1).join('\n');
+        }, 1250 + idx * 95));
+      });
+
+      // 4) Auto-advance to next language
+      demoTimers.push(setTimeout(() => {
+        demoIdx = (DEMO_KEYS.indexOf(key) + 1) % DEMO_KEYS.length;
+        runDemo(DEMO_KEYS[demoIdx]);
+      }, 6800));
+    }
+
+    document.querySelectorAll('.demo-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-demo');
+        if (key && DEMOS[key]) runDemo(key);
+      });
+    });
+
+    runDemo('html');
+
+    // Scroll reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Language switching
+    let currentLang = 'fr';
+    function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'fr';
       const dict = I18N[currentLang];
       document.documentElement.lang = currentLang;
       document.documentElement.dir = dict.dir;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+        if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
       });
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
       });
-      try { localStorage.setItem('raccourcis.site.lang', currentLang); } catch {}
     }
 
-    async function loadLatestRelease() {
-      const badge = document.getElementById('version-badge');
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+    });
+
+    const navLang = (navigator.language || 'fr').toLowerCase();
+    if (navLang.startsWith('ar')) applyLanguage('ar');
+    else if (navLang.startsWith('ha')) applyLanguage('ha');
+    else if (navLang.startsWith('en')) applyLanguage('en');
+    else applyLanguage('fr');
+
+    // Load live remote announcement from ./config.json
+    async function loadAnnouncement() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        latestVersion = data.tag_name || latestVersion;
-        badge.textContent = latestVersion;
-
-        const assets = data.assets || [];
-        const setup = assets.find((a) => a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.exe'));
-        const portable = assets.find((a) => !a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.exe'));
-        const apk = assets.find((a) => a.name.toLowerCase().endsWith('.apk'));
-
-        if (setup) downloadUrls.winSetup = setup.browser_download_url;
-        if (portable) downloadUrls.winPortable = portable.browser_download_url;
-        if (apk) downloadUrls.androidApk = apk.browser_download_url;
+        const res = await fetch('./config.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const cfg = await res.json();
+        const ann = cfg && cfg.announcement;
+        if (!ann || !ann.enabled || !ann.text) return;
+        const bar = document.getElementById('site-announcement');
+        const txt = document.getElementById('site-announcement-text');
+        const lnk = document.getElementById('site-announcement-link');
+        bar.className = 'site-announcement visible type-' + (ann.type || 'info');
+        txt.textContent = ann.text;
+        if (ann.linkUrl) {
+          lnk.href = ann.linkUrl;
+          lnk.textContent = ann.linkLabel || 'Voir';
+          lnk.style.display = 'inline-block';
+        }
       } catch {
-        badge.textContent = latestVersion;
+        // Ignore
       }
     }
+    loadAnnouncement();
 
-    function openDownloadWithAd(targetKey) {
-      const dict = I18N[currentLang];
-      const url = downloadUrls[targetKey];
+    // Fetch latest release assets from public GitHub Releases
+    const REPO = 'BLACKOPS722/BLACKOPS722.github.io';
+    const RELEASE_FALLBACK = `https://github.com/${REPO}/releases/latest`;
+    let latestVersion = 'v1.5.0';
+    let downloadLinks = {
+      winSetup: RELEASE_FALLBACK,
+      winPortable: RELEASE_FALLBACK,
+      androidApk: RELEASE_FALLBACK,
+    };
+
+    async function loadLatestRelease() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag_name) {
+          latestVersion = data.tag_name;
+          document.getElementById('version-badge').textContent = latestVersion;
+        }
+        const assets = data.assets || [];
+        const setup = assets.find((a) => /setup.*\.exe$/i.test(a.name));
+        const portable = assets.find((a) => /\.exe$/i.test(a.name) && !/setup/i.test(a.name));
+        const apk = assets.find((a) => /\.apk$/i.test(a.name));
+
+        if (setup) downloadLinks.winSetup = setup.browser_download_url;
+        if (portable) downloadLinks.winPortable = portable.browser_download_url;
+        if (apk) downloadLinks.androidApk = apk.browser_download_url;
+      } catch {
+        // Fallback link remains active
+      }
+    }
+    loadLatestRelease();
+
+    // 5-second countdown download modal
+    const modal = document.getElementById('ad-modal');
+    const modalFile = document.getElementById('modal-file');
+    const progressFill = document.getElementById('progress-fill');
+    const countdownText = document.getElementById('countdown-text');
+    const directBtn = document.getElementById('direct-download-btn');
+    let timerId = null;
+
+    function openDownloadModal(targetKey) {
+      const url = downloadLinks[targetKey] || RELEASE_FALLBACK;
       const labels = {
-        winSetup: `RACCOURCIS Setup (${latestVersion}) — Windows`,
-        winPortable: `RACCOURCIS Portable (${latestVersion}) — Windows`,
-        androidApk: `RACCOURCIS (${latestVersion}) — Android APK`,
+        winSetup: `RACCOURCIS ${latestVersion} — Windows Setup (.exe)`,
+        winPortable: `RACCOURCIS ${latestVersion} — Windows Portable (.exe)`,
+        androidApk: `RACCOURCIS ${latestVersion} — Android (.apk)`,
       };
 
-      const modal = document.getElementById('ad-modal');
-      const fileEl = document.getElementById('modal-file');
-      const textEl = document.getElementById('countdown-text');
-      const barEl = document.getElementById('dl-progress');
-      const manualBtn = document.getElementById('manual-dl-btn');
-
-      fileEl.textContent = labels[targetKey] || 'RACCOURCIS';
-      manualBtn.href = url;
-      manualBtn.style.display = 'none';
-      barEl.style.width = '0%';
+      modalFile.textContent = labels[targetKey] || `RACCOURCIS ${latestVersion}`;
+      directBtn.href = url;
+      directBtn.style.display = 'none';
+      progressFill.style.width = '0%';
       modal.classList.add('open');
 
-      clearInterval(countdownTimer);
-      let remaining = WAIT_SECONDS;
-      textEl.textContent = dict.countdown(remaining);
+      const totalSec = 5;
+      let remaining = totalSec;
+      countdownText.textContent = I18N[currentLang].waitMsg(remaining);
 
-      countdownTimer = setInterval(() => {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
         remaining -= 1;
-        const pct = Math.min(100, Math.round(((WAIT_SECONDS - remaining) / WAIT_SECONDS) * 100));
-        barEl.style.width = pct + '%';
-
+        progressFill.style.width = `${Math.min(100, ((totalSec - remaining) / totalSec) * 100)}%`;
         if (remaining > 0) {
-          textEl.textContent = dict.countdown(remaining);
+          countdownText.textContent = I18N[currentLang].waitMsg(remaining);
         } else {
-          clearInterval(countdownTimer);
-          textEl.textContent = dict.ready;
-          manualBtn.style.display = 'inline-flex';
+          clearInterval(timerId);
+          countdownText.textContent = I18N[currentLang].readyMsg;
+          directBtn.style.display = 'inline-flex';
           window.location.href = url;
         }
       }, 1000);
     }
 
-    function closeAdModal() {
-      clearInterval(countdownTimer);
-      document.getElementById('ad-modal').classList.remove('open');
+    function closeModal() {
+      clearInterval(timerId);
+      modal.classList.remove('open');
     }
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
-    });
     document.querySelectorAll('[data-target]').forEach((btn) => {
-      btn.addEventListener('click', () => openDownloadWithAd(btn.getAttribute('data-target')));
+      btn.addEventListener('click', () => openDownloadModal(btn.getAttribute('data-target')));
     });
-    document.getElementById('close-modal').addEventListener('click', closeAdModal);
-    document.getElementById('ad-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'ad-modal') closeAdModal();
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
-
-    const saved = (() => { try { return localStorage.getItem('raccourcis.site.lang'); } catch { return null; } })();
-    const browserLang = (navigator.language || 'fr').toLowerCase();
-    const initialLang = saved || (browserLang.startsWith('ar') ? 'ar' : browserLang.startsWith('ha') ? 'ha' : browserLang.startsWith('en') ? 'en' : 'fr');
-    applyLang(initialLang);
-    loadLatestRelease();
   </script>
 </body>
 </html>
