@@ -382,7 +382,7 @@
           <button type="button" class="lang-btn" data-lang="ar">العربية</button>
           <button type="button" class="lang-btn" data-lang="ha">Hausa</button>
         </div>
-        <span id="version-badge" class="version-pill">v1.1.0</span>
+        <span id="version-badge" class="version-pill">v1.4.0</span>
       </div>
     </header>
 
@@ -624,7 +624,7 @@
     };
 
     let currentLang = 'fr';
-    let latestVersion = 'v1.1.0';
+    let latestVersion = 'v1.4.0';
     let countdownTimer = null;
     let downloadUrls = {
       winSetup: `https://github.com/${REPO}/releases/latest`,
@@ -650,7 +650,7 @@
     async function loadLatestRelease() {
       const badge = document.getElementById('version-badge');
       try {
-        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         latestVersion = data.tag_name || latestVersion;
