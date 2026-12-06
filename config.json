@@ -1,47 +1,53 @@
 {
-    "mode":  "free",
-    "minVersion":  "1.0.0",
-    "offlineGraceDays":  7,
-    "platforms":  [
-                      "all"
-                  ],
-    "price":  "2 500 FCFA / mois",
-    "paymentUrl":  "https://blackops722.github.io/",
-    "updateUrl":  "https://blackops722.github.io/",
-    "contact":  "ALFRED JOHNNY",
-    "blockedDevices":  [
-
-                       ],
-    "messages":  {
-                     "fr":  {
-                                "title":  "Abonnement RACCOURCIS requis",
-                                "body":  "La période gratuite est terminée. Pour continuer à utiliser RACCOURCIS, veuillez souscrire à un abonnement et saisir votre clé d\u0027activation.",
-                                "cta":  "Payer mon abonnement"
-                            },
-                     "en":  {
-                                "title":  "RACCOURCIS Subscription Required",
-                                "body":  "The free period has ended. To continue using RACCOURCIS, please subscribe and enter your activation key.",
-                                "cta":  "Subscribe now"
-                            },
-                     "ar":  {
-                                "title":  "مطلوب اشتراك RACCOURCIS",
-                                "body":  "انتهت الفترة المجانية. لمواصلة استخدام RACCOURCIS، يرجى الاشتراك وإدخال مفتاح التفعيل الخاص بك.",
-                                "cta":  "اشترك الآن"
-                            },
-                     "ha":  {
-                                "title":  "Ana bukatar biyan kudi na RACCOURCIS",
-                                "body":  "Lokacin kyauta ya kare. Don ci gaba da amfani da RACCOURCIS, da fatan za a biya kudin rajista sannan a shigar da mabudin kunnawa.",
-                                "cta":  "Biya yanzu"
-                            }
-                 },
-    "licenses":  [
-
-                 ],
-    "announcement":  {
-                         "enabled":  true,
-                         "type":  "update",
-                         "text":  "Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !",
-                         "linkUrl":  "https://blackops722.github.io/",
-                         "linkLabel":  "Télécharger"
-                     }
+  "mode": "free",
+  "minVersion": "1.0.0",
+  "offlineGraceDays": 7,
+  "platforms": ["all"],
+  "price": "2 500 FCFA / mois",
+  "paymentUrl": "https://blackops722.github.io/",
+  "updateUrl": "https://blackops722.github.io/",
+  "contact": "ALFRED JOHNNY",
+  "blockedDevices": [],
+  "messages": {
+    "fr": {
+      "title": "Abonnement RACCOURCIS requis",
+      "body": "La période gratuite est terminée. Pour continuer à utiliser RACCOURCIS, veuillez souscrire à un abonnement et saisir votre clé d'activation.",
+      "cta": "Payer mon abonnement"
+    },
+    "en": {
+      "title": "RACCOURCIS Subscription Required",
+      "body": "The free period has ended. To continue using RACCOURCIS, please subscribe and enter your activation key.",
+      "cta": "Subscribe now"
+    },
+    "ar": {
+      "title": "مطلوب اشتراك RACCOURCIS",
+      "body": "انتهت الفترة المجانية. لمواصلة استخدام RACCOURCIS، يرجى الاشتراك وإدخال مفتاح التفعيل الخاص بك.",
+      "cta": "اشترك الآن"
+    },
+    "ha": {
+      "title": "Ana bukatar biyan kudi na RACCOURCIS",
+      "body": "Lokacin kyauta ya kare. Don ci gaba da amfani da RACCOURCIS, da fatan za a biya kudin rajista sannan a shigar da mabudin kunnawa.",
+      "cta": "Biya yanzu"
+    }
+  },
+  "licenses": [],
+  "announcement": {
+    "enabled": true,
+    "type": "update",
+    "text": "Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !",
+    "texts": {
+      "fr": "Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !",
+      "en": "New v1.5.0 release is live: built-in beginner tutorial, enriched C++ / Java / TypeScript builders, and Rust, Go, C# coming soon!",
+      "ar": "الإصدار الجديد v1.5.0 متاح الآن: دليل تفاعلي للمبتدئين، إضافات C++ وJava وTypeScript، ولغات Rust وGo وC# قريباً!",
+      "ha": "Sabuwar sigar v1.5.0 ta fito: koyarwa ga masu farawa, ƙarin C++ / Java / TypeScript, da Rust, Go, C# nan ba da jimawa ba!"
+    },
+    "linkUrl": "#telecharger",
+    "linkLabel": "Télécharger",
+    "linkLabels": {
+      "fr": "Télécharger",
+      "en": "Download",
+      "ar": "تحميل",
+      "ha": "Sauke"
+    }
+  }
 }
