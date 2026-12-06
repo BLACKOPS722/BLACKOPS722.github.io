@@ -4,125 +4,110 @@
   <script src="https://quge5.com/88/tag.min.js" data-zone="320657" async data-cfasync="false"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RACCOURCIS — Windows &amp; Android · ALFRED JOHNNY</title>
+  <title>RACCOURCIS — Studio de Code Windows &amp; Android · ALFRED JOHNNY</title>
   <meta
     name="description"
     content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Studio de code guidé 2× plus vite en Français, English, العربية et Hausa."
   />
   <meta name="author" content="ALFRED JOHNNY" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #070b16;
-      --surface: #0e1629;
-      --panel: #131e36;
-      --code-bg: #050914;
-      --border: rgba(148, 163, 184, 0.18);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
+      --bg: #050811;
+      --bg-elevated: #0b1120;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --panel: #131f38;
+      --code-bg: #040711;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #6366f1;
+      --blue: #2563eb;
       --cyan: #38bdf8;
-      --violet: #a855f7;
+      --indigo: #6366f1;
       --success: #22c55e;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
       overflow-x: hidden;
-      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Animated cyber-grid + ambient glowing orbs */
+    /* Pro Studio Background: Fine grid + top spotlight beam */
     .bg-grid {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(99, 102, 241, 0.045) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 40%, transparent 100%);
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
       pointer-events: none;
     }
 
-    .bg-orb {
+    .bg-spotlight {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(85px);
-      z-index: -1;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1100px;
+      height: 540px;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.24), rgba(56, 189, 248, 0.12) 45%, transparent 72%);
+      filter: blur(50px);
+      z-index: -2;
       pointer-events: none;
-      opacity: 0.45;
-      animation: floatOrb 12s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
-      width: 440px;
-      height: 440px;
-      top: -120px;
-      left: -80px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 70%);
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      top: 120px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.48), transparent 70%);
-      animation-delay: -5s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 28px) scale(1.08); }
-    }
-
-    /* Live Remote Announcement Banner */
+    /* Live Multilingual Announcement Ticker */
     .site-announcement {
       display: none;
       align-items: center;
       gap: 12px;
-      padding: 9px 16px;
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.26));
+      padding: 8px 18px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.2), rgba(37, 99, 235, 0.28), rgba(79, 70, 229, 0.22));
       border-bottom: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: #f8fafc;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 45;
     }
 
     .site-announcement.visible { display: flex; }
     .site-announcement.type-promo {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.22));
-      border-bottom-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.24));
+      border-bottom-color: rgba(16, 185, 129, 0.42);
     }
     .site-announcement.type-warning {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(239, 68, 68, 0.22));
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.22));
       border-bottom-color: rgba(245, 158, 11, 0.45);
     }
 
     .ann-badge {
       flex-shrink: 0;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.22);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.48);
       color: #7dd3fc;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -131,89 +116,117 @@
       flex: 1;
       overflow: hidden;
       white-space: nowrap;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     }
 
     .ann-track {
       display: inline-block;
-      padding-left: 100%;
-      animation: tickerMove 22s linear infinite;
+      padding-inline-start: 100%;
+      animation: tickerLtr 24s linear infinite;
+    }
+
+    [dir='rtl'] .ann-track {
+      animation-name: tickerRtl;
     }
 
     .site-announcement:hover .ann-track { animation-play-state: paused; }
 
-    @keyframes tickerMove {
+    @keyframes tickerLtr {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
 
+    @keyframes tickerRtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
     .ann-cta {
       flex-shrink: 0;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: #38bdf8;
-      color: #06101f;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
       text-decoration: none;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
+      transition: filter 0.16s, transform 0.16s;
     }
 
-    .container {
-      max-width: 1080px;
+    .ann-cta:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    /* Sticky Pro Glass Navbar */
+    .navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 22px 18px 72px;
-    }
-
-    /* Header */
-    header {
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       text-decoration: none;
       color: inherit;
     }
 
     .brand-logo-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-      animation: logoGlow 3.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes logoGlow {
-      0% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.28); }
-      100% { box-shadow: 0 0 28px rgba(99, 102, 241, 0.55); }
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.32);
+      flex-shrink: 0;
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       display: block;
     }
 
     .brand-name {
       font-weight: 900;
-      font-size: 1.18rem;
+      font-size: 1.06rem;
       letter-spacing: 0.08em;
+      line-height: 1.15;
     }
 
     .brand-author {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--cyan);
       font-weight: 700;
     }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-center a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: color 0.16s;
+    }
+
+    .nav-center a:hover { color: #ffffff; }
 
     .header-right {
       display: flex;
@@ -222,29 +235,12 @@
       flex-wrap: wrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-inline-end: 6px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: color 0.16s;
-    }
-
-    .nav-links a:hover { color: var(--cyan); }
-
     .lang-bar {
       display: inline-flex;
-      gap: 4px;
-      background: var(--surface);
+      gap: 3px;
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
-      padding: 4px;
+      padding: 3px;
       border-radius: 999px;
     }
 
@@ -252,7 +248,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
@@ -261,26 +257,33 @@
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
     }
 
     .version-pill {
-      padding: 6px 13px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       color: #7dd3fc;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       font-family: var(--font-mono);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 84px;
     }
 
     /* Hero */
     .hero {
       text-align: center;
-      padding: 46px 0 32px;
-      max-width: 860px;
+      padding: 58px 0 36px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -288,14 +291,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.16);
-      border: 1px solid rgba(99, 102, 241, 0.38);
-      color: #c7d2fe;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
       font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .pulse-dot {
@@ -303,26 +306,25 @@
       height: 8px;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
-      animation: pingDot 1.8s infinite;
+      animation: pingDot 2s infinite;
     }
 
     @keyframes pingDot {
-      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8); }
       70% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
       100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.6vw, 3.15rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.45rem);
       font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 16px;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
     }
 
     .hero h1 .grad {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #818cf8, #38bdf8);
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -333,20 +335,55 @@
       to { background-position: 220% center; }
     }
 
-    .hero p {
+    .hero-sub {
       color: var(--muted);
-      font-size: 1.04rem;
-      max-width: 680px;
-      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      max-width: 670px;
+      margin: 0 auto 28px;
     }
 
-    /* Interactive Live RACCOURCIS Studio Demo */
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-strip i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    /* Interactive Pro IDE Demo */
     .demo-shell {
-      margin: 0 auto 44px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(10, 15, 30, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(6, 10, 22, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 20px;
-      box-shadow: 0 26px 70px rgba(2, 6, 23, 0.75), 0 0 36px rgba(56, 189, 248, 0.12);
+      box-shadow: 0 30px 80px rgba(2, 6, 23, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
       overflow: hidden;
       text-align: start;
     }
@@ -355,38 +392,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 16px;
-      background: rgba(15, 22, 41, 0.95);
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.95);
       border-bottom: 1px solid var(--border);
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .demo-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .demo-dots { display: flex; align-items: center; gap: 7px; }
+    .demo-dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 
-    .demo-dots i {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-
-    .demo-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .demo-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .demo-tab {
       border: 1px solid var(--border);
-      background: rgba(20, 30, 54, 0.7);
+      background: rgba(15, 23, 42, 0.8);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       padding: 5px 11px;
       border-radius: 8px;
@@ -395,51 +417,52 @@
     }
 
     .demo-tab.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.3));
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(37, 99, 235, 0.35));
       border-color: var(--cyan);
       color: #e0f2fe;
     }
 
     .demo-speed-badge {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 900;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .demo-grid {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      min-height: 245px;
+      grid-template-columns: 1fr 1.38fr;
+      min-height: 255px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .demo-grid { grid-template-columns: 1fr; }
+      .nav-center { display: none; }
     }
 
     .demo-builder {
-      padding: 16px;
-      background: rgba(15, 22, 41, 0.75);
+      padding: 18px;
+      background: rgba(11, 17, 32, 0.8);
       border-inline-end: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .demo-trigger-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       background: var(--code-bg);
-      border: 1px solid rgba(99, 102, 241, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
 
     .demo-cursor {
@@ -452,51 +475,45 @@
       animation: blinkCursor 0.85s steps(1) infinite;
     }
 
-    @keyframes blinkCursor {
-      50% { opacity: 0; }
-    }
+    @keyframes blinkCursor { 50% { opacity: 0; } }
 
     .demo-kbd {
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(99, 102, 241, 0.26);
-      color: #c7d2fe;
+      background: rgba(37, 99, 235, 0.28);
+      color: #bfdbfe;
       font-weight: 800;
     }
 
-    .demo-checks {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .demo-checks { display: flex; flex-direction: column; gap: 8px; }
     .demo-check {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 0.78rem;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      font-size: 0.79rem;
       color: #e2e8f0;
-      opacity: 0.35;
-      transform: translateX(-4px);
+      opacity: 0.32;
+      transform: translateX(-5px);
       transition: all 0.35s ease;
     }
 
     .demo-check.on {
       opacity: 1;
       transform: translateX(0);
-      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.13);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .demo-check-box {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
       font-size: 0.7rem;
       font-weight: 900;
@@ -506,147 +523,286 @@
     }
 
     .demo-code-pane {
-      padding: 16px;
+      padding: 18px;
       background: var(--code-bg);
       font-family: var(--font-mono);
       font-size: 0.79rem;
-      line-height: 1.6;
-      color: #e0f2fe;
+      line-height: 1.65;
+      color: #e2e8f0;
       overflow-x: auto;
       white-space: pre;
     }
 
-    /* Download Cards */
+    .tok-kw { color: #38bdf8; font-weight: 700; }
+    .tok-str { color: #4ade80; }
+    .tok-tag { color: #60a5fa; }
+    .tok-fn { color: #c084fc; }
+    .tok-cm { color: #64748b; }
+
+    /* Section Headers */
     .section-head {
       text-align: center;
-      margin: 56px auto 26px;
+      margin: 76px auto 32px;
       max-width: 720px;
     }
 
     .section-kicker {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.11em;
       color: var(--cyan);
-      margin-bottom: 6px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.45rem, 3vw, 2.05rem);
-      font-weight: 900;
       margin-bottom: 8px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.94rem;
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Pro Download Cards with Cursor Spotlight */
     .download-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
 
     .dl-card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+      gap: 14px;
       text-align: start;
-      overflow: hidden;
+      transition: border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+      overflow: visible;
     }
+
+    .dl-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .dl-card:hover::before { opacity: 1; }
 
     .dl-card:hover {
-      border-color: rgba(56, 189, 248, 0.65);
+      border-color: rgba(56, 189, 248, 0.55);
       transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(2, 6, 23, 0.55);
+      box-shadow: 0 24px 54px rgba(2, 6, 23, 0.65);
     }
 
-    .dl-card.featured {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09), var(--surface));
+    .dl-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dl-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(37, 99, 235, 0.26));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      display: grid;
+      place-items: center;
     }
 
     .dl-tag {
-      display: inline-block;
-      align-self: flex-start;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.18);
-      color: #c7d2fe;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: #bfdbfe;
     }
 
-    .dl-card h3 { font-size: 1.15rem; font-weight: 800; }
-    .dl-card p { font-size: 0.87rem; color: var(--muted); flex: 1; }
+    .dl-card h3 { font-size: 1.18rem; font-weight: 800; }
+    .dl-card p { font-size: 0.88rem; color: var(--muted); flex: 1; }
 
+    /* Unified Electric Blue Animated Download Buttons */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 12px;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 13px;
       font-size: 0.92rem;
       font-weight: 800;
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.18s ease;
     }
-
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.38);
+      box-shadow: 0 8px 26px rgba(37, 99, 235, 0.42), 0 0 0 1px rgba(125, 211, 252, 0.28) inset;
     }
 
-    .btn-secondary {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::after,
+    .btn-primary.near::after {
+      left: 145%;
+    }
+
+    .btn-primary.near {
+      box-shadow: 0 10px 34px rgba(14, 165, 233, 0.55), 0 0 0 2px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 14px 38px rgba(14, 165, 233, 0.62), 0 0 0 2px rgba(125, 211, 252, 0.7);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-strong);
       color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Floating Interactive Hover Bot Companion */
+    .hover-bot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 80;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translate(-50%, calc(-100% + 14px)) scale(0.84);
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), left 0.22s ease, top 0.22s ease;
+    }
+
+    .hover-bot.show {
+      opacity: 1;
+      transform: translate(-50%, calc(-100% - 14px)) scale(1);
+    }
+
+    .hover-bot-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      filter: drop-shadow(0 12px 26px rgba(2, 6, 23, 0.78));
+    }
+
+    .bot-avatar {
+      width: 54px;
+      height: 54px;
+      animation: botFloat 1.8s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes botFloat {
+      0% { transform: translateY(0) rotate(-2deg); }
+      100% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .bot-bubble {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      border-radius: 14px;
+      padding: 9px 13px;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.3;
+      max-width: 215px;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.32);
+    }
+
+    .bot-bubble .bot-cta-sub {
+      display: block;
+      margin-top: 2px;
+      color: #38bdf8;
+      font-size: 0.75rem;
+    }
+
+    .bot-hand {
+      font-size: 1.55rem;
+      line-height: 1;
+      animation: handPoint 0.7s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.65));
+    }
+
+    @keyframes handPoint {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(7px); }
     }
 
     /* Step-by-Step Guide */
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
     }
 
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       transition: transform 0.22s, border-color 0.22s;
     }
 
     .step-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(99, 102, 241, 0.55);
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .step-num {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.34));
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(37, 99, 235, 0.35));
       border: 1px solid rgba(56, 189, 248, 0.45);
       color: #7dd3fc;
       font-family: var(--font-mono);
@@ -656,13 +812,13 @@
       place-items: center;
     }
 
-    .step-card h3 { font-size: 1rem; font-weight: 800; }
-    .step-card p { font-size: 0.85rem; color: var(--muted); }
+    .step-card h3 { font-size: 1.02rem; font-weight: 800; }
+    .step-card p { font-size: 0.86rem; color: var(--muted); }
 
     .step-code-pill {
       margin-top: auto;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
       background: var(--code-bg);
       border: 1px solid rgba(148, 163, 184, 0.16);
       font-family: var(--font-mono);
@@ -670,7 +826,7 @@
       color: #7dd3fc;
     }
 
-    /* Languages Matrix (Active + Coming Soon) */
+    /* Languages Matrix */
     .langs-grid {
       display: flex;
       flex-wrap: wrap;
@@ -682,11 +838,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 700;
       transition: transform 0.16s, border-color 0.16s;
     }
@@ -696,23 +852,13 @@
       border-color: rgba(56, 189, 248, 0.5);
     }
 
-    .lang-chip .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .lang-chip.soon {
-      opacity: 0.5;
-      filter: grayscale(0.8);
-      border-style: dashed;
-    }
-
+    .lang-chip .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .lang-chip.soon { opacity: 0.48; filter: grayscale(0.8); border-style: dashed; }
     .lang-chip.soon em {
       font-style: normal;
       font-size: 0.65rem;
       text-transform: uppercase;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.18);
       color: var(--muted);
@@ -720,21 +866,21 @@
 
     /* Features */
     .features {
-      margin-top: 46px;
+      margin-top: 56px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
     }
 
     .feat {
-      background: rgba(15, 22, 41, 0.8);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
     }
 
-    .feat h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--cyan); }
-    .feat p { font-size: 0.84rem; color: var(--muted); }
+    .feat h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--cyan); }
+    .feat p { font-size: 0.85rem; color: var(--muted); }
 
     /* Scroll reveal */
     .reveal {
@@ -742,33 +888,28 @@
       transform: translateY(18px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     footer {
-      margin-top: 62px;
-      padding-top: 22px;
+      margin-top: 72px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
-
     footer strong { color: var(--cyan); }
 
     /* Download Countdown Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
       display: none;
       place-items: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 90;
     }
 
     .modal-backdrop.open { display: grid; }
@@ -776,11 +917,11 @@
     .modal {
       width: 100%;
       max-width: 560px;
-      background: var(--surface);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--surface-solid);
+      border: 1px solid rgba(56, 189, 248, 0.42);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
     }
 
     .modal-head {
@@ -821,15 +962,15 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      background: linear-gradient(90deg, #0ea5e9, #2563eb);
       transition: width 0.25s linear;
     }
 
     .ad-slot {
       min-height: 108px;
       border-radius: 14px;
-      border: 1px dashed rgba(148, 163, 184, 0.3);
-      background: rgba(8, 12, 24, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      background: rgba(5, 8, 17, 0.78);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -853,20 +994,20 @@
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-spotlight" aria-hidden="true"></div>
 
-  <!-- BANNIÈRE D'ANNONCE DISTANTE (pilotée par publier-annonce.bat -> config.json) -->
+  <!-- BANNIÈRE D'ANNONCE DISTANTE MULTILINGUE (pilotée par config.json) -->
   <div id="site-announcement" class="site-announcement" role="region" aria-label="Annonce RACCOURCIS">
-    <span class="ann-badge">INFO</span>
+    <span id="site-announcement-badge" class="ann-badge">INFO</span>
     <div class="ann-marquee">
       <span id="site-announcement-text" class="ann-track"></span>
     </div>
-    <a id="site-announcement-link" class="ann-cta" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+    <a id="site-announcement-link" class="ann-cta" href="#telecharger" style="display:none;"></a>
   </div>
 
-  <div class="container">
-    <header>
+  <!-- NAVBAR PRO STICKY -->
+  <div class="navbar-wrap">
+    <header class="navbar">
       <a class="brand" href="./">
         <div class="brand-logo-wrap">
           <img src="./icon.svg" alt="Logo RACCOURCIS" />
@@ -877,13 +1018,13 @@
         </div>
       </a>
 
-      <div class="header-right">
-        <nav class="nav-links" aria-label="Navigation">
-          <a href="#telecharger" data-i18n="navDownload">Télécharger</a>
-          <a href="#guide" data-i18n="navGuide">Guide</a>
-          <a href="#langages" data-i18n="navLangs">Langages</a>
-        </nav>
+      <nav class="nav-center" aria-label="Navigation">
+        <a href="#telecharger" data-i18n="navDownload">Télécharger</a>
+        <a href="#guide" data-i18n="navGuide">Guide</a>
+        <a href="#langages" data-i18n="navLangs">Langages</a>
+      </nav>
 
+      <div class="header-right">
         <div class="lang-bar" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -893,7 +1034,32 @@
         <span id="version-badge" class="version-pill">v1.5.0</span>
       </div>
     </header>
+  </div>
 
+  <!-- PETIT BOT COMPAGNON QUI APPARAÎT AU SURVOL D'UN BOUTON DE TÉLÉCHARGEMENT -->
+  <div id="hover-bot" class="hover-bot" aria-hidden="true">
+    <div class="hover-bot-row">
+      <svg class="bot-avatar" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="6" x2="32" y2="14" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="5" r="3.5" fill="#38BDF8"/>
+        <rect x="12" y="14" width="40" height="30" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2.6"/>
+        <rect x="18" y="21" width="28" height="14" rx="6" fill="#040711"/>
+        <circle cx="26" cy="28" r="3.4" fill="#38BDF8"/>
+        <circle cx="38" cy="28" r="3.4" fill="#38BDF8"/>
+        <path d="M27 38.5C29 40.5 35 40.5 37 38.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="19" y="46" width="26" height="13" rx="6" fill="#1D4ED8" stroke="#7DD3FC" stroke-width="2"/>
+        <path d="M33 49L29 53.5H32.5L31 57L35.5 52.5H32L33 49Z" fill="#E0F2FE"/>
+      </svg>
+      <div class="bot-bubble">
+        <span id="bot-ask">Vous voulez télécharger ?</span>
+        <span id="bot-click" class="bot-cta-sub">Cliquez ici !</span>
+      </div>
+    </div>
+    <div class="bot-hand">👇</div>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-pill">
         <span class="pulse-dot"></span>
@@ -903,19 +1069,31 @@
         <span data-i18n="heroStart">Créez un projet, choisissez votre langage,</span>
         <span class="grad" data-i18n="heroHighlight">codez 2× plus vite.</span>
       </h1>
-      <p data-i18n="heroSub">
+      <p class="hero-sub" data-i18n="heroSub">
         Studio de développement guidé par formulaires contextuels pour Windows et Android.
         Configurez vos structures HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP et SQL sans erreur.
       </p>
 
-      <!-- DÉMO ANIMÉE EN DIRECT DU STUDIO RACCOURCIS -->
+      <div class="hero-cta-row">
+        <a href="#telecharger" class="btn btn-primary" data-i18n="heroCtaPrimary">Télécharger gratuitement</a>
+        <a href="#guide" class="btn btn-outline" data-i18n="heroCtaSecondary">Voir le guide étape par étape</a>
+      </div>
+
+      <div class="trust-strip">
+        <span><i></i><b data-i18n="trust1">Windows 10 / 11 (.exe)</b></span>
+        <span><i></i><b data-i18n="trust2">Android APK signé</b></span>
+        <span><i></i><b data-i18n="trust3">Fonctionne hors-ligne</b></span>
+        <span><i></i><b data-i18n="trust4">Mises à jour intégrées</b></span>
+      </div>
+
+      <!-- DÉMO ANIMÉE EN DIRECT DU STUDIO -->
       <div class="demo-shell" dir="ltr">
         <div class="demo-topbar">
           <div class="demo-dots">
             <i style="background:#ef4444"></i>
             <i style="background:#f59e0b"></i>
             <i style="background:#22c55e"></i>
-            <span style="margin-left:8px;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);">RACCOURCIS Studio</span>
+            <span style="margin-left:8px;font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);">RACCOURCIS Studio</span>
           </div>
           <div class="demo-tabs">
             <button type="button" class="demo-tab active" data-demo="html">HTML · START</button>
@@ -937,39 +1115,54 @@
       </div>
     </section>
 
-    <!-- TÉLÉCHARGEMENT -->
+    <!-- TÉLÉCHARGEMENT (3 BOUTONS BLEUS + ANIMATION PROXIMITÉ + PETIT BOT) -->
     <section id="telecharger" class="reveal">
-      <div class="section-head" style="margin-top:0;">
+      <div class="section-head">
         <span class="section-kicker" data-i18n="dlKicker">TÉLÉCHARGEMENT OFFICIEL</span>
         <h2 data-i18n="dlHeading">Choisissez votre plateforme</h2>
         <p data-i18n="dlSub">Versions signées et vérifiées avec mises à jour automatiques intégrées.</p>
       </div>
 
       <div class="download-grid">
-        <article class="dl-card featured">
-          <span class="dl-tag" data-i18n="winTag">Windows · Recommandé</span>
+        <article class="dl-card">
+          <div class="dl-card-head">
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
+            </div>
+            <span class="dl-tag" data-i18n="winTag">Windows · Recommandé</span>
+          </div>
           <h3 data-i18n="winTitle">Installateur Windows (.exe)</h3>
           <p data-i18n="winDesc">Installation complète avec raccourci Bureau et mises à jour automatiques.</p>
-          <button type="button" class="btn btn-primary" data-target="winSetup" data-i18n="winBtn">
+          <button type="button" class="btn btn-primary dl-action-btn" data-target="winSetup" data-i18n="winBtn">
             Télécharger Windows Setup
           </button>
         </article>
 
-        <article class="dl-card featured">
-          <span class="dl-tag" data-i18n="apkTag">Android Mobile</span>
+        <article class="dl-card">
+          <div class="dl-card-head">
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.18-.68.5.5 0 0 0-.68.18l-1.88 3.24A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.7 1.04L5.42 5.8a.5.5 0 0 0-.68-.18.5.5 0 0 0-.18.68L6.4 9.48C3.78 10.9 2 13.5 2 16.5h20c0-3-1.78-5.6-4.4-7.02zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+            </div>
+            <span class="dl-tag" data-i18n="apkTag">Android Mobile</span>
+          </div>
           <h3 data-i18n="apkTitle">Application Android (.apk)</h3>
           <p data-i18n="apkDesc">Version officielle signée avec onglets défilants tactiles et constructeurs en tiroir.</p>
-          <button type="button" class="btn btn-primary" data-target="androidApk" data-i18n="apkBtn">
+          <button type="button" class="btn btn-primary dl-action-btn" data-target="androidApk" data-i18n="apkBtn">
             Télécharger APK Android
           </button>
         </article>
 
         <article class="dl-card">
-          <span class="dl-tag" data-i18n="portTag">Windows · Sans installation</span>
+          <div class="dl-card-head">
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <span class="dl-tag" data-i18n="portTag">Windows · Sans installation</span>
+          </div>
           <h3 data-i18n="portTitle">Version Portable (.exe)</h3>
           <p data-i18n="portDesc">Un seul fichier autonome prêt à lancer immédiatement depuis une clé USB ou un dossier.</p>
-          <button type="button" class="btn btn-secondary" data-target="winPortable" data-i18n="portBtn">
-            Télécharger Portable
+          <button type="button" class="btn btn-primary dl-action-btn" data-target="winPortable" data-i18n="portBtn">
+            Télécharger Portable (.exe)
           </button>
         </article>
       </div>
@@ -1014,7 +1207,7 @@
       </div>
     </section>
 
-    <!-- LANGAGES DISPONIBLES + BIENTÔT -->
+    <!-- LANGAGES -->
     <section id="langages" class="reveal">
       <div class="section-head">
         <span class="section-kicker" data-i18n="langsKicker">MULTI-LANGAGES</span>
@@ -1067,7 +1260,7 @@
     <footer>
       <p>© 2026 <strong>ALFRED JOHNNY</strong> — RACCOURCIS</p>
     </footer>
-  </div>
+  </main>
 
   <!-- FENÊTRE DE PRÉPARATION DE TÉLÉCHARGEMENT (5 SECONDES) -->
   <div id="ad-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -1107,10 +1300,21 @@
         navDownload: 'Télécharger',
         navGuide: 'Guide',
         navLangs: 'Langages',
+        annBadge: 'NOUVEAU',
+        annCtaDefault: 'Télécharger',
+        annFallback: 'Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !',
+        botAsk: 'Vous voulez télécharger ?',
+        botClick: 'Cliquez ici !',
         heroBadge: 'Windows & Android · 100 % Gratuit · 4 Langues',
         heroStart: 'Créez un projet, choisissez votre langage,',
         heroHighlight: 'codez 2× plus vite.',
         heroSub: 'Studio de développement guidé par formulaires contextuels pour Windows et Android. Configurez vos structures HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP et SQL sans erreur.',
+        heroCtaPrimary: 'Télécharger gratuitement',
+        heroCtaSecondary: 'Voir le guide étape par étape',
+        trust1: 'Windows 10 / 11 (.exe)',
+        trust2: 'Android APK signé',
+        trust3: 'Fonctionne hors-ligne',
+        trust4: 'Mises à jour intégrées',
         dlKicker: 'TÉLÉCHARGEMENT OFFICIEL',
         dlHeading: 'Choisissez votre plateforme',
         dlSub: 'Versions signées et vérifiées avec mises à jour automatiques intégrées.',
@@ -1125,7 +1329,7 @@
         portTag: 'Windows · Sans installation',
         portTitle: 'Version Portable (.exe)',
         portDesc: 'Un seul fichier autonome prêt à lancer immédiatement depuis une clé USB ou un dossier.',
-        portBtn: 'Télécharger Portable',
+        portBtn: 'Télécharger Portable (.exe)',
         guideKicker: "MODE D'EMPLOI",
         guideHeading: 'Comment utiliser RACCOURCIS étape par étape',
         guideSub: "Idéal pour les débutants comme pour les développeurs qui veulent aller à l'essentiel.",
@@ -1162,10 +1366,21 @@
         navDownload: 'Download',
         navGuide: 'Guide',
         navLangs: 'Languages',
+        annBadge: 'UPDATE',
+        annCtaDefault: 'Download',
+        annFallback: 'New v1.5.0 release is live: built-in beginner tutorial, enriched C++ / Java / TypeScript builders, and Rust, Go, C# coming soon!',
+        botAsk: 'Want to download?',
+        botClick: 'Click here!',
         heroBadge: 'Windows & Android · 100% Free · 4 Languages',
         heroStart: 'Create a project, pick your language,',
         heroHighlight: 'code 2× faster.',
         heroSub: 'Form-guided development studio for Windows and Android. Build clean HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP and SQL structures without syntax errors.',
+        heroCtaPrimary: 'Download for free',
+        heroCtaSecondary: 'See step-by-step guide',
+        trust1: 'Windows 10 / 11 (.exe)',
+        trust2: 'Signed Android APK',
+        trust3: 'Works offline',
+        trust4: 'Built-in auto updates',
         dlKicker: 'OFFICIAL DOWNLOAD',
         dlHeading: 'Choose your platform',
         dlSub: 'Signed, verified builds with built-in automatic updates.',
@@ -1180,7 +1395,7 @@
         portTag: 'Windows · No install',
         portTitle: 'Portable Version (.exe)',
         portDesc: 'Single standalone executable ready to launch anywhere.',
-        portBtn: 'Download Portable',
+        portBtn: 'Download Portable (.exe)',
         guideKicker: 'HOW IT WORKS',
         guideHeading: 'How to use RACCOURCIS step by step',
         guideSub: 'Designed for beginners and developers who want clean code faster.',
@@ -1217,10 +1432,21 @@
         navDownload: 'تحميل',
         navGuide: 'الدليل',
         navLangs: 'اللغات',
+        annBadge: 'تحديث',
+        annCtaDefault: 'تحميل',
+        annFallback: 'الإصدار الجديد v1.5.0 متاح الآن: دليل تفاعلي للمبتدئين، إضافات C++ وJava وTypeScript، ولغات Rust وGo وC# قريباً!',
+        botAsk: 'هل تريد التحميل؟',
+        botClick: 'انقر هنا!',
         heroBadge: 'ويندوز وأندرويد · مجاني 100% · 4 لغات',
         heroStart: 'أنشئ مشروعاً، اختر لغتك،',
         heroHighlight: 'وبرمج بسرعة مضاعفة 2×.',
         heroSub: 'استوديو تطوير موجّه بالنماذج لنظامي ويندوز وأندرويد لتوليد أكواد HTML وCSS وJavaScript وTypeScript وPython وC++ وJava وPHP وSQL بدون أخطاء.',
+        heroCtaPrimary: 'تحميل مجاني الآن',
+        heroCtaSecondary: 'شاهد الدليل خطوة بخطوة',
+        trust1: 'ويندوز 10 / 11 (.exe)',
+        trust2: 'تطبيق أندرويد APK موقّع',
+        trust3: 'يعمل بدون إنترنت',
+        trust4: 'تحديثات تلقائية مدمجة',
         dlKicker: 'التحميل الرسمي',
         dlHeading: 'اختر منصتك',
         dlSub: 'إصدارات رسمية موقّعة مع تحديثات تلقائية مدمجة.',
@@ -1235,7 +1461,7 @@
         portTag: 'ويندوز · بدون تثبيت',
         portTitle: 'النسخة المحمولة (.exe)',
         portDesc: 'ملف واحد جاهز للتشغيل فوراً بدون تثبيت.',
-        portBtn: 'تحميل النسخة المحمولة',
+        portBtn: 'تحميل النسخة المحمولة (.exe)',
         guideKicker: 'طريقة الاستخدام',
         guideHeading: 'كيف تستخدم RACCOURCIS خطوة بخطوة',
         guideSub: 'مصمم للمبتدئين والمطورين لإنجاز المشاريع بسرعة ودقة.',
@@ -1272,10 +1498,21 @@
         navDownload: 'Sauke',
         navGuide: 'Jagora',
         navLangs: 'Harsuna',
+        annBadge: 'SABO',
+        annCtaDefault: 'Sauke',
+        annFallback: 'Sabuwar sigar v1.5.0 ta fito: koyarwa ga masu farawa, ƙarin C++ / Java / TypeScript, da Rust, Go, C# nan ba da jimawa ba!',
+        botAsk: 'Kuna son saukewa?',
+        botClick: 'Danna nan!',
         heroBadge: 'Windows & Android · Kyauta 100% · Harsuna 4',
         heroStart: 'Ƙirƙiri aiki, zaɓi yarenka,',
         heroHighlight: 'rubuta lamba ninki 2× da sauri.',
         heroSub: 'Manhajar rubuta lamba mai fom don Windows da Android. Gina HTML, CSS, JavaScript, TypeScript, Python, C++, Java, PHP da SQL ba tare da kuskure ba.',
+        heroCtaPrimary: 'Sauke kyauta yanzu',
+        heroCtaSecondary: 'Duba jagorar mataki-mataki',
+        trust1: 'Windows 10 / 11 (.exe)',
+        trust2: 'Android APK ingantacce',
+        trust3: 'Yana aiki ba tare da intanet ba',
+        trust4: 'Sabuntawa kai tsaye',
         dlKicker: 'SAUKEWA TA HUKUMA',
         dlHeading: 'Zaɓi na’urarka',
         dlSub: 'Manhaja ingantacciya mai sabuntawa kai tsaye.',
@@ -1290,7 +1527,7 @@
         portTag: 'Windows · Ba tare da shigarwa ba',
         portTitle: 'Sigar Portable (.exe)',
         portDesc: 'Fayil guda ɗaya wanda ke aiki nan take.',
-        portBtn: 'Sauke Portable',
+        portBtn: 'Sauke Portable (.exe)',
         guideKicker: 'YADDA AKE AMFANI',
         guideHeading: 'Yadda ake amfani da RACCOURCIS mataki-mataki',
         guideSub: 'Mai sauƙi ga masu farawa da ƙwararrun masu shirya manhaja.',
@@ -1307,7 +1544,7 @@
         langsSub: 'Gajerun hanyoyi masu inganci tare da ƙara sabbin yaruka a kowane sabuntawa.',
         soonWord: 'Nan gaba',
         f1Title: 'Gina lamba da fom',
-        f1Desc: 'Bude START, HEAD, NAV, FORM, FLEX, GRID ko CLASS ka zaɓi abin da kake so.',
+        f1Desc: 'Buɗe START, HEAD, NAV, FORM, FLEX, GRID ko CLASS ka zaɓi abin da kake so.',
         f2Title: 'Koyarwa ga masu farawa',
         f2Desc: 'Jagorar mataki-mataki a cikin manhajar domin kowa ya fara cikin minti 1.',
         f3Title: 'Dubawa nan take',
@@ -1323,98 +1560,52 @@
       },
     };
 
-    // Interactive Studio Demo Scenarios
-    const DEMOS = {
-      html: {
-        trigger: 'start',
-        checks: ['Doctype HTML5 + UTF-8', 'Feuille style.css liée', 'Barre de navigation + Script app.js'],
-        code: `<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8" />\n  <title>MonProjet</title>\n  <link rel="stylesheet" href="style.css" />\n</head>\n<body>\n  <nav class="navbar">RACCOURCIS</nav>\n  <script src="app.js"><\/script>\n</body>\n</html>`,
-      },
-      cpp: {
-        trigger: 'class',
-        checks: ['Attributs privés (nom, email)', 'Constructeur std::move()', 'Getters const + afficher()'],
-        code: `class Utilisateur {\nprivate:\n    std::string nom;\n    std::string email;\npublic:\n    Utilisateur(std::string n, std::string e)\n        : nom(std::move(n)), email(std::move(e)) {}\n    void afficher() const {\n        std::cout << nom << " | " << email << std::endl;\n    }\n};`,
-      },
-      python: {
-        trigger: 'def',
-        checks: ['Paramètres typés (prix, qte)', 'Docstring automatique', 'Protection try / except'],
-        code: `def calculer_total(prix: float, qte: int) -> float:\n    """Calcule et retourne le montant total."""\n    try:\n        return round(prix * qte, 2)\n    except Exception as err:\n        print("Erreur :", err)\n        return 0.0`,
-      },
-    };
+    // Stored announcement config for instant re-rendering on language switch
+    let remoteAnnouncement = null;
+    let currentLang = 'fr';
 
-    const DEMO_KEYS = ['html', 'cpp', 'python'];
-    let demoIdx = 0;
-    let demoTimers = [];
+    function renderAnnouncement() {
+      const bar = document.getElementById('site-announcement');
+      const badge = document.getElementById('site-announcement-badge');
+      const txt = document.getElementById('site-announcement-text');
+      const lnk = document.getElementById('site-announcement-link');
+      const dict = I18N[currentLang] || I18N.fr;
 
-    function clearDemoTimers() {
-      demoTimers.forEach((id) => clearTimeout(id));
-      demoTimers = [];
-    }
-
-    function runDemo(key) {
-      clearDemoTimers();
-      const d = DEMOS[key];
-      document.querySelectorAll('.demo-tab').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-demo') === key);
-      });
-
-      const typedEl = document.getElementById('demo-typed');
-      const checksEl = document.getElementById('demo-checks');
-      const codeEl = document.getElementById('demo-code');
-
-      typedEl.textContent = '';
-      codeEl.textContent = '';
-      checksEl.innerHTML = d.checks
-        .map((label) => `<div class="demo-check"><span class="demo-check-box">✓</span><span>${label}</span></div>`)
-        .join('');
-
-      // 1) Type trigger
-      for (let i = 0; i <= d.trigger.length; i++) {
-        demoTimers.push(setTimeout(() => {
-          typedEl.textContent = d.trigger.slice(0, i);
-        }, i * 85));
+      if (!remoteAnnouncement || !remoteAnnouncement.enabled) {
+        bar.classList.remove('visible');
+        return;
       }
 
-      // 2) Tick checkboxes
-      const checkEls = checksEl.querySelectorAll('.demo-check');
-      checkEls.forEach((el, idx) => {
-        demoTimers.push(setTimeout(() => el.classList.add('on'), 620 + idx * 240));
-      });
+      const localizedText =
+        (remoteAnnouncement.texts && remoteAnnouncement.texts[currentLang]) ||
+        (currentLang === 'fr' ? remoteAnnouncement.text : dict.annFallback) ||
+        remoteAnnouncement.text;
 
-      // 3) Stream generated code rapidly
-      const lines = d.code.split('\n');
-      lines.forEach((_, idx) => {
-        demoTimers.push(setTimeout(() => {
-          codeEl.textContent = lines.slice(0, idx + 1).join('\n');
-        }, 1250 + idx * 95));
-      });
+      if (!localizedText) {
+        bar.classList.remove('visible');
+        return;
+      }
 
-      // 4) Auto-advance to next language
-      demoTimers.push(setTimeout(() => {
-        demoIdx = (DEMO_KEYS.indexOf(key) + 1) % DEMO_KEYS.length;
-        runDemo(DEMO_KEYS[demoIdx]);
-      }, 6800));
+      bar.className = 'site-announcement visible type-' + (remoteAnnouncement.type || 'info');
+      badge.textContent = dict.annBadge;
+
+      // Restart marquee cleanly when language/direction changes
+      txt.style.animation = 'none';
+      txt.textContent = localizedText;
+      void txt.offsetWidth;
+      txt.style.animation = '';
+
+      if (remoteAnnouncement.linkUrl) {
+        lnk.href = remoteAnnouncement.linkUrl;
+        lnk.textContent =
+          (remoteAnnouncement.linkLabels && remoteAnnouncement.linkLabels[currentLang]) ||
+          dict.annCtaDefault;
+        lnk.style.display = 'inline-block';
+      } else {
+        lnk.style.display = 'none';
+      }
     }
 
-    document.querySelectorAll('.demo-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-demo');
-        if (key && DEMOS[key]) runDemo(key);
-      });
-    });
-
-    runDemo('html');
-
-    // Scroll reveal animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add('visible');
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // Language switching
-    let currentLang = 'fr';
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'fr';
       const dict = I18N[currentLang];
@@ -1427,6 +1618,9 @@
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
       });
+      document.getElementById('bot-ask').textContent = dict.botAsk;
+      document.getElementById('bot-click').textContent = dict.botClick;
+      renderAnnouncement();
     }
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -1439,29 +1633,198 @@
     else if (navLang.startsWith('en')) applyLanguage('en');
     else applyLanguage('fr');
 
-    // Load live remote announcement from ./config.json
     async function loadAnnouncement() {
       try {
         const res = await fetch('./config.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const cfg = await res.json();
-        const ann = cfg && cfg.announcement;
-        if (!ann || !ann.enabled || !ann.text) return;
-        const bar = document.getElementById('site-announcement');
-        const txt = document.getElementById('site-announcement-text');
-        const lnk = document.getElementById('site-announcement-link');
-        bar.className = 'site-announcement visible type-' + (ann.type || 'info');
-        txt.textContent = ann.text;
-        if (ann.linkUrl) {
-          lnk.href = ann.linkUrl;
-          lnk.textContent = ann.linkLabel || 'Voir';
-          lnk.style.display = 'inline-block';
+        if (cfg && cfg.announcement) {
+          remoteAnnouncement = cfg.announcement;
+          renderAnnouncement();
         }
       } catch {
         // Ignore
       }
     }
     loadAnnouncement();
+
+    // Interactive Studio Demo with Syntax Highlighting
+    const DEMOS = {
+      html: {
+        trigger: 'start',
+        checks: ['Doctype HTML5 + UTF-8', 'Feuille style.css liée', 'Barre de navigation + app.js'],
+        lines: [
+          '<span class="tok-cm">&lt;!DOCTYPE html&gt;</span>',
+          '<span class="tok-tag">&lt;html</span> <span class="tok-kw">lang</span>=<span class="tok-str">"fr"</span><span class="tok-tag">&gt;</span>',
+          '<span class="tok-tag">&lt;head&gt;</span>',
+          '  <span class="tok-tag">&lt;meta</span> <span class="tok-kw">charset</span>=<span class="tok-str">"UTF-8"</span> <span class="tok-tag">/&gt;</span>',
+          '  <span class="tok-tag">&lt;title&gt;</span>MonProjet<span class="tok-tag">&lt;/title&gt;</span>',
+          '  <span class="tok-tag">&lt;link</span> <span class="tok-kw">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-kw">href</span>=<span class="tok-str">"style.css"</span> <span class="tok-tag">/&gt;</span>',
+          '<span class="tok-tag">&lt;/head&gt;</span>',
+          '<span class="tok-tag">&lt;body&gt;</span>',
+          '  <span class="tok-tag">&lt;nav</span> <span class="tok-kw">class</span>=<span class="tok-str">"navbar"</span><span class="tok-tag">&gt;</span>RACCOURCIS<span class="tok-tag">&lt;/nav&gt;</span>',
+          '  <span class="tok-tag">&lt;script</span> <span class="tok-kw">src</span>=<span class="tok-str">"app.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>',
+          '<span class="tok-tag">&lt;/body&gt;</span>',
+        ],
+      },
+      cpp: {
+        trigger: 'class',
+        checks: ['Attributs privés (nom, email)', 'Constructeur std::move()', 'Méthode afficher() const'],
+        lines: [
+          '<span class="tok-kw">class</span> <span class="tok-fn">Utilisateur</span> {',
+          '<span class="tok-kw">private</span>:',
+          '    std::string nom;',
+          '    std::string email;',
+          '<span class="tok-kw">public</span>:',
+          '    <span class="tok-fn">Utilisateur</span>(std::string n, std::string e)',
+          '        : nom(std::move(n)), email(std::move(e)) {}',
+          '    <span class="tok-kw">void</span> <span class="tok-fn">afficher</span>() <span class="tok-kw">const</span> {',
+          '        std::cout &lt;&lt; nom &lt;&lt; <span class="tok-str">" | "</span> &lt;&lt; email &lt;&lt; std::endl;',
+          '    }',
+          '};',
+        ],
+      },
+      python: {
+        trigger: 'def',
+        checks: ['Paramètres typés (prix, qte)', 'Docstring automatique', 'Protection try / except'],
+        lines: [
+          '<span class="tok-kw">def</span> <span class="tok-fn">calculer_total</span>(prix: <span class="tok-tag">float</span>, qte: <span class="tok-tag">int</span>) -&gt; <span class="tok-tag">float</span>:',
+          '    <span class="tok-str">"""Calcule et retourne le montant total."""</span>',
+          '    <span class="tok-kw">try</span>:',
+          '        <span class="tok-kw">return</span> round(prix * qte, 2)',
+          '    <span class="tok-kw">except</span> Exception <span class="tok-kw">as</span> err:',
+          '        print(<span class="tok-str">"Erreur :"</span>, err)',
+          '        <span class="tok-kw">return</span> 0.0',
+        ],
+      },
+    };
+
+    const DEMO_KEYS = ['html', 'cpp', 'python'];
+    let demoTimers = [];
+
+    function runDemo(key) {
+      demoTimers.forEach((id) => clearTimeout(id));
+      demoTimers = [];
+      const d = DEMOS[key];
+      document.querySelectorAll('.demo-tab').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-demo') === key);
+      });
+
+      const typedEl = document.getElementById('demo-typed');
+      const checksEl = document.getElementById('demo-checks');
+      const codeEl = document.getElementById('demo-code');
+
+      typedEl.textContent = '';
+      codeEl.innerHTML = '';
+      checksEl.innerHTML = d.checks
+        .map((label) => `<div class="demo-check"><span class="demo-check-box">✓</span><span>${label}</span></div>`)
+        .join('');
+
+      for (let i = 0; i <= d.trigger.length; i++) {
+        demoTimers.push(setTimeout(() => { typedEl.textContent = d.trigger.slice(0, i); }, i * 85));
+      }
+
+      checksEl.querySelectorAll('.demo-check').forEach((el, idx) => {
+        demoTimers.push(setTimeout(() => el.classList.add('on'), 600 + idx * 230));
+      });
+
+      d.lines.forEach((_, idx) => {
+        demoTimers.push(setTimeout(() => {
+          codeEl.innerHTML = d.lines.slice(0, idx + 1).join('\n');
+        }, 1220 + idx * 95));
+      });
+
+      demoTimers.push(setTimeout(() => {
+        const nextKey = DEMO_KEYS[(DEMO_KEYS.indexOf(key) + 1) % DEMO_KEYS.length];
+        runDemo(nextKey);
+      }, 6900));
+    }
+
+    document.querySelectorAll('.demo-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-demo');
+        if (key && DEMOS[key]) runDemo(key);
+      });
+    });
+    runDemo('html');
+
+    // Cursor Proximity Glow + Magnetic Pull + Little Pointing Bot on Download Buttons
+    const dlCards = document.querySelectorAll('.dl-card');
+    const dlButtons = document.querySelectorAll('.dl-action-btn');
+    const hoverBot = document.getElementById('hover-bot');
+    let activeBotBtn = null;
+
+    dlCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    function positionBotAbove(btn) {
+      const r = btn.getBoundingClientRect();
+      const centerX = Math.max(130, Math.min(window.innerWidth - 130, r.left + r.width / 2));
+      hoverBot.style.left = centerX + 'px';
+      hoverBot.style.top = r.top + 'px';
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      dlButtons.forEach((btn) => {
+        const r = btn.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 130) {
+          btn.classList.add('near');
+          const pull = Math.max(0, 1 - dist / 130);
+          btn.style.transform = `translate(${(dx * 0.08 * pull).toFixed(1)}px, ${(dy * 0.1 * pull).toFixed(1)}px)`;
+        } else {
+          btn.classList.remove('near');
+          btn.style.transform = '';
+        }
+      });
+
+      if (activeBotBtn) positionBotAbove(activeBotBtn);
+    });
+
+    dlButtons.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        activeBotBtn = btn;
+        positionBotAbove(btn);
+        hoverBot.classList.add('show');
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (activeBotBtn === btn) {
+          activeBotBtn = null;
+          hoverBot.classList.remove('show');
+        }
+      });
+      btn.addEventListener('focus', () => {
+        activeBotBtn = btn;
+        positionBotAbove(btn);
+        hoverBot.classList.add('show');
+      });
+      btn.addEventListener('blur', () => {
+        if (activeBotBtn === btn) {
+          activeBotBtn = null;
+          hoverBot.classList.remove('show');
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (activeBotBtn) positionBotAbove(activeBotBtn);
+    }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
     // Fetch latest release assets from public GitHub Releases
     const REPO = 'BLACKOPS722/BLACKOPS722.github.io';
@@ -1488,7 +1851,6 @@
         const setup = assets.find((a) => /setup.*\.exe$/i.test(a.name));
         const portable = assets.find((a) => /\.exe$/i.test(a.name) && !/setup/i.test(a.name));
         const apk = assets.find((a) => /\.apk$/i.test(a.name));
-
         if (setup) downloadLinks.winSetup = setup.browser_download_url;
         if (portable) downloadLinks.winPortable = portable.browser_download_url;
         if (apk) downloadLinks.androidApk = apk.browser_download_url;
@@ -1507,6 +1869,9 @@
     let timerId = null;
 
     function openDownloadModal(targetKey) {
+      hoverBot.classList.remove('show');
+      activeBotBtn = null;
+
       const url = downloadLinks[targetKey] || RELEASE_FALLBACK;
       const labels = {
         winSetup: `RACCOURCIS ${latestVersion} — Windows Setup (.exe)`,
