@@ -10,6 +10,8 @@
     content="Téléchargez RACCOURCIS par ALFRED JOHNNY pour Windows et Android APK. Studio de code guidé 2× plus vite en Français, English, العربية et Hausa."
   />
   <meta name="author" content="ALFRED JOHNNY" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,16 +19,16 @@
 
   <style>
     :root {
-      --bg: #050811;
-      --bg-elevated: #0b1120;
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-solid: #0f172a;
-      --panel: #131f38;
-      --code-bg: #040711;
+      --bg: #0d1322;
+      --bg-elevated: #131b2e;
+      --surface: rgba(21, 29, 46, 0.84);
+      --surface-solid: #151d2e;
+      --panel: #1b253b;
+      --code-bg: #101624;
       --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.26);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #e6edf7;
+      --muted: #9aa7bd;
       --blue: #2563eb;
       --cyan: #38bdf8;
       --indigo: #6366f1;
@@ -1293,6 +1295,22 @@
   </div>
 
   <script>
+    // Anti-clickjacking & basic client-side inspection shield
+    if (window.top !== window.self) {
+      try { window.top.location = window.self.location; } catch { document.body.innerHTML = ''; }
+    }
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      const k = String(e.key || '').toUpperCase();
+      if (
+        k === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && (k === 'U' || k === 'S')) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'I' || k === 'J' || k === 'C'))
+      ) {
+        e.preventDefault();
+      }
+    });
+
     const I18N = {
       fr: {
         dir: 'ltr',
