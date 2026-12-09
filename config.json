@@ -1,6 +1,6 @@
 {
   "mode": "free",
-  "minVersion": "1.0.0",
+  "minVersion": "1.6.0",
   "offlineGraceDays": 7,
   "platforms": ["all"],
   "price": "2 500 FCFA / mois",
@@ -34,12 +34,12 @@
   "announcement": {
     "enabled": true,
     "type": "update",
-    "text": "Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !",
+    "text": "RACCOURCIS v1.6 disponible : interface douce pour les yeux, +170 balises & codes, recherche rapide, erreurs en direct et aperçu plein écran Android !",
     "texts": {
-      "fr": "Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !",
-      "en": "New v1.5.0 release is live: built-in beginner tutorial, enriched C++ / Java / TypeScript builders, and Rust, Go, C# coming soon!",
-      "ar": "الإصدار الجديد v1.5.0 متاح الآن: دليل تفاعلي للمبتدئين، إضافات C++ وJava وTypeScript، ولغات Rust وGo وC# قريباً!",
-      "ha": "Sabuwar sigar v1.5.0 ta fito: koyarwa ga masu farawa, ƙarin C++ / Java / TypeScript, da Rust, Go, C# nan ba da jimawa ba!"
+      "fr": "RACCOURCIS v1.6 disponible : interface douce pour les yeux, +170 balises & codes, recherche rapide, erreurs en direct et aperçu plein écran Android !",
+      "en": "RACCOURCIS v1.6 is live: eye-care studio UI, 170+ code tags & snippets, instant search, live error checks, and Android fullscreen preview!",
+      "ar": "إصدار RACCOURCIS v1.6 متاح الآن: واجهة مريحة للعين، أكثر من 170 وسماً واختصاراً، بحث فوري، فحص أخطاء مباشر، ومعاينة ملء الشاشة لأندرويد!",
+      "ha": "RACCOURCIS v1.6 ya fito: tsari mai laushi ga ido, gajerun code 170+, bincike nan take, gano kuskure kai tsaye, da cikakken allo a Android!"
     },
     "linkUrl": "#telecharger",
     "linkLabel": "Télécharger",
