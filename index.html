@@ -1031,7 +1031,7 @@
           <button type="button" class="lang-btn" data-lang="ar">العربية</button>
           <button type="button" class="lang-btn" data-lang="ha">Hausa</button>
         </div>
-        <span id="version-badge" class="version-pill">v1.5.0</span>
+        <span id="version-badge" class="version-pill">v1.6.0</span>
       </div>
     </header>
   </div>
@@ -1100,7 +1100,7 @@
             <button type="button" class="demo-tab" data-demo="cpp">C++ · CLASS</button>
             <button type="button" class="demo-tab" data-demo="python">PYTHON · DEF</button>
           </div>
-          <span class="demo-speed-badge">⚡ 2× PLUS VITE</span>
+          <span class="demo-speed-badge" data-i18n="demoSpeed">⚡ 2× PLUS VITE</span>
         </div>
         <div class="demo-grid">
           <div class="demo-builder">
@@ -1302,7 +1302,8 @@
         navLangs: 'Langages',
         annBadge: 'NOUVEAU',
         annCtaDefault: 'Télécharger',
-        annFallback: 'Nouvelle version v1.5.0 disponible : didacticiel débutant, C++ / Java / TypeScript enrichis et Rust, Go, C# bientôt !',
+        annFallback: 'RACCOURCIS v1.6 disponible : interface douce pour les yeux, +170 balises & codes, recherche rapide, erreurs en direct et aperçu plein écran Android !',
+        demoSpeed: '⚡ 2× PLUS VITE',
         botAsk: 'Vous voulez télécharger ?',
         botClick: 'Cliquez ici !',
         heroBadge: 'Windows & Android · 100 % Gratuit · 4 Langues',
@@ -1368,7 +1369,8 @@
         navLangs: 'Languages',
         annBadge: 'UPDATE',
         annCtaDefault: 'Download',
-        annFallback: 'New v1.5.0 release is live: built-in beginner tutorial, enriched C++ / Java / TypeScript builders, and Rust, Go, C# coming soon!',
+        annFallback: 'RACCOURCIS v1.6 is live: eye-care studio UI, 170+ code tags & snippets, instant search, live error checks, and Android fullscreen preview!',
+        demoSpeed: '⚡ 2× FASTER',
         botAsk: 'Want to download?',
         botClick: 'Click here!',
         heroBadge: 'Windows & Android · 100% Free · 4 Languages',
@@ -1434,7 +1436,8 @@
         navLangs: 'اللغات',
         annBadge: 'تحديث',
         annCtaDefault: 'تحميل',
-        annFallback: 'الإصدار الجديد v1.5.0 متاح الآن: دليل تفاعلي للمبتدئين، إضافات C++ وJava وTypeScript، ولغات Rust وGo وC# قريباً!',
+        annFallback: 'إصدار RACCOURCIS v1.6 متاح الآن: واجهة مريحة للعين، أكثر من 170 وسماً واختصاراً، بحث فوري، فحص أخطاء مباشر، ومعاينة ملء الشاشة لأندرويد!',
+        demoSpeed: '⚡ أسرع 2×',
         botAsk: 'هل تريد التحميل؟',
         botClick: 'انقر هنا!',
         heroBadge: 'ويندوز وأندرويد · مجاني 100% · 4 لغات',
@@ -1500,7 +1503,8 @@
         navLangs: 'Harsuna',
         annBadge: 'SABO',
         annCtaDefault: 'Sauke',
-        annFallback: 'Sabuwar sigar v1.5.0 ta fito: koyarwa ga masu farawa, ƙarin C++ / Java / TypeScript, da Rust, Go, C# nan ba da jimawa ba!',
+        annFallback: 'RACCOURCIS v1.6 ya fito: tsari mai laushi ga ido, gajerun code 170+, bincike nan take, gano kuskure kai tsaye, da cikakken allo a Android!',
+        demoSpeed: '⚡ NINKI 2× DA SAURI',
         botAsk: 'Kuna son saukewa?',
         botClick: 'Danna nan!',
         heroBadge: 'Windows & Android · Kyauta 100% · Harsuna 4',
@@ -1608,6 +1612,7 @@
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'fr';
+      try { localStorage.setItem('raccourcis.site.lang', currentLang); } catch {}
       const dict = I18N[currentLang];
       document.documentElement.lang = currentLang;
       document.documentElement.dir = dict.dir;
@@ -1627,8 +1632,10 @@
       btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
     });
 
+    const savedSiteLang = (() => { try { return localStorage.getItem('raccourcis.site.lang'); } catch { return null; } })();
     const navLang = (navigator.language || 'fr').toLowerCase();
-    if (navLang.startsWith('ar')) applyLanguage('ar');
+    if (savedSiteLang && I18N[savedSiteLang]) applyLanguage(savedSiteLang);
+    else if (navLang.startsWith('ar')) applyLanguage('ar');
     else if (navLang.startsWith('ha')) applyLanguage('ha');
     else if (navLang.startsWith('en')) applyLanguage('en');
     else applyLanguage('fr');
@@ -1829,7 +1836,7 @@
     // Fetch latest release assets from public GitHub Releases
     const REPO = 'BLACKOPS722/BLACKOPS722.github.io';
     const RELEASE_FALLBACK = `https://github.com/${REPO}/releases/latest`;
-    let latestVersion = 'v1.5.0';
+    let latestVersion = 'v1.6.0';
     let downloadLinks = {
       winSetup: RELEASE_FALLBACK,
       winPortable: RELEASE_FALLBACK,
