@@ -2,7 +2,9 @@
   "mode": "free",
   "minVersion": "1.6.2",
   "offlineGraceDays": 7,
-  "platforms": ["all"],
+  "platforms": [
+    "all"
+  ],
   "price": "2 500 FCFA / mois",
   "paymentUrl": "https://blackops722.github.io/",
   "updateUrl": "https://blackops722.github.io/",
@@ -34,20 +36,20 @@
   "announcement": {
     "enabled": true,
     "type": "update",
-    "text": "RACCOURCIS v1.6 disponible : interface douce pour les yeux, +170 balises & codes, recherche rapide, erreurs en direct et aperçu plein écran Android !",
+    "text": "Utilisateurs Android uniquement : la nouvelle version v1.6.3 est disponible (sauvegarde visible dans Documents/RACCOURCIS et 4 langues complètes).",
     "texts": {
-      "fr": "RACCOURCIS v1.6 disponible : interface douce pour les yeux, +170 balises & codes, recherche rapide, erreurs en direct et aperçu plein écran Android !",
-      "en": "RACCOURCIS v1.6 is live: eye-care studio UI, 170+ code tags & snippets, instant search, live error checks, and Android fullscreen preview!",
-      "ar": "إصدار RACCOURCIS v1.6 متاح الآن: واجهة مريحة للعين، أكثر من 170 وسماً واختصاراً، بحث فوري، فحص أخطاء مباشر، ومعاينة ملء الشاشة لأندرويد!",
-      "ha": "RACCOURCIS v1.6 ya fito: tsari mai laushi ga ido, gajerun code 170+, bincike nan take, gano kuskure kai tsaye, da cikakken allo a Android!"
+      "fr": "Utilisateurs Android uniquement : la nouvelle version v1.6.3 est disponible (sauvegarde visible dans Documents/RACCOURCIS et 4 langues complètes).",
+      "en": "Android users only: new version v1.6.3 is available (visible saving in Documents/RACCOURCIS and full 4-language support).",
+      "ar": "لمستخدمي أندرويد فقط: الإصدار الجديد v1.6.3 متاح الآن (حفظ ظاهر في Documents/RACCOURCIS ودعم كامل لـ 4 لغات).",
+      "ha": "Masu amfani da Android kawai: sabuwar sigar v1.6.3 ta fito (ajiya bayyane a Documents/RACCOURCIS da cikakkun harsuna 4)."
     },
-    "linkUrl": "#telecharger",
-    "linkLabel": "Télécharger",
+    "linkUrl": "https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/download/v1.6.3/RACCOURCIS-v1.6.3.apk",
+    "linkLabel": "Télécharger APK v1.6.3",
     "linkLabels": {
-      "fr": "Télécharger",
-      "en": "Download",
-      "ar": "تحميل",
-      "ha": "Sauke"
+      "fr": "Télécharger APK v1.6.3",
+      "en": "Download APK v1.6.3",
+      "ar": "تحميل APK v1.6.3",
+      "ha": "Sauke APK v1.6.3"
     }
   }
 }
