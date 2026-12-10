@@ -902,6 +902,15 @@
     }
     footer strong { color: var(--cyan); }
 
+    .feedback-strip {
+      margin-top: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     /* Download Countdown Modal */
     .modal-backdrop {
       position: fixed;
@@ -1033,7 +1042,7 @@
           <button type="button" class="lang-btn" data-lang="ar">العربية</button>
           <button type="button" class="lang-btn" data-lang="ha">Hausa</button>
         </div>
-        <span id="version-badge" class="version-pill">v1.6.0</span>
+        <span id="version-badge" class="version-pill">v1.6.3</span>
       </div>
     </header>
   </div>
@@ -1259,6 +1268,27 @@
       </div>
     </section>
 
+    <div class="feedback-strip reveal">
+      <a
+        href="https://github.com/BLACKOPS722/raccourcis-retours/issues/new/choose"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+        data-i18n="feedbackBtn"
+      >
+        Donner mon avis
+      </a>
+      <a
+        href="https://github.com/BLACKOPS722/raccourcis-retours"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+        data-i18n="starBtn"
+      >
+        Mettre une étoile sur GitHub
+      </a>
+    </div>
+
     <footer>
       <p>© 2026 <strong>ALFRED JOHNNY</strong> — RACCOURCIS</p>
     </footer>
@@ -1376,6 +1406,8 @@
         adTitle: 'Soutien au développement gratuit de RACCOURCIS',
         adSub: 'Votre téléchargement officiel démarre dans quelques secondes.',
         dlNow: 'Télécharger maintenant',
+        feedbackBtn: 'Donner mon avis',
+        starBtn: 'Mettre une étoile sur GitHub',
         waitMsg: (s) => `Téléchargement automatique dans ${s} seconde${s > 1 ? 's' : ''}...`,
         readyMsg: 'Téléchargement lancé ! Cliquez sur le bouton si besoin.',
       },
@@ -1443,6 +1475,8 @@
         adTitle: 'Supporting free RACCOURCIS development',
         adSub: 'Your official download will begin in a few seconds.',
         dlNow: 'Download now',
+        feedbackBtn: 'Give feedback',
+        starBtn: 'Star on GitHub',
         waitMsg: (s) => `Automatic download in ${s} second${s > 1 ? 's' : ''}...`,
         readyMsg: 'Download started! Click the button if it did not begin.',
       },
@@ -1510,6 +1544,8 @@
         adTitle: 'دعم التطوير المجاني لتطبيق RACCOURCIS',
         adSub: 'سيبدأ التحميل الرسمي خلال ثوانٍ قليلة.',
         dlNow: 'تحميل الآن',
+        feedbackBtn: 'أعطِ رأيك',
+        starBtn: 'ضع نجمة على GitHub',
         waitMsg: (s) => `سيبدأ التحميل التلقائي خلال ${s} ثوانٍ...`,
         readyMsg: 'بدأ التحميل! اضغط الزر إذا لم يبدأ تلقائياً.',
       },
@@ -1577,6 +1613,8 @@
         adTitle: 'Tallafi ga ci gaban RACCOURCIS kyauta',
         adSub: 'Saukewar za ta fara cikin daƙiƙa kaɗan.',
         dlNow: 'Sauke yanzu',
+        feedbackBtn: 'Bayar da ra’ayi',
+        starBtn: 'Ba da tauraro a GitHub',
         waitMsg: (s) => `Saukewa za ta fara cikin daƙiƙa ${s}...`,
         readyMsg: 'Saukewa ta fara! Danna maɓallin idan bai fara ba.',
       },
@@ -1854,11 +1892,13 @@
     // Fetch latest release assets from public GitHub Releases
     const REPO = 'BLACKOPS722/BLACKOPS722.github.io';
     const RELEASE_FALLBACK = `https://github.com/${REPO}/releases/latest`;
-    let latestVersion = 'v1.6.0';
+    const ANDROID_APK_VERSION = 'v1.6.3';
+    const ANDROID_APK_DIRECT = `https://github.com/${REPO}/releases/download/v1.6.3/RACCOURCIS-v1.6.3.apk`;
+    let latestVersion = 'v1.6.2';
     let downloadLinks = {
       winSetup: RELEASE_FALLBACK,
       winPortable: RELEASE_FALLBACK,
-      androidApk: RELEASE_FALLBACK,
+      androidApk: ANDROID_APK_DIRECT,
     };
 
     async function loadLatestRelease() {
@@ -1870,17 +1910,13 @@
         const data = await res.json();
         if (data.tag_name) {
           latestVersion = data.tag_name;
-          document.getElementById('version-badge').textContent = latestVersion;
         }
         const assets = data.assets || [];
         const setup = assets.find((a) => /setup.*\.exe$/i.test(a.name));
         const portable = assets.find((a) => /\.exe$/i.test(a.name) && !/setup/i.test(a.name));
-        const apk = assets.find((a) => /\.apk$/i.test(a.name));
         if (setup) downloadLinks.winSetup = setup.browser_download_url;
         if (portable) downloadLinks.winPortable = portable.browser_download_url;
-        if (apk) downloadLinks.androidApk = apk.browser_download_url;
       } catch {
-        // Fallback link remains active
       }
     }
     loadLatestRelease();
@@ -1901,7 +1937,7 @@
       const labels = {
         winSetup: `RACCOURCIS ${latestVersion} — Windows Setup (.exe)`,
         winPortable: `RACCOURCIS ${latestVersion} — Windows Portable (.exe)`,
-        androidApk: `RACCOURCIS ${latestVersion} — Android (.apk)`,
+        androidApk: `RACCOURCIS ${ANDROID_APK_VERSION} — Android (.apk)`,
       };
 
       modalFile.textContent = labels[targetKey] || `RACCOURCIS ${latestVersion}`;
