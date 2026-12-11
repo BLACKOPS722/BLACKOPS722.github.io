@@ -1,0 +1,14 @@
+{
+  "mode": "subscription",
+  "minVersion": "1.6.3",
+  "offlineGraceDays": 7,
+  "platforms": [
+    "all"
+  ],
+  "price": "1 500 FCFA / mois",
+  "paymentUrl": "https://blackops722.github.io/",
+  "updateUrl": "https://blackops722.github.io/",
+  "contact": "ALFRED JOHNNY",
+  "blockedDevices": [],
+  "licenses": []
+}
