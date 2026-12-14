@@ -884,6 +884,66 @@
     .feat h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--cyan); }
     .feat p { font-size: 0.85rem; color: var(--muted); }
 
+    .about-section {
+      margin-top: 56px;
+    }
+
+    .about-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(23, 37, 84, 0.45));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 28px;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.45);
+    }
+
+    .about-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+    }
+
+    .about-content {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .about-name {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+
+    .about-role {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .about-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
     /* Scroll reveal */
     .reveal {
       opacity: 0;
@@ -1268,6 +1328,22 @@
       </div>
     </section>
 
+    <section id="apropos" class="about-section reveal">
+      <div class="section-head" style="margin-bottom: 22px;">
+        <span class="section-kicker" data-i18n="aboutKicker">À PROPOS DE MOI</span>
+      </div>
+      <div class="about-card">
+        <div class="about-avatar" aria-hidden="true">AJ</div>
+        <div class="about-content">
+          <div class="about-name">ALFRED JOHNNY</div>
+          <div class="about-role" data-i18n="aboutRole">Passionné de développement</div>
+          <p class="about-text" data-i18n="aboutText">
+            Je suis ALFRED JOHNNY, simple passionné de développement. J'ai créé RACCOURCIS avec une envie claire : offrir un outil rapide, simple et utilisable hors ligne pour coder et apprendre plus vite sur mobile Android comme sur Windows.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <div class="feedback-strip reveal">
       <a
         href="https://github.com/BLACKOPS722/raccourcis-retours/issues/new/choose"
@@ -1408,6 +1484,9 @@
         dlNow: 'Télécharger maintenant',
         feedbackBtn: 'Donner mon avis',
         starBtn: 'Mettre une étoile sur GitHub',
+        aboutKicker: 'À PROPOS DE MOI',
+        aboutRole: 'Passionné de développement',
+        aboutText: "Je suis ALFRED JOHNNY, simple passionné de développement. J'ai créé RACCOURCIS avec une envie claire : offrir un outil rapide, simple et utilisable hors ligne pour coder et apprendre plus vite sur mobile Android comme sur Windows.",
         waitMsg: (s) => `Téléchargement automatique dans ${s} seconde${s > 1 ? 's' : ''}...`,
         readyMsg: 'Téléchargement lancé ! Cliquez sur le bouton si besoin.',
       },
@@ -1477,6 +1556,9 @@
         dlNow: 'Download now',
         feedbackBtn: 'Give feedback',
         starBtn: 'Star on GitHub',
+        aboutKicker: 'ABOUT ME',
+        aboutRole: 'Passionate developer',
+        aboutText: 'I am ALFRED JOHNNY, simply passionate about software development. I built RACCOURCIS with one clear goal: to offer a fast, simple, offline-ready tool to code and learn faster on both Android and Windows.',
         waitMsg: (s) => `Automatic download in ${s} second${s > 1 ? 's' : ''}...`,
         readyMsg: 'Download started! Click the button if it did not begin.',
       },
@@ -1546,6 +1628,9 @@
         dlNow: 'تحميل الآن',
         feedbackBtn: 'أعطِ رأيك',
         starBtn: 'ضع نجمة على GitHub',
+        aboutKicker: 'نبذة عني',
+        aboutRole: 'شغوف بالبرمجة والتطوير',
+        aboutText: 'أنا ALFRED JOHNNY، شغوف بالبرمجة والتطوير. أنشأت RACCOURCIS بهدف واضح: تقديم أداة سريعة وبسيطة تعمل دون إنترنت للبرمجة والتعلّم بسرعة أكبر على أندرويد وويندوز.',
         waitMsg: (s) => `سيبدأ التحميل التلقائي خلال ${s} ثوانٍ...`,
         readyMsg: 'بدأ التحميل! اضغط الزر إذا لم يبدأ تلقائياً.',
       },
@@ -1615,6 +1700,9 @@
         dlNow: 'Sauke yanzu',
         feedbackBtn: 'Bayar da ra’ayi',
         starBtn: 'Ba da tauraro a GitHub',
+        aboutKicker: 'GAME DA NI',
+        aboutRole: 'Mai sha’awar ƙirƙirar manhajoji',
+        aboutText: 'Ni ne ALFRED JOHNNY, mai sha’awar ƙirƙirar manhajoji da code. Na ƙirƙiri RACCOURCIS da manufa ɗaya: samar da kayan aiki mai sauri, mai sauƙi kuma mai aiki ba tare da intanet ba don koyo da rubuta code a Android da Windows.',
         waitMsg: (s) => `Saukewa za ta fara cikin daƙiƙa ${s}...`,
         readyMsg: 'Saukewa ta fara! Danna maɓallin idan bai fara ba.',
       },
