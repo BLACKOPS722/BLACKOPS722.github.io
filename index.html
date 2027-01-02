@@ -4,20 +4,20 @@
   <script src="https://quge5.com/88/tag.min.js" data-zone="320657" async data-cfasync="false"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA KING TECH — Logiciels fiables, Portfolio &amp; Solutions Windows/Android</title>
+  <title>ALFRED JOHNNY — NOVA KING TECH · Logiciels, Portfolio &amp; Services</title>
   <meta
     name="description"
-    content="NOVA KING TECH par ALFRED JOHNNY : logiciels légers et pragmatiques (FileGuard v2.1, RACCOURCIS, Navio) et portfolio d'ingénierie full-stack, mobile et desktop."
+    content="Site officiel de NOVA KING TECH (ALFRED JOHNNY, Niamey) : logiciels Windows & Android (FileGuard v2.1, RACCOURCIS, Navio), développement sur mesure et audit sécurité."
   />
   <meta name="author" content="ALFRED JOHNNY — NOVA KING TECH" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta property="og:title" content="NOVA KING TECH — Logiciels fiables &amp; Portfolio" />
-  <meta property="og:description" content="FileGuard v2.1, RACCOURCIS et Navio : ingénierie pragmatique, exécution locale et design soigné." />
+  <meta property="og:title" content="ALFRED JOHNNY — NOVA KING TECH" />
+  <meta property="og:description" content="Applications utiles pour Windows & Android (FileGuard v2.1, RACCOURCIS, Navio), services web sur mesure et sécurité applicative." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blackops722.github.io/" />
-  <meta property="og:image" content="https://blackops722.github.io/nova-king-tech-logo.jpg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://blackops722.github.io/nova-king-robot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="tGY26LHe_7A7a5vuyAkIBOgVK_TpcVVQFYfsljFNicY" />
   <link rel="canonical" href="https://blackops722.github.io/" />
@@ -70,16 +70,15 @@
   </script>
 
   <style>
-    /* Unified NOVA KING TECH Design System: Obsidian · Electric Cyan · Sapphire Indigo · Titanium */
+    /* NOVA KING TECH — Editorial Founder & Studio Design System */
     :root {
       --bg: #050811;
-      --bg-2: #080e1d;
-      --surface: rgba(11, 18, 34, 0.72);
+      --bg-alt: #080d1b;
+      --surface: rgba(11, 18, 34, 0.78);
       --surface-solid: #0b1222;
-      --surface-hover: rgba(18, 28, 52, 0.88);
       --border: rgba(226, 232, 240, 0.09);
-      --border-strong: rgba(56, 189, 248, 0.28);
-      --text: #f1f5f9;
+      --border-hi: rgba(56, 189, 248, 0.34);
+      --text: #f8fafc;
       --silver: #cbd5e1;
       --muted: #8b9bb4;
       --cyan: #38bdf8;
@@ -88,325 +87,208 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', Consolas, monospace;
-      --max: 1160px;
+      --max: 1180px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); }
-
     body {
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.62;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
     body.intro-locked { overflow: hidden; }
 
-    /* E-Motion Scroll Progress Rail */
     #e-scroll-bar {
       position: fixed; top: 0; left: 0; height: 2px; width: 0%;
       background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--ice));
-      z-index: 120; box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
-      pointer-events: none;
+      z-index: 120; box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); pointer-events: none;
     }
-
-    /* Unified Ambient Background */
-    .bg-grid {
+    .bg-noise {
       position: fixed; inset: 0; z-index: -3; pointer-events: none;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 58% at 50% 0%, #000 28%, transparent 100%);
+        linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
     }
-    .bg-glow {
-      position: fixed; top: -260px; left: 50%; transform: translateX(-50%);
-      width: 1200px; height: 580px; z-index: -2; pointer-events: none;
-      background:
-        radial-gradient(ellipse 46% 60% at 30% 48%, rgba(56, 189, 248, 0.17), transparent 72%),
-        radial-gradient(ellipse 48% 58% at 70% 45%, rgba(99, 102, 241, 0.18), transparent 72%);
-      filter: blur(60px);
+    .bg-aurora {
+      position: fixed; top: -220px; right: -120px; width: 900px; height: 640px;
+      z-index: -2; pointer-events: none; filter: blur(80px);
+      background: radial-gradient(circle at 45% 45%, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14) 45%, transparent 72%);
     }
-    #kt-bg-canvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: -1; pointer-events: none; opacity: 0.34;
+    .bg-aurora-2 {
+      position: fixed; bottom: -260px; left: -160px; width: 820px; height: 560px;
+      z-index: -2; pointer-events: none; filter: blur(90px);
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%);
     }
-
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    /* Remote announcement ticker from config.json */
+    /* Remote announcement ticker (config.json) */
     .site-announcement {
       display: none; align-items: center; gap: 12px; padding: 8px 18px;
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.12));
-      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 0.8rem; font-weight: 600; color: var(--ice); position: relative; z-index: 45;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+      font-size: 0.78rem; font-weight: 600; color: var(--ice); position: relative; z-index: 45;
     }
     .site-announcement.visible { display: flex; }
     .ann-badge {
       flex-shrink: 0; padding: 2px 9px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--cyan); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
     }
-    .ann-marquee {
-      flex: 1; overflow: hidden; white-space: nowrap;
-      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-    }
+    .ann-marquee { flex: 1; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
     .ann-track { display: inline-block; padding-inline-start: 100%; animation: tickerLtr 26s linear infinite; }
     [dir='rtl'] .ann-track { animation-name: tickerRtl; }
-    .site-announcement:hover .ann-track { animation-play-state: paused; }
     @keyframes tickerLtr { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
     @keyframes tickerRtl { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
     .ann-cta {
       flex-shrink: 0; padding: 4px 12px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #040812;
-      text-decoration: none; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #030712;
+      text-decoration: none; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
     }
 
-    /* Glass Sticky Header */
+    /* Sticky Minimal Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(5, 8, 17, 0.76); backdrop-filter: blur(18px);
+      background: rgba(5, 8, 17, 0.8); backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-    .brand img {
-      width: 38px; height: 38px; border-radius: 11px; object-fit: cover;
-      border: 1px solid rgba(226, 232, 240, 0.16);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
-    }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-    .brand-name { font-size: 0.96rem; font-weight: 900; letter-spacing: 0.1em; }
-    .brand-sub { font-size: 0.62rem; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-mono); }
-
-    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(226, 232, 240, 0.16); }
+    .brand-name { font-size: 0.92rem; font-weight: 900; letter-spacing: 0.12em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links a {
-      text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600;
-      transition: color 0.18s var(--ease); position: relative;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo));
-      transform: scaleX(0); transform-origin: left; transition: transform 0.24s var(--ease);
+      text-decoration: none; color: var(--muted); font-size: 0.83rem; font-weight: 600;
+      transition: color 0.18s var(--ease);
     }
     .nav-links a:hover { color: #fff; }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .lang-switch {
-      display: inline-flex; background: rgba(11, 18, 34, 0.9);
+      display: inline-flex; background: rgba(11, 18, 34, 0.92);
       border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px;
     }
     .lang-btn {
-      padding: 5px 10px; border-radius: 999px; border: none; background: transparent;
-      color: var(--muted); font-size: 0.7rem; font-weight: 700; font-family: var(--font-mono);
-      cursor: pointer; transition: background 0.18s var(--ease), color 0.18s var(--ease);
+      padding: 4px 9px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 0.68rem; font-weight: 700; font-family: var(--font-mono); cursor: pointer;
     }
-    .lang-btn:hover { color: #fff; }
     .lang-btn.active { background: linear-gradient(135deg, var(--cyan), var(--indigo)); color: #030712; }
 
-    /* Unified Magnetic Buttons */
+    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;
-      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.75); color: var(--text);
+      padding: 13px 24px; border-radius: 999px; font-size: 0.86rem; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.72); color: var(--text);
       text-decoration: none; cursor: pointer; white-space: nowrap;
       transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
     }
-    .btn:hover {
-      transform: translateY(-2px); border-color: var(--border-strong);
-      background: rgba(20, 32, 58, 0.9);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(20, 32, 58, 0.92); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan) 0%, #3b82f6 52%, var(--indigo) 100%);
-      border-color: transparent; color: #040812;
+      background: linear-gradient(135deg, var(--cyan), #3b82f6 52%, var(--indigo));
+      border-color: transparent; color: #030712;
       box-shadow: 0 12px 32px rgba(56, 189, 248, 0.24);
     }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #7dd3fc 0%, #3b82f6 52%, #818cf8 100%);
-      box-shadow: 0 16px 38px rgba(56, 189, 248, 0.34);
-    }
-    .btn-sm { padding: 9px 14px; font-size: 0.79rem; border-radius: 10px; }
+    .btn-primary:hover { box-shadow: 0 16px 40px rgba(56, 189, 248, 0.36); }
+    .btn-sm { padding: 9px 18px; font-size: 0.78rem; }
     .btn-ghost { background: transparent; border-color: var(--border); color: var(--silver); }
-    .btn-ghost:hover { color: #fff; border-color: rgba(226, 232, 240, 0.26); }
 
-    /* Spotlight E-Motion Surface */
-    .spotlight-card {
+    /* E-Motion Spotlight Surface */
+    .spotlight {
       position: relative; overflow: hidden;
-      background: linear-gradient(160deg, rgba(13, 21, 39, 0.88), rgba(7, 11, 22, 0.92));
+      background: linear-gradient(160deg, rgba(13, 21, 39, 0.85), rgba(7, 11, 22, 0.94));
       border: 1px solid var(--border);
       transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
-    .spotlight-card::before {
+    .spotlight::before {
       content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.13), transparent 55%);
-      transition: opacity 0.3s var(--ease);
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.12), transparent 58%);
+      transition: opacity 0.28s var(--ease);
     }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card:hover {
-      transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.38);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.18);
-    }
+    .spotlight:hover::before { opacity: 1; }
+    .spotlight:hover { transform: translateY(-3px); border-color: var(--border-hi); box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48); }
 
-    /* Hero */
-    .hero { padding: 84px 0 64px; text-align: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 6px 15px; border-radius: 999px; margin-bottom: 24px;
-      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.24);
-      color: var(--ice); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase;
+    /* Asymmetric Founder Hero */
+    .hero { padding: 64px 0 56px; }
+    .hero-split {
+      display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 48px; align-items: center;
     }
-    .pulse-dot {
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.24);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice);
+    }
+    .dot-live {
       width: 7px; height: 7px; border-radius: 999px; background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan); animation: dotPulse 2s ease-in-out infinite;
     }
     @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
     .hero h1 {
-      font-size: clamp(2.35rem, 5.4vw, 4.1rem); font-weight: 900; line-height: 1.06;
-      letter-spacing: -0.04em; max-width: 860px; margin: 0 auto 20px;
+      font-size: clamp(2.4rem, 5.1vw, 4.15rem); font-weight: 900; line-height: 1.04;
+      letter-spacing: -0.042em; margin-bottom: 20px;
     }
-    .grad-text {
-      background: linear-gradient(95deg, #e0f2fe 0%, var(--cyan) 42%, var(--indigo) 100%);
+    .grad {
+      background: linear-gradient(95deg, #f8fafc 0%, var(--cyan) 48%, var(--indigo) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero p {
-      font-size: clamp(1rem, 1.75vw, 1.14rem); color: var(--muted);
-      max-width: 660px; margin: 0 auto 34px;
+    .hero-lead { font-size: 1.08rem; color: var(--silver); max-width: 52ch; margin-bottom: 30px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-proof-note {
+      margin-top: 22px; font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap;
     }
-    .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero-proof-note span::before { content: '• '; color: var(--cyan); }
 
-    .stats-row {
-      margin: 56px auto 0; max-width: 860px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-    }
-    .stat-box {
-      border-radius: 16px; padding: 18px 14px;
-      background: rgba(11, 18, 34, 0.65); border: 1px solid var(--border);
-    }
-    .stat-val {
-      font-size: 1.55rem; font-weight: 900; letter-spacing: -0.03em;
-      background: linear-gradient(120deg, #fff, var(--cyan));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .stat-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-
-    /* Sections */
-    .section { padding: 76px 0; }
-    .section-divider {
-      height: 1px; background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.2), transparent);
-    }
-    .section-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 20px; flex-wrap: wrap; margin-bottom: 34px;
-    }
-    .kicker {
-      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 8px;
-    }
-    .section-title { font-size: clamp(1.65rem, 3.2vw, 2.45rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; }
-    .section-desc { color: var(--muted); font-size: 0.94rem; max-width: 580px; margin-top: 8px; }
-
-    /* Filter Pills */
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-pill {
-      padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 0.76rem; font-weight: 700;
-      cursor: pointer; transition: all 0.2s var(--ease);
-    }
-    .filter-pill:hover { color: #fff; border-color: var(--border-strong); }
-    .filter-pill.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
-      border-color: var(--cyan); color: var(--ice);
-    }
-
-    /* Apps Catalog (unified cyan/indigo/titanium icons!) */
-    .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .app-card { border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
-    .app-card.featured { border-color: rgba(56, 189, 248, 0.34); }
-    .app-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .app-icon {
-      width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; flex-shrink: 0;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.22));
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .app-icon svg { width: 26px; height: 26px; stroke: var(--ice); }
-    .app-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-    .chip {
-      padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono);
-      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.04em;
-      background: rgba(148, 163, 184, 0.1); color: var(--silver);
-      border: 1px solid rgba(226, 232, 240, 0.14);
-    }
-    .chip.accent { background: rgba(56, 189, 248, 0.14); color: var(--ice); border-color: rgba(56, 189, 248, 0.35); }
-    .app-card h3 { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.02em; }
-    .app-ver { font-family: var(--font-mono); font-size: 0.7rem; color: var(--cyan); margin-top: 2px; }
-    .app-desc { color: var(--silver); font-size: 0.87rem; }
-    .app-points { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.81rem; color: var(--muted); }
-    .app-points li { display: flex; gap: 9px; align-items: flex-start; }
-    .app-points li::before { content: '▸'; color: var(--cyan); font-weight: 900; flex-shrink: 0; }
-    .app-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
-    .app-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .app-note { font-size: 0.69rem; color: #64748b; font-family: var(--font-mono); }
-
-    /* Executive Portfolio Section with Animated Tech Robot */
-    .pf-hero-grid {
-      display: grid; grid-template-columns: 380px 1fr; gap: 28px; align-items: stretch;
-      margin-bottom: 24px;
-    }
-    .robot-stage {
-      border-radius: 26px; padding: 28px 24px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.08) 42%, rgba(5, 8, 17, 0.96) 76%);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+    /* Hero Animated Robot Portrait Card */
+    .hero-visual {
+      position: relative; border-radius: 30px; padding: 28px 22px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      background: radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.08) 46%, rgba(7, 11, 22, 0.96) 78%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
       transform-style: preserve-3d; perspective: 900px;
-      transition: transform 0.25s ease-out, border-color 0.3s var(--ease);
+      transition: transform 0.25s ease-out;
     }
-    .robot-stage:hover { border-color: rgba(56, 189, 248, 0.5); }
     .robot-frame {
-      position: relative; width: 256px; height: 256px;
-      display: grid; place-items: center;
+      position: relative; width: 276px; height: 276px; display: grid; place-items: center;
       animation: robotFloat 4.8s ease-in-out infinite;
     }
-    @keyframes robotFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
+    @keyframes robotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     .robot-orbit {
-      position: absolute; inset: -14px; border-radius: 50%;
+      position: absolute; inset: -12px; border-radius: 50%;
       border: 1px solid rgba(56, 189, 248, 0.28);
       border-top-color: var(--cyan); border-right-color: var(--indigo);
       animation: orbitSpin 12s linear infinite; pointer-events: none;
     }
     .robot-orbit-2 {
-      position: absolute; inset: -26px; border-radius: 50%;
+      position: absolute; inset: -24px; border-radius: 50%;
       border: 1px dashed rgba(99, 102, 241, 0.28);
       animation: orbitSpinRev 18s linear infinite; pointer-events: none;
     }
     @keyframes orbitSpin { to { transform: rotate(360deg); } }
     @keyframes orbitSpinRev { to { transform: rotate(-360deg); } }
     .robot-halo {
-      position: absolute; inset: 12px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), rgba(99, 102, 241, 0.16) 55%, transparent 74%);
-      filter: blur(20px); animation: haloPulse 3.4s ease-in-out infinite alternate;
+      position: absolute; inset: 12px; border-radius: 50%; filter: blur(24px);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.36), rgba(99, 102, 241, 0.16) 55%, transparent 74%);
+      animation: haloPulse 3.2s ease-in-out infinite alternate;
     }
-    @keyframes haloPulse { from { opacity: 0.6; transform: scale(0.92); } to { opacity: 1; transform: scale(1.06); } }
+    @keyframes haloPulse { from { opacity: 0.58; transform: scale(0.92); } to { opacity: 1; transform: scale(1.06); } }
     .robot-img-wrap {
-      position: relative; width: 232px; height: 232px; border-radius: 50%; overflow: hidden;
-      border: 1.5px solid rgba(226, 232, 240, 0.22);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 36px rgba(56, 189, 248, 0.22);
+      position: relative; width: 252px; height: 252px; border-radius: 50%; overflow: hidden;
+      border: 1.5px solid rgba(226, 232, 240, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(56, 189, 248, 0.24);
       background: var(--bg);
     }
     .robot-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .robot-scanline {
       position: absolute; left: 0; right: 0; top: 34%; height: 26px; pointer-events: none;
-      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.24), rgba(224, 242, 254, 0.42), transparent);
+      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.24), rgba(224, 242, 254, 0.44), transparent);
       animation: visorScan 3.6s ease-in-out infinite;
     }
     @keyframes visorScan {
@@ -414,76 +296,138 @@
       20%, 80% { opacity: 0.9; }
       50% { transform: translateY(34px); opacity: 1; }
     }
-    .robot-status {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(5, 8, 17, 0.8); border: 1px solid rgba(56, 189, 248, 0.28);
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--ice); letter-spacing: 0.08em;
+    .float-chip {
+      position: absolute; padding: 7px 12px; border-radius: 999px;
+      background: rgba(5, 8, 17, 0.9); border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; color: var(--ice);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);
     }
-    .robot-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); letter-spacing: 0.06em; }
+    .fc-top { top: 22px; right: 16px; }
+    .fc-bot { bottom: 68px; left: 16px; border-color: rgba(99, 102, 241, 0.36); }
+    .robot-caption { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
 
-    .pf-bio-card { border-radius: 26px; padding: 32px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between; }
-    .pf-name { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 900; letter-spacing: -0.025em; }
-    .pf-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); font-weight: 600; margin-top: 4px; letter-spacing: 0.04em; }
-    .pf-bio { font-size: 0.92rem; color: var(--silver); max-width: 64ch; }
-
-    .pf-caps { display: flex; flex-direction: column; gap: 10px; }
-    .cap-row {
-      display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start;
-      padding: 12px 14px; border-radius: 14px;
-      background: rgba(5, 8, 17, 0.52); border: 1px solid var(--border);
+    /* Continuous Proof Marquee */
+    .marquee-band {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 18px 0; overflow: hidden; background: rgba(8, 13, 27, 0.55);
     }
-    .cap-idx { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--cyan); padding-top: 2px; }
-    .cap-row strong { display: block; font-size: 0.88rem; margin-bottom: 2px; }
-    .cap-row span { font-size: 0.8rem; color: var(--muted); }
+    .marquee-track {
+      display: flex; width: max-content; gap: 44px;
+      animation: mqScroll 28s linear infinite;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+    .marquee-track span strong { color: var(--ice); font-weight: 700; }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    @keyframes mqScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    /* Big Impact Numbers */
+    .numbers-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+      padding: 56px 0;
+    }
+    .num-item {
+      border-left: 2px solid rgba(56, 189, 248, 0.38); padding: 6px 0 6px 20px;
+    }
+    [dir='rtl'] .num-item { border-left: none; border-right: 2px solid rgba(56, 189, 248, 0.38); padding: 6px 20px 6px 0; }
+    .num-big {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+      background: linear-gradient(110deg, #fff, var(--cyan));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .num-lbl { margin-top: 8px; font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+
+    /* Sections */
+    .section { padding: 80px 0; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18), transparent); }
+    .section-head { max-width: 680px; margin-bottom: 40px; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.8rem, 3.6vw, 2.75rem); font-weight: 900; letter-spacing: -0.032em; line-height: 1.08; }
+    .section-sub { color: var(--muted); font-size: 0.96rem; margin-top: 12px; }
+
+    /* 4-Card Collaboration / Services Grid */
+    .collab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .collab-card {
+      border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .collab-idx { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--cyan); }
+    .collab-card h3 { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
+    .collab-card p { color: var(--muted); font-size: 0.9rem; }
+    .collab-link {
+      margin-top: auto; padding-top: 10px; font-size: 0.84rem; font-weight: 700;
+      color: var(--cyan); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .collab-link:hover { color: #fff; }
+
+    /* Wide Editorial Product Rows (FileGuard, RACCOURCIS, Navio) */
+    .products-stack { display: flex; flex-direction: column; gap: 22px; }
+    .product-row {
+      border-radius: 28px; padding: 34px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center;
+    }
+    .product-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      padding: 4px 11px; border-radius: 999px; font-family: var(--font-mono);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em;
+      background: rgba(148, 163, 184, 0.1); color: var(--silver); border: 1px solid var(--border);
+    }
+    .chip.hi { background: rgba(56, 189, 248, 0.14); color: var(--ice); border-color: rgba(56, 189, 248, 0.35); }
+    .product-row h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 900; letter-spacing: -0.028em; margin-bottom: 10px; }
+    .product-row p { color: var(--silver); font-size: 0.94rem; margin-bottom: 16px; max-width: 58ch; }
+    .prod-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 0.82rem; color: var(--muted); }
+    .prod-list li { display: flex; gap: 8px; align-items: flex-start; }
+    .prod-list li::before { content: '→'; color: var(--cyan); font-weight: 800; flex-shrink: 0; }
+    .product-cta-box {
+      border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border);
+    }
+    .prod-spec { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+
+    /* About / Story Split */
+    .story-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    .story-quote {
+      border-radius: 26px; padding: 32px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.08), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .story-quote blockquote { font-size: clamp(1.18rem, 2vw, 1.48rem); font-weight: 700; line-height: 1.42; letter-spacing: -0.015em; }
+    .story-author { margin-top: 18px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--cyan); }
+    .story-body p { color: var(--silver); font-size: 0.96rem; margin-bottom: 14px; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .stack-pill {
-      padding: 5px 11px; border-radius: 999px; font-family: var(--font-mono);
-      font-size: 0.7rem; color: var(--ice);
-      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 6px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--ice); background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2);
     }
 
-    /* Editorial Case-Study Showcase */
-    .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .case-card { border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-    .case-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .case-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.06em; }
-    .case-card h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.015em; }
-    .case-card p { font-size: 0.84rem; color: var(--muted); }
-    .case-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
-    .case-tags { font-family: var(--font-mono); font-size: 0.68rem; color: var(--silver); }
-    .case-link { font-size: 0.79rem; font-weight: 700; color: var(--cyan); text-decoration: none; white-space: nowrap; }
-    .case-link:hover { color: #fff; text-decoration: underline; }
-    .portfolio-note {
-      margin-top: 16px; padding: 14px 20px; border-radius: 14px;
-      background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.24);
-      font-size: 0.82rem; color: var(--silver);
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 840px; }
+    .faq-item {
+      border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
     }
-
-    /* Pillars */
-    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .pillar { border-radius: 20px; padding: 26px; }
-    .pillar-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--cyan); margin-bottom: 12px; }
-    .pillar h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
-    .pillar p { font-size: 0.86rem; color: var(--muted); }
-
-    /* Contact Panel */
-    .contact-panel {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center;
-      border-radius: 26px; padding: 38px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(99, 102, 241, 0.11));
-      border: 1px solid rgba(56, 189, 248, 0.24);
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 20px 24px;
+      font-size: 0.96rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 14px;
     }
-    .contact-panel h2 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .contact-panel p { color: var(--silver); font-size: 0.92rem; }
-    .contact-links { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; color: var(--cyan); font-size: 1.3rem; font-weight: 600; transition: transform 0.2s; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { padding: 0 24px 20px; font-size: 0.88rem; color: var(--muted); }
+
+    /* Final Bold CTA */
+    .cta-box {
+      border-radius: 32px; padding: 54px 36px; text-align: center;
+      background:
+        radial-gradient(ellipse 65% 80% at 50% 0%, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.14) 45%, rgba(8, 13, 27, 0.96) 80%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .cta-box h2 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); font-weight: 900; letter-spacing: -0.03em; max-width: 720px; margin: 0 auto 14px; }
+    .cta-box p { color: var(--silver); max-width: 560px; margin: 0 auto 28px; font-size: 0.98rem; }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 24px;
-      color: #64748b; font-size: 0.8rem;
-    }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 42px; color: #64748b; font-size: 0.8rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     footer a { color: var(--muted); text-decoration: none; font-weight: 600; }
     footer a:hover { color: var(--cyan); }
@@ -493,17 +437,16 @@
     }
     .replay-btn:hover { background: rgba(56, 189, 248, 0.12); color: #fff; }
 
-    /* Download Modal */
+    /* Countdown Modal (RACCOURCIS) */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 80;
-      background: rgba(2, 6, 14, 0.84); backdrop-filter: blur(12px);
+      background: rgba(2, 6, 14, 0.85); backdrop-filter: blur(12px);
       align-items: center; justify-content: center; padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%; max-width: 440px; background: var(--surface-solid);
-      border: 1px solid var(--border-strong); border-radius: 22px; padding: 28px;
-      text-align: center; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--border-hi); border-radius: 22px; padding: 28px; text-align: center;
     }
     .modal h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
     .modal p { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
@@ -511,153 +454,87 @@
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--indigo)); transition: width 0.9s linear; }
     .modal-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    /* Staggered Reveal E-Motion */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* LOCKED SYNCHRONIZED BOOT INTRO (Unified Cyan / Indigo / Titanium Orb Ring-of-Light) */
+    /* Locked Synchronized Intro (Unified Cyan / Indigo / Titanium) */
     #kt-intro {
-      position: fixed; inset: 0; z-index: 300;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 50%, #0b1630 0%, #050811 58%, #02040a 100%);
-      overflow: hidden;
-      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), visibility 0.75s;
+      position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 50%, #0b1630 0%, #050811 60%, #02040a 100%);
+      overflow: hidden; transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), visibility 0.75s;
     }
     #kt-intro.done { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
     #kt-vortex { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .kt-flare {
       position: absolute; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(224,242,254,0.95) 0%, rgba(56,189,248,0.52) 30%, rgba(99,102,241,0.3) 56%, transparent 76%);
+      background: radial-gradient(circle, rgba(224,242,254,0.95) 0%, rgba(56,189,248,0.5) 30%, rgba(99,102,241,0.3) 56%, transparent 76%);
       transform: scale(0.05); opacity: 0; z-index: 1;
     }
     .kt-flare.burst { animation: ktFlareBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes ktFlareBurst {
-      0% { transform: scale(0.1); opacity: 0; }
-      28% { transform: scale(2.8); opacity: 0.92; }
-      100% { transform: scale(9.8); opacity: 0; }
-    }
-    .kt-core {
-      position: relative; z-index: 3; width: min(92vw, 480px);
-      display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px;
-    }
-    .kt-orb-stage {
-      position: relative; width: 220px; height: 220px;
-      display: grid; place-items: center; margin-bottom: 24px;
-    }
-    .kt-shockwave {
-      position: absolute; inset: 14px; border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.65); opacity: 0; transform: scale(0.75); pointer-events: none;
-    }
+    @keyframes ktFlareBurst { 0% { transform: scale(0.1); opacity: 0; } 28% { transform: scale(2.8); opacity: 0.92; } 100% { transform: scale(9.8); opacity: 0; } }
+    .kt-core { position: relative; z-index: 3; width: min(92vw, 480px); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px; }
+    .kt-orb-stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; margin-bottom: 24px; }
+    .kt-shockwave { position: absolute; inset: 14px; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.65); opacity: 0; transform: scale(0.75); }
     .kt-shockwave.pulse { animation: ktShock 1.15s ease-out forwards; }
     @keyframes ktShock { 0% { opacity: 0.9; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.4); } }
-    .kt-ring-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
-    }
+    .kt-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35)); }
     .kt-ring-svg.spin-fast { animation: ktOrbSpin 1.3s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
     @keyframes ktOrbSpin { to { transform: rotate(360deg); } }
-    .kt-quad {
-      stroke: rgba(148, 163, 184, 0.16);
-      stroke-width: 10; stroke-linecap: round; fill: none;
-      transition: stroke 0.28s ease, filter 0.28s ease;
-    }
-    .kt-quad.on {
-      stroke: var(--cyan);
-      filter: drop-shadow(0 0 14px var(--cyan)) drop-shadow(0 0 28px rgba(99, 102, 241, 0.8));
-    }
-    .kt-quad.full {
-      stroke: var(--ice);
-      filter: drop-shadow(0 0 20px var(--cyan)) drop-shadow(0 0 42px var(--indigo));
-    }
+    .kt-quad { stroke: rgba(148, 163, 184, 0.16); stroke-width: 10; stroke-linecap: round; fill: none; transition: stroke 0.28s ease, filter 0.28s ease; }
+    .kt-quad.on { stroke: var(--cyan); filter: drop-shadow(0 0 14px var(--cyan)) drop-shadow(0 0 28px rgba(99, 102, 241, 0.8)); }
+    .kt-quad.full { stroke: var(--ice); filter: drop-shadow(0 0 20px var(--cyan)) drop-shadow(0 0 42px var(--indigo)); }
     .kt-orb-sphere {
       position: relative; width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center;
       background: radial-gradient(circle at 32% 24%, rgba(224,242,254,0.38) 0%, rgba(148,163,184,0.14) 26%, rgba(11,18,34,0.95) 66%, #02050c 100%);
       border: 1.5px solid rgba(226, 232, 240, 0.32);
-      box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.78), inset 0 8px 18px rgba(224, 242, 254, 0.22), 0 0 48px rgba(56, 189, 248, 0.25);
-      transform: scale(0.84); opacity: 0.7;
-      transition: transform 1.2s var(--ease), opacity 0.9s ease, box-shadow 0.6s ease;
+      box-shadow: inset 0 -10px 24px rgba(0,0,0,0.78), inset 0 8px 18px rgba(224,242,254,0.22), 0 0 48px rgba(56,189,248,0.25);
+      transform: scale(0.84); opacity: 0.7; transition: transform 1.2s var(--ease), opacity 0.9s ease, box-shadow 0.6s ease;
     }
-    .kt-orb-sphere.awake {
-      transform: scale(1); opacity: 1;
-      box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.72), inset 0 10px 22px rgba(224, 242, 254, 0.28), 0 0 62px rgba(56, 189, 248, 0.48), 0 0 110px rgba(99, 102, 241, 0.32);
-    }
-    .kt-emblem {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 1px solid rgba(224, 242, 254, 0.3);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.32);
-    }
+    .kt-orb-sphere.awake { transform: scale(1); opacity: 1; box-shadow: inset 0 -10px 24px rgba(0,0,0,0.72), inset 0 10px 22px rgba(224,242,254,0.28), 0 0 62px rgba(56,189,248,0.48), 0 0 110px rgba(99,102,241,0.32); }
+    .kt-emblem { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(224,242,254,0.3); }
     .kt-wordmark {
-      font-size: clamp(1.55rem, 5.2vw, 2.35rem); font-weight: 900;
-      letter-spacing: 0.22em; padding-left: 0.22em;
+      font-size: clamp(1.55rem, 5.2vw, 2.35rem); font-weight: 900; letter-spacing: 0.22em; padding-left: 0.22em;
       background: linear-gradient(100deg, #94a3b8 0%, #f8fafc 30%, #38bdf8 50%, #818cf8 66%, #f8fafc 84%, #94a3b8 100%);
-      background-size: 240% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      opacity: 0.92; animation: ktSheen 3.2s linear infinite;
+      background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: ktSheen 3.2s linear infinite;
     }
     @keyframes ktSheen { 0% { background-position: 180% 50%; } 100% { background-position: -60% 50%; } }
-    .kt-boot-sub {
-      margin-top: 8px; font-family: var(--font-mono); font-size: 0.72rem;
-      letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; min-height: 18px;
-    }
-    .kt-boot-bar {
-      width: min(76vw, 320px); height: 3px; border-radius: 99px;
-      background: rgba(226, 232, 240, 0.12); overflow: hidden; margin: 18px 0 8px;
-    }
-    .kt-boot-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--ice));
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85); transition: width 0.1s linear;
-    }
-    .kt-boot-meta {
-      width: min(76vw, 320px); display: flex; justify-content: space-between;
-      font-family: var(--font-mono); font-size: 0.65rem; color: #64748b;
-    }
+    .kt-boot-sub { margin-top: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; min-height: 18px; }
+    .kt-boot-bar { width: min(76vw, 320px); height: 3px; border-radius: 99px; background: rgba(226,232,240,0.12); overflow: hidden; margin: 18px 0 8px; }
+    .kt-boot-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--ice)); box-shadow: 0 0 12px rgba(56,189,248,0.85); transition: width 0.1s linear; }
+    .kt-boot-meta { width: min(76vw, 320px); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: #64748b; }
     .kt-launch-btn {
       margin-top: 22px; padding: 13px 28px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
-      border: 1px solid rgba(224, 242, 254, 0.45);
-      color: #030712; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 800;
-      letter-spacing: 0.02em; cursor: pointer;
-      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5), 0 16px 38px rgba(56, 189, 248, 0.3);
+      background: linear-gradient(135deg, var(--cyan), var(--indigo)); border: 1px solid rgba(224,242,254,0.45);
+      color: #030712; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 800; cursor: pointer;
       animation: ktLaunchPulse 1.8s ease-in-out infinite;
-      transition: transform 0.2s var(--ease);
     }
-    .kt-launch-btn:hover { transform: scale(1.05); }
     .kt-launch-btn.hidden { display: none; }
-    @keyframes ktLaunchPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.48), 0 14px 34px rgba(56, 189, 248, 0.28); }
-      50% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0), 0 18px 42px rgba(99, 102, 241, 0.38); }
-    }
-    .kt-lock-note {
-      margin-top: 10px; font-family: var(--font-mono); font-size: 0.64rem;
-      color: rgba(148, 163, 184, 0.72); letter-spacing: 0.04em;
-    }
+    @keyframes ktLaunchPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.48), 0 14px 34px rgba(56,189,248,0.28); } 50% { box-shadow: 0 0 0 14px rgba(56,189,248,0), 0 18px 42px rgba(99,102,241,0.38); } }
+    .kt-lock-note { margin-top: 10px; font-family: var(--font-mono); font-size: 0.64rem; color: rgba(148,163,184,0.72); }
 
-    @media (max-width: 1000px) {
-      .apps-grid { grid-template-columns: 1fr; }
-      .pf-hero-grid { grid-template-columns: 1fr; }
-      .cases-grid { grid-template-columns: 1fr; }
-      .pillars-grid { grid-template-columns: 1fr; }
-      .contact-panel { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 980px) {
+      .hero-split, .product-row, .story-grid, .collab-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .prod-list { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .nav-links { display: none; }
-      .hero { padding: 54px 0 40px; }
-      .section { padding: 54px 0; }
-      .pf-bio-card, .contact-panel { padding: 24px; }
-      .robot-frame { width: 220px; height: 220px; }
-      .robot-img-wrap { width: 196px; height: 196px; }
+      .hero { padding: 40px 0 36px; }
+      .section { padding: 56px 0; }
+      .robot-frame { width: 224px; height: 224px; }
+      .robot-img-wrap { width: 204px; height: 204px; }
+      .product-row { padding: 24px; }
     }
   </style>
 </head>
 <body class="intro-locked">
   <div id="e-scroll-bar" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-  <canvas id="kt-bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-aurora-2" aria-hidden="true"></div>
 
-  <!-- LOCKED SYNCHRONIZED INTRO: Audio + Visual run together as ONE atomic unit -->
+  <!-- Locked Synchronized Boot Intro -->
   <div id="kt-intro" role="dialog" aria-label="NOVA KING TECH Launch" aria-modal="true">
     <canvas id="kt-vortex" aria-hidden="true"></canvas>
     <div id="kt-flare" class="kt-flare" aria-hidden="true"></div>
@@ -685,17 +562,17 @@
       <button id="kt-launch-btn" type="button" class="kt-launch-btn hidden" data-i18n="launchBtn">
         ▶ Démarrer l'expérience (Audio + Intro)
       </button>
-      <div id="kt-lock-note" class="kt-lock-note" data-i18n="lockNote">
+      <div class="kt-lock-note" data-i18n="lockNote">
         Audio et animation chargés ensemble — aucun arrêt dissocié
       </div>
     </div>
   </div>
 
-  <!-- Live Announcement Ticker (driven by ./config.json) -->
+  <!-- Live Announcement Ticker (config.json) -->
   <div id="site-announcement" class="site-announcement" role="status" aria-live="polite">
     <span id="site-announcement-badge" class="ann-badge">INFO</span>
     <div class="ann-marquee"><span id="site-announcement-text" class="ann-track"></span></div>
-    <a id="site-announcement-link" class="ann-cta" href="#apps" style="display:none;"></a>
+    <a id="site-announcement-link" class="ann-cta" href="#produits" style="display:none;"></a>
   </div>
 
   <!-- Navbar -->
@@ -703,366 +580,301 @@
     <div class="container nav-inner">
       <a class="brand" href="./">
         <img src="./nova-king-tech-logo.jpg" alt="NOVA KING TECH" />
-        <span class="brand-text">
-          <span class="brand-name">NOVA KING TECH</span>
-          <span class="brand-sub" data-i18n="brandSub">Software Studio</span>
-        </span>
+        <span class="brand-name">NOVA KING TECH</span>
       </a>
-
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#apps" data-i18n="navApps">Produits</a>
-        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
-        <a href="#pourquoi" data-i18n="navWhy">Approche</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#produits" data-i18n="navProducts">Produits</a>
+        <a href="#parcours" data-i18n="navAbout">À propos</a>
+        <a href="#faq">FAQ</a>
       </nav>
-
-      <div class="lang-switch" role="group" aria-label="Langue">
-        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="ar">AR</button>
-        <button type="button" class="lang-btn" data-lang="ha">HA</button>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          <button type="button" class="lang-btn" data-lang="ha">HA</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Asymmetric Authority Hero with Animated Tech Robot -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-badge">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span data-i18n="heroBadge">NOVA KING TECH · Niamey · Éditeur logiciel</span>
-        </div>
-        <h1>
-          <span data-i18n="heroTitleA">Des logiciels précis conçus pour</span>
-          <span class="grad-text" data-i18n="heroTitleB">accélérer votre travail.</span>
-        </h1>
-        <p data-i18n="heroDesc">
-          Nous concevons des applications légères, fiables et orientées exécution locale pour Windows et Android — pour développer plus vite, structurer vos fichiers et découvrir des services web vérifiés.
-        </p>
-        <div class="hero-ctas">
-          <a href="#apps" class="btn btn-primary" data-i18n="heroCtaApps">Explorer le catalogue</a>
-          <a href="#portfolio" class="btn" data-i18n="heroCtaPf">Voir le portfolio</a>
+      <div class="container hero-split">
+        <div>
+          <div class="eyebrow">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">ALFRED JOHNNY · Niamey · Disponible</span>
+          </div>
+          <h1>
+            <span data-i18n="heroTitleA">Des logiciels clairs pour</span>
+            <span class="grad" data-i18n="heroTitleB">mieux travailler.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Je conçois des applications utiles, rapides et sécurisées pour Windows, Android et le Web — des outils concrets pensés pour simplifier le quotidien des développeurs, indépendants et équipes.
+          </p>
+          <div class="hero-ctas">
+            <a href="#produits" class="btn btn-primary" data-i18n="heroCta1">Découvrir les applications</a>
+            <a href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="heroCta2">Travailler ensemble</a>
+          </div>
+          <div class="hero-proof-note">
+            <span data-i18n="proof1">Exécution locale prioritaire</span>
+            <span data-i18n="proof2">4 langues natives</span>
+            <span data-i18n="proof3">Support direct</span>
+          </div>
         </div>
 
-        <div class="stats-row reveal">
-          <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl" data-i18n="statApps">Produits publiés</div></div>
-          <div class="stat-box"><div class="stat-val">100 %</div><div class="stat-lbl" data-i18n="statLocal">Exécution locale</div></div>
-          <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl" data-i18n="statLangs">Langues natives</div></div>
-          <div class="stat-box"><div class="stat-val">0 F</div><div class="stat-lbl" data-i18n="statFree">Accès gratuit</div></div>
+        <div id="robot-tilt" class="hero-visual">
+          <span class="float-chip fc-top">NOVA UNIT · 2027</span>
+          <span class="float-chip fc-bot">WIN · ANDROID · WEB</span>
+          <div class="robot-frame" aria-hidden="true">
+            <div class="robot-halo"></div>
+            <div class="robot-orbit"></div>
+            <div class="robot-orbit-2"></div>
+            <div class="robot-img-wrap">
+              <img src="./nova-king-robot.jpg" alt="Mascotte robot NOVA KING TECH" />
+              <div class="robot-scanline"></div>
+            </div>
+          </div>
+          <div class="robot-caption">ALFRED JOHNNY · NOVA KING TECH</div>
         </div>
       </div>
     </section>
 
-    <div class="section-divider"></div>
+    <!-- Continuous Proof Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span><strong>FileGuard v2.1</strong></span><span>RACCOURCIS Studio</span><span><strong>Navio v1.0</strong></span>
+        <span>Cloudflare Edge</span><span><strong>Sécurité CSP &amp; CSRF</strong></span><span>Niamey · Niger</span>
+        <span><strong>FR / EN / AR / HA</strong></span><span>Windows &amp; Android</span>
+        <span><strong>FileGuard v2.1</strong></span><span>RACCOURCIS Studio</span><span><strong>Navio v1.0</strong></span>
+        <span>Cloudflare Edge</span><span><strong>Sécurité CSP &amp; CSRF</strong></span><span>Niamey · Niger</span>
+        <span><strong>FR / EN / AR / HA</strong></span><span>Windows &amp; Android</span>
+      </div>
+    </div>
 
-    <!-- Products Catalog -->
-    <section id="apps" class="section">
+    <!-- Real Impact Numbers -->
+    <section class="container">
+      <div class="numbers-grid reveal">
+        <div class="num-item"><div class="num-big">3</div><div class="num-lbl" data-i18n="n1">Applications publiques maintenues</div></div>
+        <div class="num-item"><div class="num-big">185+</div><div class="num-lbl" data-i18n="n2">Raccourcis intégrés dans RACCOURCIS</div></div>
+        <div class="num-item"><div class="num-big">170</div><div class="num-lbl" data-i18n="n3">Pays indexés dans Navio</div></div>
+        <div class="num-item"><div class="num-big">4</div><div class="num-lbl" data-i18n="n4">Langues supportées nativement</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 4 Ways to Work Together (Services / Collaboration) -->
+    <section id="services" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div>
-            <div class="kicker" data-i18n="appsKicker">CATALOGUE PRODUITS</div>
-            <h2 class="section-title" data-i18n="appsTitle">Des outils ciblés, prêts pour la production</h2>
-            <p class="section-desc" data-i18n="appsDesc">Chaque application répond à un besoin métier concret avec une empreinte système réduite.</p>
-          </div>
-          <div class="filter-pills" role="group" aria-label="Filtrer les applications">
-            <button type="button" class="filter-pill active" data-filter="all" data-i18n="fltAll">Tous</button>
-            <button type="button" class="filter-pill" data-filter="windows">Windows</button>
-            <button type="button" class="filter-pill" data-filter="android">Android</button>
-          </div>
+          <div class="kicker" data-i18n="srvKicker">COLLABORER</div>
+          <h2 class="section-title" data-i18n="srvTitle">Comment je peux vous aider</h2>
+          <p class="section-sub" data-i18n="srvSub">De l'utilitaire gratuit prêt à l'emploi au logiciel sur mesure pensé pour votre activité.</p>
         </div>
 
-        <div class="apps-grid">
-          <article class="app-card featured spotlight-card reveal" data-platforms="windows">
-            <div class="app-top">
-              <div class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                  <path d="m9 12 2 2 4-4"/>
-                </svg>
-              </div>
-              <div class="app-badges">
-                <span class="chip accent" data-i18n="badgeNew">Nouveau</span>
-                <span class="chip">Windows</span>
-              </div>
-            </div>
+        <div class="collab-grid">
+          <article class="collab-card spotlight reveal">
+            <span class="collab-idx">01 · PRODUITS</span>
+            <h3 data-i18n="s1T">Utiliser nos applications</h3>
+            <p data-i18n="s1D">Accédez gratuitement à FileGuard, RACCOURCIS et Navio : des outils légers, rapides et conçus pour fonctionner avec une empreinte minimale.</p>
+            <a class="collab-link" href="#produits" data-i18n="s1L">Voir le catalogue →</a>
+          </article>
+
+          <article class="collab-card spotlight reveal">
+            <span class="collab-idx">02 · SUR MESURE</span>
+            <h3 data-i18n="s2T">Développer votre application</h3>
+            <p data-i18n="s2D">Conception complète de sites web, boutiques, portails de gestion, applications Android (APK) ou outils desktop adaptés à vos processus.</p>
+            <a class="collab-link" href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer" data-i18n="s2L">Demander un devis →</a>
+          </article>
+
+          <article class="collab-card spotlight reveal">
+            <span class="collab-idx">03 · SÉCURITÉ</span>
+            <h3 data-i18n="s3T">Auditer &amp; sécuriser un projet</h3>
+            <p data-i18n="s3D">Durcissement CSP/CSRF/XSS/SSRF, migration vers Cloudflare Workers / D1, contrôle d'accès et vérification d'intégrité avant mise en ligne.</p>
+            <a class="collab-link" href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer" data-i18n="s3L">Planifier un audit →</a>
+          </article>
+
+          <article class="collab-card spotlight reveal">
+            <span class="collab-idx">04 · SUPPORT</span>
+            <h3 data-i18n="s4T">Partenariats &amp; évolutions</h3>
+            <p data-i18n="s4D">Une fonctionnalité à ajouter, un bug à signaler ou un besoin technique spécifique ? Échange direct avec le créateur sans intermédiaire.</p>
+            <a class="collab-link" href="https://github.com/BLACKOPS722/raccourcis-retours/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="s4L">Ouvrir une demande →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Editorial Featured Products Stack -->
+    <section id="produits" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="prodKicker">RÉALISATIONS &amp; OUTILS</div>
+          <h2 class="section-title" data-i18n="prodTitle">Applications prêtes à télécharger</h2>
+          <p class="section-sub" data-i18n="prodSub">Chaque produit est distribué via GitHub Releases avec contrôle d'intégrité et notes de version.</p>
+        </div>
+
+        <div class="products-stack">
+          <!-- FileGuard -->
+          <article class="product-row spotlight reveal">
             <div>
-              <h3>FileGuard</h3>
-              <div class="app-ver">v2.1 · ~31 Ko · Node.js LTS</div>
+              <div class="product-meta">
+                <span class="chip hi" data-i18n="badgeNew">NOUVEAU</span>
+                <span class="chip">Windows</span>
+                <span class="chip">v2.1 · Node.js LTS</span>
+              </div>
+              <h3>FileGuard — Gestionnaire &amp; Audit Local</h3>
+              <p data-i18n="fgDesc">Gestionnaire de fichiers local et utilitaire d'audit de stockage pour Windows. Naviguez par catégories et extensions, prévisualisez vos médias, détectez les doublons exacts et libérez de l'espace sans exposer vos fichiers sensibles.</p>
+              <ul class="prod-list">
+                <li data-i18n="fgPt1">Disques, miniatures &amp; aperçu Lightbox</li>
+                <li data-i18n="fgPt2">Filtres Apps, APK, ZIP, Médias, Code</li>
+                <li data-i18n="fgPt3">Mode Admin (UAC) &amp; verrous système</li>
+                <li data-i18n="fgPt4">Doublons SHA-256 &amp; export .md / .json</li>
+              </ul>
             </div>
-            <p class="app-desc" data-i18n="fgDesc">
-              Gestionnaire de fichiers local et utilitaire d'audit de stockage pour Windows. Naviguez par catégories et extensions, inspectez vos médias, détectez les doublons exacts et libérez de l'espace sans exposer vos données sensibles.
-            </p>
-            <ul class="app-points">
-              <li data-i18n="fgPt1">Exploration rapide : disques, miniatures, aperçu média/texte et tri multi-critères</li>
-              <li data-i18n="fgPt2">Filtrage avancé par type (Apps, APK, Archives, Médias, Code) et extension</li>
-              <li data-i18n="fgPt3">Élévation Administrateur (UAC) encadrée : verrous système et Corbeille par défaut</li>
-              <li data-i18n="fgPt4">Déduplication exacte SHA-256 et rapports exportables (.md / .json)</li>
-            </ul>
-            <div class="app-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/download/fileguard-v2.1.0/FileGuard-v2.1.zip" data-i18n="fgDlBtn">Télécharger FileGuard v2.1 (.zip)</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/fileguard-v2.1.0" target="_blank" rel="noopener noreferrer" data-i18n="fgNotesBtn">Notes de version &amp; SHA-256</a>
-              <span class="app-note" data-i18n="fgNote">Extrayez puis lancez FileGuard.bat ou FileGuard_Admin.bat</span>
+            <div class="product-cta-box">
+              <div class="prod-spec">FileGuard-v2.1.zip · ~31 Ko</div>
+              <a class="btn btn-primary btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/download/fileguard-v2.1.0/FileGuard-v2.1.zip" data-i18n="fgDlBtn">Télécharger v2.1 (.zip)</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/fileguard-v2.1.0" target="_blank" rel="noopener noreferrer" data-i18n="fgNotesBtn">Notes &amp; SHA-256</a>
             </div>
           </article>
 
-          <article class="app-card spotlight-card reveal" data-platforms="windows android">
-            <div class="app-top">
-              <div class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m8 7-5 5 5 5"/>
-                  <path d="m16 7 5 5-5 5"/>
-                  <path d="m13 4-2 16"/>
-                </svg>
-              </div>
-              <div class="app-badges">
-                <span class="chip">Windows</span>
-                <span class="chip">Android</span>
-              </div>
-            </div>
+          <!-- RACCOURCIS -->
+          <article class="product-row spotlight reveal">
             <div>
-              <h3>RACCOURCIS</h3>
-              <div class="app-ver" id="racc-ver">Win v1.6.2 · Android v1.6.3</div>
-            </div>
-            <p class="app-desc" data-i18n="raccDesc">
-              Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d'exécution embarqués et parcours pédagogiques intégrés en 4 langues.
-            </p>
-            <ul class="app-points">
-              <li data-i18n="raccPt1">Plus de 185 raccourcis multi-langages et 11 modules de cours intégrés</li>
-              <li data-i18n="raccPt2">Moteurs locaux prêts à l'emploi (HTML/JS, React, Python 3, SQLite 3)</li>
-              <li data-i18n="raccPt3">Disponible sous Windows (installateur ou portable) et Android (APK)</li>
-              <li data-i18n="raccPt4">Distribution vérifiée et mises à jour via GitHub Releases</li>
-            </ul>
-            <div class="app-actions">
-              <div class="app-action-row">
-                <button type="button" class="btn btn-primary btn-sm" data-target="winSetup" data-i18n="raccSetupBtn">Installateur Win</button>
-                <button type="button" class="btn btn-sm" data-target="winPortable" data-i18n="raccPortBtn">Version Portable</button>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-target="androidApk" data-i18n="raccApkBtn">Télécharger Android APK v1.6.3</button>
-            </div>
-          </article>
-
-          <article class="app-card spotlight-card reveal" data-platforms="android">
-            <div class="app-top">
-              <div class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>
-                </svg>
-              </div>
-              <div class="app-badges">
-                <span class="chip accent" data-i18n="badgeNew2">Mobile</span>
+              <div class="product-meta">
+                <span class="chip hi">Windows</span>
                 <span class="chip">Android APK</span>
+                <span class="chip" id="racc-ver">Win v1.6.2 · Android v1.6.3</span>
               </div>
+              <h3>RACCOURCIS — Studio de Code Hors Ligne</h3>
+              <p data-i18n="raccDesc">Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d'exécution embarqués et parcours pédagogiques complets en 4 langues.</p>
+              <ul class="prod-list">
+                <li data-i18n="raccPt1">185+ raccourcis multi-langages</li>
+                <li data-i18n="raccPt2">11 modules de cours intégrés</li>
+                <li data-i18n="raccPt3">HTML/JS, React, Python 3, SQLite 3</li>
+                <li data-i18n="raccPt4">Mises à jour via GitHub Releases</li>
+              </ul>
             </div>
+            <div class="product-cta-box">
+              <div class="prod-spec">Windows Setup · Portable · APK</div>
+              <button type="button" class="btn btn-primary btn-sm" data-target="winSetup" data-i18n="raccSetupBtn">Installateur Windows</button>
+              <button type="button" class="btn btn-sm" data-target="winPortable" data-i18n="raccPortBtn">Version Portable</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-target="androidApk" data-i18n="raccApkBtn">APK Android v1.6.3</button>
+            </div>
+          </article>
+
+          <!-- Navio -->
+          <article class="product-row spotlight reveal">
             <div>
-              <h3>Navio</h3>
-              <div class="app-ver">v1.0.0 · 33 Ko · Android APK</div>
+              <div class="product-meta">
+                <span class="chip hi">Android APK</span>
+                <span class="chip">v1.0.0 · 33 Ko</span>
+              </div>
+              <h3>Navio — Découverte Web Verticale</h3>
+              <p data-i18n="navioDesc">Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges sécurisés.</p>
+              <ul class="prod-list">
+                <li data-i18n="navioPt1">16 régions, 170 pays, 17 catégories</li>
+                <li data-i18n="navioPt2">Recherche de proximité volontaire</li>
+                <li data-i18n="navioPt3">Badges HTML, PHP, WordPress, React</li>
+                <li data-i18n="navioPt4">APK 33 Ko adapté aux connexions mobiles</li>
+              </ul>
             </div>
-            <p class="app-desc" data-i18n="navioDesc">
-              Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges d'intégration web.
-            </p>
-            <ul class="app-points">
-              <li data-i18n="navioPt1">Indexation structurée : 16 régions, 170 pays et 17 catégories thématiques</li>
-              <li data-i18n="navioPt2">Recherche de proximité volontaire pour localiser les services de votre zone</li>
-              <li data-i18n="navioPt3">Extraits de badge vérifiés et sécurisés (HTML, PHP, WordPress, React)</li>
-              <li data-i18n="navioPt4">Application Android légère (33 Ko) conçue pour les connexions mobiles</li>
-            </ul>
-            <div class="app-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/download/navio-v1.0.0/Navio.apk" data-i18n="navioApkBtn">Télécharger Navio APK v1.0.0</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/navio-v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="navioNotesBtn">Détails de la release GitHub</a>
+            <div class="product-cta-box">
+              <div class="prod-spec">Navio.apk · 33 Ko</div>
+              <a class="btn btn-primary btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/download/navio-v1.0.0/Navio.apk" data-i18n="navioApkBtn">Télécharger Navio APK</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/navio-v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="navioNotesBtn">Voir la release</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <div class="section-divider"></div>
+    <div class="divider"></div>
 
-    <!-- Executive Portfolio with Interactive Animated Tech Robot -->
-    <section id="portfolio" class="section">
+    <!-- About / Founder Story -->
+    <section id="parcours" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div>
-            <div class="kicker" data-i18n="pfKicker">PORTFOLIO &amp; PROFIL</div>
-            <h2 class="section-title" data-i18n="pfTitle">Ingénierie pragmatique &amp; réalisations</h2>
-            <p class="section-desc" data-i18n="pfDesc">Architecture claire, exécution locale et exigence sécurité sur chaque livraison.</p>
-          </div>
+          <div class="kicker" data-i18n="abKicker">À PROPOS</div>
+          <h2 class="section-title" data-i18n="abTitle">Construire des outils utiles, sobres et durables</h2>
         </div>
 
-        <div class="pf-hero-grid">
-          <!-- Interactive Animated Tech Robot Mascot (Replaces photo!) -->
-          <div id="robot-tilt" class="robot-stage reveal">
-            <div class="robot-frame" aria-hidden="true">
-              <div class="robot-halo"></div>
-              <div class="robot-orbit"></div>
-              <div class="robot-orbit-2"></div>
-              <div class="robot-img-wrap">
-                <img src="./nova-king-robot.jpg" alt="Assistant robot NOVA KING TECH" />
-                <div class="robot-scanline"></div>
-              </div>
-            </div>
-            <div class="robot-status">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="robotStatus">NOVA UNIT · OPÉRATIONNEL</span>
-            </div>
-            <div class="robot-meta">NIAMEY · UTC+1 · WINDOWS · ANDROID · WEB</div>
+        <div class="story-grid">
+          <div class="story-quote reveal">
+            <blockquote data-i18n="abQuote">
+              « Un bon logiciel ne cherche pas à impressionner par sa complexité : il fait gagner du temps dès la première minute et respecte les données de son utilisateur. »
+            </blockquote>
+            <div class="story-author">— ALFRED JOHNNY · FONDATEUR, NOVA KING TECH</div>
           </div>
 
-          <!-- Executive Bio & Capabilities -->
-          <div class="pf-bio-card spotlight-card reveal">
-            <div>
-              <div class="pf-name">ALFRED JOHNNY</div>
-              <div class="pf-role" data-i18n="pfRole">FONDATEUR &amp; DÉVELOPPEUR FULL-STACK · NOVA KING TECH</div>
-              <p class="pf-bio" style="margin-top:12px;" data-i18n="pfBio">
-                Développeur indépendant basé à Niamey (Niger). Je conçois, sécurise et livre des logiciels utiles pour le Web, Windows et Android — avec une priorité constante donnée à la rapidité d'exécution, à la sobriété d'interface et au contrôle local des données.
-              </p>
-            </div>
-
-            <div class="pf-caps">
-              <div class="cap-row">
-                <span class="cap-idx">01</span>
-                <div>
-                  <strong data-i18n="cap1Title">Applications Web &amp; Edge</strong>
-                  <span data-i18n="cap1Desc">Sites rapides, plateformes métier, API serverless (Cloudflare Workers, D1/SQLite, PHP).</span>
-                </div>
-              </div>
-              <div class="cap-row">
-                <span class="cap-idx">02</span>
-                <div>
-                  <strong data-i18n="cap2Title">Logiciels Desktop &amp; Mobile</strong>
-                  <span data-i18n="cap2Desc">Utilitaires Windows hors ligne, Electron, PWA et packaging APK Android léger.</span>
-                </div>
-              </div>
-              <div class="cap-row">
-                <span class="cap-idx">03</span>
-                <div>
-                  <strong data-i18n="cap3Title">Durcissement &amp; Audit Sécurité</strong>
-                  <span data-i18n="cap3Desc">CSP stricte, protection CSRF/XSS/SSRF, contrôle d'accès et intégrité SHA-256.</span>
-                </div>
-              </div>
-            </div>
-
+          <div class="story-body reveal">
+            <p data-i18n="abP1">
+              Basé à Niamey (Niger), je développe des applications web, mobiles et desktop orientées usage réel : rapides à lancer, adaptées aux contraintes réseau et sécurisées dès la conception.
+            </p>
+            <p data-i18n="abP2">
+              NOVA KING TECH regroupe mes utilitaires publics gratuits ainsi que mes prestations sur mesure : plateformes e-commerce, portails de gestion et audits de sécurité applicative (détails et références privées présentés sur demande).
+            </p>
             <div class="stack-pills">
               <span class="stack-pill">TypeScript</span>
-              <span class="stack-pill">React</span>
-              <span class="stack-pill">Next.js</span>
+              <span class="stack-pill">React &amp; Next.js</span>
               <span class="stack-pill">Node.js</span>
-              <span class="stack-pill">Cloudflare</span>
-              <span class="stack-pill">SQLite / D1</span>
-              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Cloudflare Workers / D1</span>
+              <span class="stack-pill">Python &amp; SQLite</span>
               <span class="stack-pill">PHP</span>
-              <span class="stack-pill">Android APK</span>
+              <span class="stack-pill">Electron &amp; Android APK</span>
+              <span class="stack-pill">CSP / CSRF / SHA-256</span>
             </div>
           </div>
-        </div>
-
-        <div class="cases-grid">
-          <article class="case-card spotlight-card reveal">
-            <div class="case-top">
-              <span class="case-num">CASE 01 · WINDOWS</span>
-              <span class="chip accent">v2.1</span>
-            </div>
-            <h3>FileGuard — Gestionnaire &amp; Audit Local</h3>
-            <p data-i18n="pfC1">Explorateur local inspiré mobile, filtrage par types/extensions, élévation UAC encadrée avec verrous système 3 niveaux, déduplication SHA-256 et rapports .md / .json.</p>
-            <div class="case-foot">
-              <span class="case-tags">Node.js · CSP · PowerShell · SHA-256</span>
-              <a class="case-link" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/fileguard-v2.1.0" target="_blank" rel="noopener noreferrer" data-i18n="pfViewRel">Release →</a>
-            </div>
-          </article>
-
-          <article class="case-card spotlight-card reveal">
-            <div class="case-top">
-              <span class="case-num">CASE 02 · DESKTOP &amp; MOBILE</span>
-              <span class="chip">v1.6</span>
-            </div>
-            <h3>RACCOURCIS — Studio Hors Ligne</h3>
-            <p data-i18n="pfC2">Environnement de développement hors ligne réunissant 185+ raccourcis guidés, 11 modules de cours, moteurs embarqués et interface native en 4 langues.</p>
-            <div class="case-foot">
-              <span class="case-tags">Electron · Android APK · Python · SQLite</span>
-              <a class="case-link" href="#apps" data-i18n="pfViewDl">Télécharger →</a>
-            </div>
-          </article>
-
-          <article class="case-card spotlight-card reveal">
-            <div class="case-top">
-              <span class="case-num">CASE 03 · ANDROID &amp; WEB</span>
-              <span class="chip">v1.0</span>
-            </div>
-            <h3>Navio — Découverte Web Verticale</h3>
-            <p data-i18n="pfC3">Indexation structurée de 16 régions et 170 pays avec recherche de proximité volontaire, validation anti-SSRF et badges intégrables sécurisés multi-CMS.</p>
-            <div class="case-foot">
-              <span class="case-tags">React · Cloudflare · APK 33 Ko · Geo</span>
-              <a class="case-link" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/navio-v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="pfViewRel">Release →</a>
-            </div>
-          </article>
-
-          <article class="case-card spotlight-card reveal">
-            <div class="case-top">
-              <span class="case-num">CASE 04 · E-DESIGN &amp; E-MOTION</span>
-              <span class="chip">2027</span>
-            </div>
-            <h3>NOVA KING TECH Platform</h3>
-            <p data-i18n="pfC4">Portail multilingue unifié avec séquence d'ouverture audio-visuelle synchronisée (Canvas 2D + Web Audio), cartes spotlight, SEO (sitemap XML, JSON-LD) et Search Console.</p>
-            <div class="case-foot">
-              <span class="case-tags">HTML5 · Canvas 2D · Web Audio · JSON-LD</span>
-              <a class="case-link" href="https://github.com/BLACKOPS722" target="_blank" rel="noopener noreferrer" data-i18n="pfViewGh">GitHub →</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="portfolio-note reveal" data-i18n="pfCustomNote">
-          Projets clients &amp; sur mesure : plateformes e-commerce, portails de gestion et audits de sécurité réalisés sur devis — références présentées en échange direct.
         </div>
       </div>
     </section>
 
-    <div class="section-divider"></div>
+    <div class="divider"></div>
 
-    <!-- Engineering Principles -->
-    <section id="pourquoi" class="section">
+    <!-- FAQ -->
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div>
-            <div class="kicker" data-i18n="whyKicker">EXIGENCE TECHNIQUE</div>
-            <h2 class="section-title" data-i18n="whyTitle">Conçu pour la fiabilité au quotidien</h2>
-          </div>
+          <div class="kicker">FAQ</div>
+          <h2 class="section-title" data-i18n="faqTitle">Questions fréquentes</h2>
         </div>
-        <div class="pillars-grid">
-          <div class="pillar spotlight-card reveal">
-            <div class="pillar-num">01</div>
-            <h3 data-i18n="p1Title">Clarté immédiate</h3>
-            <p data-i18n="p1Desc">Des interfaces épurées orientées tâche : aucune configuration superflue, accès direct aux fonctions essentielles.</p>
-          </div>
-          <div class="pillar spotlight-card reveal">
-            <div class="pillar-num">02</div>
-            <h3 data-i18n="p2Title">Maîtrise locale &amp; sécurité</h3>
-            <p data-i18n="p2Desc">Exécution hors ligne prioritaire : vos fichiers, identifiants et documents demeurent strictement sur votre poste.</p>
-          </div>
-          <div class="pillar spotlight-card reveal">
-            <div class="pillar-num">03</div>
-            <h3 data-i18n="p3Title">Support direct &amp; itérations rapides</h3>
-            <p data-i18n="p3Desc">Un besoin spécifique pour votre activité ou votre équipe ? Échange direct avec le développeur via WhatsApp ou GitHub.</p>
-          </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary data-i18n="q1">Les applications publiées sont-elles gratuites ?</summary>
+            <p data-i18n="a1">Oui. FileGuard v2.1, RACCOURCIS et Navio sont accessibles gratuitement depuis les releases officielles GitHub liées sur cette page.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">FileGuard fonctionne-t-il sans connexion internet ?</summary>
+            <p data-i18n="a2">Oui. Il tourne à 100 % en local sur votre PC (127.0.0.1) via Node.js LTS. Vos fichiers et dossiers sensibles ne quittent jamais votre appareil.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Comment installer les APK Android (RACCOURCIS ou Navio) ?</summary>
+            <p data-i18n="a3">Téléchargez l'APK depuis ce site, ouvrez-le sur Android et autorisez l'installation depuis votre navigateur si demandé.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Comment demander une application ou un audit sur mesure ?</summary>
+            <p data-i18n="a4">Envoyez un message direct sur WhatsApp au +227 84 09 38 14 en décrivant votre besoin. Je vous réponds avec une proposition claire et chiffrée.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
+    <!-- Closing CTA -->
+    <section class="section">
       <div class="container">
-        <div class="contact-panel reveal">
-          <div>
-            <div class="kicker" data-i18n="contactKicker">NOVA KING TECH · ALFRED JOHNNY</div>
-            <h2 data-i18n="contactTitle">Un projet logiciel pour votre activité ?</h2>
-            <p data-i18n="contactDesc">
-              Studio indépendant basé à Niamey (Niger). NOVA KING TECH conçoit des utilitaires publics et accompagne le développement d'applications web, mobiles et desktop sur mesure.
-            </p>
-          </div>
-          <div class="contact-links">
-            <a class="btn btn-primary" href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer" data-i18n="waBtn">WhatsApp · +227 84 09 38 14</a>
-            <a class="btn" href="https://github.com/BLACKOPS722/raccourcis-retours/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="issueBtn">Signaler un incident / proposer une évolution</a>
-            <a class="btn btn-ghost" href="https://github.com/BLACKOPS722" target="_blank" rel="noopener noreferrer">GitHub · @BLACKOPS722</a>
+        <div class="cta-box reveal">
+          <div class="kicker" data-i18n="ctaKicker">CONTACT DIRECT</div>
+          <h2 data-i18n="ctaTitle">Un projet à lancer ou un outil à construire ?</h2>
+          <p data-i18n="ctaDesc">Échangeons directement sur WhatsApp ou GitHub pour définir une solution simple, fiable et livrée proprement.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer">WhatsApp · +227 84 09 38 14</a>
+            <a class="btn" href="https://github.com/BLACKOPS722" target="_blank" rel="noopener noreferrer">GitHub · @BLACKOPS722</a>
           </div>
         </div>
       </div>
@@ -1071,10 +883,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="foot-year">2027</span> <strong>NOVA KING TECH</strong> · ALFRED JOHNNY — <span data-i18n="footSub">Solutions logicielles simples et fiables</span></span>
+      <span>© <span id="foot-year">2027</span> <strong>NOVA KING TECH</strong> · ALFRED JOHNNY</span>
       <span>
         <button id="btn-replay-intro" type="button" class="replay-btn" data-i18n="introReplay">↻ Rejouer l'intro</button> ·
-        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a> ·
+        <a href="#produits" data-i18n="navProducts">Produits</a> ·
         <a href="https://github.com/BLACKOPS722/raccourcis-retours" target="_blank" rel="noopener noreferrer" data-i18n="footFeedback">Retours</a> ·
         <a href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </span>
@@ -1099,233 +911,169 @@
     (function () {
       var I18N = {
         fr: {
-          dir: 'ltr', brandSub: 'Software Studio', navApps: 'Produits', navPortfolio: 'Portfolio', navWhy: 'Approche', navContact: 'Contact',
-          bootWait: 'Séquence audio-visuelle synchronisée',
-          launchBtn: '▶ Démarrer l’expérience (Audio + Intro)',
+          dir: 'ltr', navServices: 'Services', navProducts: 'Produits', navAbout: 'À propos',
+          bootWait: 'Séquence audio-visuelle synchronisée', launchBtn: '▶ Démarrer l’expérience (Audio + Intro)',
           lockNote: 'Audio et animation chargés ensemble — aucun arrêt dissocié',
           introReplay: '↻ Rejouer l’intro', introReady: 'SYSTÈME OPÉRATIONNEL',
-          heroBadge: 'NOVA KING TECH · Niamey · Éditeur logiciel',
-          heroTitleA: 'Des logiciels précis conçus pour', heroTitleB: 'accélérer votre travail.',
-          heroDesc: 'Nous concevons des applications légères, fiables et orientées exécution locale pour Windows et Android — pour développer plus vite, structurer vos fichiers et découvrir des services web vérifiés.',
-          heroCtaApps: 'Explorer le catalogue', heroCtaPf: 'Voir le portfolio',
-          statApps: 'Produits publiés', statLocal: 'Exécution locale', statLangs: 'Langues natives', statFree: 'Accès gratuit',
-          appsKicker: 'CATALOGUE PRODUITS', appsTitle: 'Des outils ciblés, prêts pour la production', appsDesc: 'Chaque application répond à un besoin métier concret avec une empreinte système réduite.',
-          fltAll: 'Tous', badgeNew: 'Nouveau', badgeNew2: 'Mobile',
-          fgDesc: 'Gestionnaire de fichiers local et utilitaire d’audit de stockage pour Windows. Naviguez par catégories et extensions, inspectez vos médias, détectez les doublons exacts et libérez de l’espace sans exposer vos données sensibles.',
-          fgPt1: 'Exploration rapide : disques, miniatures, aperçu média/texte et tri multi-critères',
-          fgPt2: 'Filtrage avancé par type (Apps, APK, Archives, Médias, Code) et extension',
-          fgPt3: 'Élévation Administrateur (UAC) encadrée : verrous système et Corbeille par défaut',
-          fgPt4: 'Déduplication exacte SHA-256 et rapports exportables (.md / .json)',
-          fgDlBtn: 'Télécharger FileGuard v2.1 (.zip)', fgNotesBtn: 'Notes de version & SHA-256',
-          fgNote: 'Extrayez puis lancez FileGuard.bat ou FileGuard_Admin.bat',
-          raccDesc: 'Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d’exécution embarqués et parcours pédagogiques intégrés en 4 langues.',
-          raccPt1: 'Plus de 185 raccourcis multi-langages et 11 modules de cours intégrés',
-          raccPt2: 'Moteurs locaux prêts à l’emploi (HTML/JS, React, Python 3, SQLite 3)',
-          raccPt3: 'Disponible sous Windows (installateur ou portable) et Android (APK)',
-          raccPt4: 'Distribution vérifiée et mises à jour via GitHub Releases',
-          raccSetupBtn: 'Installateur Win', raccPortBtn: 'Version Portable', raccApkBtn: 'Télécharger Android APK v1.6.3',
-          navioDesc: 'Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges d’intégration web.',
-          navioPt1: 'Indexation structurée : 16 régions, 170 pays et 17 catégories thématiques',
-          navioPt2: 'Recherche de proximité volontaire pour localiser les services de votre zone',
-          navioPt3: 'Extraits de badge vérifiés et sécurisés (HTML, PHP, WordPress, React)',
-          navioPt4: 'Application Android légère (33 Ko) conçue pour les connexions mobiles',
-          navioApkBtn: 'Télécharger Navio APK v1.0.0', navioNotesBtn: 'Détails de la release GitHub',
-          pfKicker: 'PORTFOLIO & PROFIL', pfTitle: 'Ingénierie pragmatique & réalisations', pfDesc: 'Architecture claire, exécution locale et exigence sécurité sur chaque livraison.',
-          robotStatus: 'NOVA UNIT · OPÉRATIONNEL',
-          pfRole: 'FONDATEUR & DÉVELOPPEUR FULL-STACK · NOVA KING TECH',
-          pfBio: 'Développeur indépendant basé à Niamey (Niger). Je conçois, sécurise et livre des logiciels utiles pour le Web, Windows et Android — avec une priorité constante donnée à la rapidité d’exécution, à la sobriété d’interface et au contrôle local des données.',
-          cap1Title: 'Applications Web & Edge', cap1Desc: 'Sites rapides, plateformes métier, API serverless (Cloudflare Workers, D1/SQLite, PHP).',
-          cap2Title: 'Logiciels Desktop & Mobile', cap2Desc: 'Utilitaires Windows hors ligne, Electron, PWA et packaging APK Android léger.',
-          cap3Title: 'Durcissement & Audit Sécurité', cap3Desc: 'CSP stricte, protection CSRF/XSS/SSRF, contrôle d’accès et intégrité SHA-256.',
-          pfC1: 'Explorateur local inspiré mobile, filtrage par types/extensions, élévation UAC encadrée avec verrous système 3 niveaux, déduplication SHA-256 et rapports .md / .json.',
-          pfC2: 'Environnement de développement hors ligne réunissant 185+ raccourcis guidés, 11 modules de cours, moteurs embarqués et interface native en 4 langues.',
-          pfC3: 'Indexation structurée de 16 régions et 170 pays avec recherche de proximité volontaire, validation anti-SSRF et badges intégrables sécurisés multi-CMS.',
-          pfC4: 'Portail multilingue unifié avec séquence d’ouverture audio-visuelle synchronisée (Canvas 2D + Web Audio), cartes spotlight, SEO (sitemap XML, JSON-LD) et Search Console.',
-          pfViewRel: 'Release →', pfViewDl: 'Télécharger →', pfViewGh: 'GitHub →',
-          pfCustomNote: 'Projets clients & sur mesure : plateformes e-commerce, portails de gestion et audits de sécurité réalisés sur devis — références présentées en échange direct.',
-          whyKicker: 'EXIGENCE TECHNIQUE', whyTitle: 'Conçu pour la fiabilité au quotidien',
-          p1Title: 'Clarté immédiate', p1Desc: 'Des interfaces épurées orientées tâche : aucune configuration superflue, accès direct aux fonctions essentielles.',
-          p2Title: 'Maîtrise locale & sécurité', p2Desc: 'Exécution hors ligne prioritaire : vos fichiers, identifiants et documents demeurent strictement sur votre poste.',
-          p3Title: 'Support direct & itérations rapides', p3Desc: 'Un besoin spécifique pour votre activité ou votre équipe ? Échange direct avec le développeur via WhatsApp ou GitHub.',
-          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY', contactTitle: 'Un projet logiciel pour votre activité ?',
-          contactDesc: 'Studio indépendant basé à Niamey (Niger). NOVA KING TECH conçoit des utilitaires publics et accompagne le développement d’applications web, mobiles et desktop sur mesure.',
-          waBtn: 'WhatsApp · +227 84 09 38 14', issueBtn: 'Signaler un incident / proposer une évolution',
-          footSub: 'Solutions logicielles simples et fiables', footFeedback: 'Retours',
-          modalTitle: 'Préparation du téléchargement', dlNow: 'Télécharger maintenant', close: 'Fermer',
+          heroBadge: 'ALFRED JOHNNY · Niamey · Disponible',
+          heroTitleA: 'Des logiciels clairs pour', heroTitleB: 'mieux travailler.',
+          heroLead: 'Je conçois des applications utiles, rapides et sécurisées pour Windows, Android et le Web — des outils concrets pensés pour simplifier le quotidien des développeurs, indépendants et équipes.',
+          heroCta1: 'Découvrir les applications', heroCta2: 'Travailler ensemble',
+          proof1: 'Exécution locale prioritaire', proof2: '4 langues natives', proof3: 'Support direct',
+          n1: 'Applications publiques maintenues', n2: 'Raccourcis intégrés dans RACCOURCIS', n3: 'Pays indexés dans Navio', n4: 'Langues supportées nativement',
+          srvKicker: 'COLLABORER', srvTitle: 'Comment je peux vous aider', srvSub: 'De l’utilitaire gratuit prêt à l’emploi au logiciel sur mesure pensé pour votre activité.',
+          s1T: 'Utiliser nos applications', s1D: 'Accédez gratuitement à FileGuard, RACCOURCIS et Navio : des outils légers, rapides et conçus pour fonctionner avec une empreinte minimale.', s1L: 'Voir le catalogue →',
+          s2T: 'Développer votre application', s2D: 'Conception complète de sites web, boutiques, portails de gestion, applications Android (APK) ou outils desktop adaptés à vos processus.', s2L: 'Demander un devis →',
+          s3T: 'Auditer & sécuriser un projet', s3D: 'Durcissement CSP/CSRF/XSS/SSRF, migration vers Cloudflare Workers / D1, contrôle d’accès et vérification d’intégrité avant mise en ligne.', s3L: 'Planifier un audit →',
+          s4T: 'Partenariats & évolutions', s4D: 'Une fonctionnalité à ajouter, un bug à signaler ou un besoin technique spécifique ? Échange direct avec le créateur sans intermédiaire.', s4L: 'Ouvrir une demande →',
+          prodKicker: 'RÉALISATIONS & OUTILS', prodTitle: 'Applications prêtes à télécharger', prodSub: 'Chaque produit est distribué via GitHub Releases avec contrôle d’intégrité et notes de version.',
+          badgeNew: 'NOUVEAU',
+          fgDesc: 'Gestionnaire de fichiers local et utilitaire d’audit de stockage pour Windows. Naviguez par catégories et extensions, prévisualisez vos médias, détectez les doublons exacts et libérez de l’espace sans exposer vos fichiers sensibles.',
+          fgPt1: 'Disques, miniatures & aperçu Lightbox', fgPt2: 'Filtres Apps, APK, ZIP, Médias, Code', fgPt3: 'Mode Admin (UAC) & verrous système', fgPt4: 'Doublons SHA-256 & export .md / .json',
+          fgDlBtn: 'Télécharger v2.1 (.zip)', fgNotesBtn: 'Notes & SHA-256',
+          raccDesc: 'Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d’exécution embarqués et parcours pédagogiques complets en 4 langues.',
+          raccPt1: '185+ raccourcis multi-langages', raccPt2: '11 modules de cours intégrés', raccPt3: 'HTML/JS, React, Python 3, SQLite 3', raccPt4: 'Mises à jour via GitHub Releases',
+          raccSetupBtn: 'Installateur Windows', raccPortBtn: 'Version Portable', raccApkBtn: 'APK Android v1.6.3',
+          navioDesc: 'Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges sécurisés.',
+          navioPt1: '16 régions, 170 pays, 17 catégories', navioPt2: 'Recherche de proximité volontaire', navioPt3: 'Badges HTML, PHP, WordPress, React', navioPt4: 'APK 33 Ko adapté aux connexions mobiles',
+          navioApkBtn: 'Télécharger Navio APK', navioNotesBtn: 'Voir la release',
+          abKicker: 'À PROPOS', abTitle: 'Construire des outils utiles, sobres et durables',
+          abQuote: '« Un bon logiciel ne cherche pas à impressionner par sa complexité : il fait gagner du temps dès la première minute et respecte les données de son utilisateur. »',
+          abP1: 'Basé à Niamey (Niger), je développe des applications web, mobiles et desktop orientées usage réel : rapides à lancer, adaptées aux contraintes réseau et sécurisées dès la conception.',
+          abP2: 'NOVA KING TECH regroupe mes utilitaires publics gratuits ainsi que mes prestations sur mesure : plateformes e-commerce, portails de gestion et audits de sécurité applicative (détails et références privées présentés sur demande).',
+          faqTitle: 'Questions fréquentes',
+          q1: 'Les applications publiées sont-elles gratuites ?', a1: 'Oui. FileGuard v2.1, RACCOURCIS et Navio sont accessibles gratuitement depuis les releases officielles GitHub liées sur cette page.',
+          q2: 'FileGuard fonctionne-t-il sans connexion internet ?', a2: 'Oui. Il tourne à 100 % en local sur votre PC (127.0.0.1) via Node.js LTS. Vos fichiers et dossiers sensibles ne quittent jamais votre appareil.',
+          q3: 'Comment installer les APK Android (RACCOURCIS ou Navio) ?', a3: 'Téléchargez l’APK depuis ce site, ouvrez-le sur Android et autorisez l’installation depuis votre navigateur si demandé.',
+          q4: 'Comment demander une application ou un audit sur mesure ?', a4: 'Envoyez un message direct sur WhatsApp au +227 84 09 38 14 en décrivant votre besoin. Je vous réponds avec une proposition claire et chiffrée.',
+          ctaKicker: 'CONTACT DIRECT', ctaTitle: 'Un projet à lancer ou un outil à construire ?', ctaDesc: 'Échangeons directement sur WhatsApp ou GitHub pour définir une solution simple, fiable et livrée proprement.',
+          footFeedback: 'Retours', modalTitle: 'Préparation du téléchargement', dlNow: 'Télécharger maintenant', close: 'Fermer',
           annBadge: 'INFO', annCtaDefault: 'Voir', annFallback: '',
           waitMsg: function (s) { return 'Votre téléchargement démarre dans ' + s + ' s...'; },
           readyMsg: 'Téléchargement lancé. Utilisez le bouton ci-dessous si nécessaire.',
         },
         en: {
-          dir: 'ltr', brandSub: 'Software Studio', navApps: 'Products', navPortfolio: 'Portfolio', navWhy: 'Approach', navContact: 'Contact',
-          bootWait: 'Synchronized audio-visual sequence',
-          launchBtn: '▶ Launch Experience (Audio + Intro)',
+          dir: 'ltr', navServices: 'Services', navProducts: 'Products', navAbout: 'About',
+          bootWait: 'Synchronized audio-visual sequence', launchBtn: '▶ Launch Experience (Audio + Intro)',
           lockNote: 'Audio and animation locked together — never separated',
           introReplay: '↻ Replay intro', introReady: 'SYSTEM ONLINE',
-          heroBadge: 'NOVA KING TECH · Niamey · Software Publisher',
-          heroTitleA: 'Precision software built to', heroTitleB: 'accelerate your work.',
-          heroDesc: 'We engineer lightweight, reliable, local-first applications for Windows and Android — to build faster, organize files with confidence, and discover verified web services.',
-          heroCtaApps: 'Browse catalog', heroCtaPf: 'View portfolio',
-          statApps: 'Published products', statLocal: 'Local execution', statLangs: 'Native languages', statFree: 'Free access',
-          appsKicker: 'PRODUCT CATALOG', appsTitle: 'Focused tools ready for production', appsDesc: 'Every application solves a concrete operational problem with a minimal footprint.',
-          fltAll: 'All', badgeNew: 'New', badgeNew2: 'Mobile',
-          fgDesc: 'Local file manager and storage audit utility for Windows. Browse by category and extension, preview media safely, detect exact duplicates, and reclaim space without exposing sensitive files.',
-          fgPt1: 'Fast navigation: drives, thumbnails, media/text preview and sorting',
-          fgPt2: 'Smart filtering by type (Apps, APK, Archives, Media, Code) and extension',
-          fgPt3: 'Controlled Admin elevation (UAC): system locks and Recycle Bin by default',
-          fgPt4: 'Exact SHA-256 deduplication and exportable audit reports (.md / .json)',
-          fgDlBtn: 'Download FileGuard v2.1 (.zip)', fgNotesBtn: 'Release notes & SHA-256',
-          fgNote: 'Extract then run FileGuard.bat or FileGuard_Admin.bat',
-          raccDesc: 'Offline development environment built to accelerate code creation. Guided contextual forms, embedded execution runtimes, and structured learning tracks in 4 languages.',
-          raccPt1: '185+ multi-language shortcuts and 11 built-in learning modules',
-          raccPt2: 'Ready-to-run local engines (HTML/JS, React, Python 3, SQLite 3)',
-          raccPt3: 'Available for Windows (installer or portable) and Android (APK)',
-          raccPt4: 'Verified distribution and updates via GitHub Releases',
-          raccSetupBtn: 'Win Installer', raccPortBtn: 'Win Portable', raccApkBtn: 'Download Android APK v1.6.3',
-          navioDesc: 'Full-screen vertical web discovery browser. Explore verified platforms and local businesses organized by country, region, and category — with opt-in geolocation and secure embeddable badges.',
-          navioPt1: 'Structured directory: 16 regions, 170 countries and 17 categories',
-          navioPt2: 'Opt-in proximity lookup to surface services near your area',
-          navioPt3: 'Verified, hardened badge snippets (HTML, PHP, WordPress, React)',
-          navioPt4: 'Lightweight Android APK (33 KB) tuned for mobile connections',
-          navioApkBtn: 'Download Navio APK v1.0.0', navioNotesBtn: 'View GitHub release details',
-          pfKicker: 'PORTFOLIO & PROFILE', pfTitle: 'Pragmatic engineering & selected work', pfDesc: 'Clear architecture, local-first execution, and security rigor on every release.',
-          robotStatus: 'NOVA UNIT · OPERATIONAL',
-          pfRole: 'FOUNDER & FULL-STACK DEVELOPER · NOVA KING TECH',
-          pfBio: 'Independent developer based in Niamey (Niger). I design, harden, and ship dependable software across Web, Windows, and Android — prioritizing speed, visual restraint, and local data ownership.',
-          cap1Title: 'Web & Edge Applications', cap1Desc: 'Fast sites, business platforms, serverless APIs (Cloudflare Workers, D1/SQLite, PHP).',
-          cap2Title: 'Desktop & Mobile Software', cap2Desc: 'Offline Windows utilities, Electron apps, PWAs, and lightweight Android APK builds.',
-          cap3Title: 'Hardening & Security Audits', cap3Desc: 'Strict CSP, CSRF/XSS/SSRF protection, access controls, and SHA-256 verification.',
-          pfC1: 'Mobile-inspired local explorer, type/extension filtering, controlled UAC elevation with 3-tier locks, SHA-256 deduplication, and .md / .json reports.',
-          pfC2: 'Offline coding environment uniting 185+ guided shortcuts, 11 learning modules, embedded runtimes, and native 4-language UI.',
-          pfC3: 'Structured directory across 16 regions and 170 countries with opt-in proximity lookup, anti-SSRF checks, and hardened multi-CMS badges.',
-          pfC4: 'Unified multilingual portal with locked audio-visual launch intro (Canvas 2D + Web Audio), spotlight cards, SEO (sitemap XML, JSON-LD), and Search Console.',
-          pfViewRel: 'Release →', pfViewDl: 'Download →', pfViewGh: 'GitHub →',
-          pfCustomNote: 'Private & custom engagements: e-commerce platforms, management portals, and application security audits delivered on quote — references available on request.',
-          whyKicker: 'ENGINEERING PRINCIPLES', whyTitle: 'Designed for everyday reliability',
-          p1Title: 'Immediate clarity', p1Desc: 'Clean, task-focused interfaces with zero unnecessary setup — open the tool and execute directly.',
-          p2Title: 'Local control & privacy', p2Desc: 'Offline-first architecture: your files, credentials, and documents stay strictly on your device.',
-          p3Title: 'Direct support & fast iteration', p3Desc: 'Need tailored tooling for your team or workflow? Reach the developer directly via WhatsApp or GitHub.',
-          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY', contactTitle: 'Planning a software tool for your operations?',
-          contactDesc: 'Independent studio based in Niamey (Niger). NOVA KING TECH publishes utility software and delivers dependable custom web, mobile, and desktop applications.',
-          waBtn: 'WhatsApp · +227 84 09 38 14', issueBtn: 'Report an issue / request a feature',
-          footSub: 'Simple, reliable software solutions', footFeedback: 'Feedback',
-          modalTitle: 'Preparing download', dlNow: 'Download now', close: 'Close',
+          heroBadge: 'ALFRED JOHNNY · Niamey · Available',
+          heroTitleA: 'Clear software built to', heroTitleB: 'work better.',
+          heroLead: 'I engineer practical, fast, and hardened applications for Windows, Android, and the Web — concrete tools designed to simplify daily work for developers, solo builders, and teams.',
+          heroCta1: 'Explore applications', heroCta2: 'Work together',
+          proof1: 'Local-first execution', proof2: '4 native languages', proof3: 'Direct support',
+          n1: 'Maintained public apps', n2: 'Shortcuts built into RACCOURCIS', n3: 'Countries indexed in Navio', n4: 'Natively supported languages',
+          srvKicker: 'WORK TOGETHER', srvTitle: 'How I can help you', srvSub: 'From free ready-to-use utilities to custom software engineered for your operations.',
+          s1T: 'Use our applications', s1D: 'Download FileGuard, RACCOURCIS, and Navio free: lightweight, fast tools designed for minimal footprint.', s1L: 'Browse catalog →',
+          s2T: 'Build your application', s2D: 'End-to-end delivery of websites, stores, management portals, Android APKs, and desktop utilities tailored to your workflow.', s2L: 'Request a quote →',
+          s3T: 'Audit & harden a project', s3D: 'CSP/CSRF/XSS/SSRF hardening, Cloudflare Workers / D1 migrations, access controls, and pre-launch verification.', s3L: 'Schedule an audit →',
+          s4T: 'Partnerships & updates', s4D: 'Feature request, bug report, or technical question? Speak directly with the creator with no middleman.', s4L: 'Open a request →',
+          prodKicker: 'WORK & PRODUCTS', prodTitle: 'Ready-to-download applications', prodSub: 'Every release ships through GitHub Releases with integrity checks and release notes.',
+          badgeNew: 'NEW',
+          fgDesc: 'Local file manager and storage audit utility for Windows. Browse by category and extension, preview media safely, find exact duplicates, and reclaim disk space without exposing sensitive files.',
+          fgPt1: 'Drives, thumbnails & Lightbox preview', fgPt2: 'Apps, APK, ZIP, Media, Code filters', fgPt3: 'Admin mode (UAC) & system locks', fgPt4: 'SHA-256 duplicates & .md / .json export',
+          fgDlBtn: 'Download v2.1 (.zip)', fgNotesBtn: 'Notes & SHA-256',
+          raccDesc: 'Offline development environment engineered to speed up code creation. Guided forms, embedded runtimes, and structured learning tracks in 4 languages.',
+          raccPt1: '185+ multi-language shortcuts', raccPt2: '11 built-in learning modules', raccPt3: 'HTML/JS, React, Python 3, SQLite 3', raccPt4: 'Updates via GitHub Releases',
+          raccSetupBtn: 'Windows Installer', raccPortBtn: 'Portable Build', raccApkBtn: 'Android APK v1.6.3',
+          navioDesc: 'Full-screen vertical web discovery browser. Explore verified platforms and local businesses organized by country, region, and category — with opt-in geolocation and hardened badges.',
+          navioPt1: '16 regions, 170 countries, 17 categories', navioPt2: 'Opt-in proximity lookup', navioPt3: 'HTML, PHP, WordPress, React badges', navioPt4: '33 KB APK tuned for mobile data',
+          navioApkBtn: 'Download Navio APK', navioNotesBtn: 'View release',
+          abKicker: 'ABOUT', abTitle: 'Building useful, restrained, durable tools',
+          abQuote: '“Good software never tries to impress with complexity: it saves time from minute one and respects its user’s data.”',
+          abP1: 'Based in Niamey (Niger), I build web, mobile, and desktop software geared for real-world usage: fast startup, mobile-network conscious, and secure by design.',
+          abP2: 'NOVA KING TECH brings together my free public utilities and custom client engagements: e-commerce sites, management portals, and security audits (private references available upon request).',
+          faqTitle: 'Frequently asked questions',
+          q1: 'Are the published applications free?', a1: 'Yes. FileGuard v2.1, RACCOURCIS, and Navio are free to download from the official GitHub Releases linked on this page.',
+          q2: 'Does FileGuard work offline?', a2: 'Yes. It runs 100% locally on your PC (127.0.0.1) via Node.js LTS. Your files never leave your machine.',
+          q3: 'How do I install the Android APKs (RACCOURCIS or Navio)?', a3: 'Download the APK from this page, tap to open it on Android, and allow browser installation when prompted.',
+          q4: 'How do I request a custom app or security audit?', a4: 'Message directly on WhatsApp (+227 84 09 38 14) describing your goal and I will reply with a clear proposal.',
+          ctaKicker: 'DIRECT CONTACT', ctaTitle: 'Launching a project or need a custom tool?', ctaDesc: 'Reach out directly on WhatsApp or GitHub to define a simple, reliable solution delivered cleanly.',
+          footFeedback: 'Feedback', modalTitle: 'Preparing download', dlNow: 'Download now', close: 'Close',
           annBadge: 'INFO', annCtaDefault: 'Open', annFallback: '',
           waitMsg: function (s) { return 'Your download starts in ' + s + ' s...'; },
           readyMsg: 'Download initiated. Use the button below if needed.',
         },
         ar: {
-          dir: 'rtl', brandSub: 'استوديو برمجيات', navApps: 'المنتجات', navPortfolio: 'الأعمال', navWhy: 'المنهجية', navContact: 'تواصل',
-          bootWait: 'تشغيل صوتي ومرئي متزامن',
-          launchBtn: '▶ بدء التجربة (الصوت + العرض)',
+          dir: 'rtl', navServices: 'الخدمات', navProducts: 'المنتجات', navAbout: 'نبذة',
+          bootWait: 'تشغيل صوتي ومرئي متزامن', launchBtn: '▶ بدء التجربة (الصوت + العرض)',
           lockNote: 'الصوت والحركة متزامنان معاً دون فصل',
           introReplay: '↻ إعادة العرض', introReady: 'النظام جاهز',
-          heroBadge: 'NOVA KING TECH · نيامي · تطوير برمجيات',
-          heroTitleA: 'برمجيات دقيقة مصممة', heroTitleB: 'لتسريع عملك اليومي.',
-          heroDesc: 'نطور تطبيقات خفيفة وموثوقة تعمل محلياً على Windows و Android — للبرمجة السريعة وتنظيم الملفات واكتشاف الخدمات الرقمية الموثوقة.',
-          heroCtaApps: 'استعرض الكتالوج', heroCtaPf: 'معرض الأعمال',
-          statApps: 'منتجات منشورة', statLocal: 'تشغيل محلي', statLangs: 'لغات أصلية', statFree: 'مجاني',
-          appsKicker: 'كتالوج المنتجات', appsTitle: 'أدوات متخصصة جاهزة للعمل', appsDesc: 'يعالج كل تطبيق حاجة تشغيلية واضحة بأقل استهلاك للموارد.',
-          fltAll: 'الكل', badgeNew: 'جديد', badgeNew2: 'موبايل',
+          heroBadge: 'ALFRED JOHNNY · نيامي · متاح للعمل',
+          heroTitleA: 'برمجيات واضحة', heroTitleB: 'لعمل أفضل.',
+          heroLead: 'أصمم تطبيقات عملية وسريعة وآمنة لأنظمة Windows و Android والويب لتبسيط العمل اليومي للمطورين والمستقلين والفرق.',
+          heroCta1: 'استعرض التطبيقات', heroCta2: 'تعاون معنا',
+          proof1: 'تشغيل محلي أولاً', proof2: '4 لغات أصلية', proof3: 'دعم مباشر',
+          n1: 'تطبيقات عامة مستمرة', n2: 'اختصاراً في RACCOURCIS', n3: 'دولة مفهرسة في Navio', n4: 'لغات مدعومة أصلياً',
+          srvKicker: 'التعاون', srvTitle: 'كيف يمكنني مساعدتك', srvSub: 'من الأدوات المجانية الجاهزة إلى البرمجيات المخصصة لعملك.',
+          s1T: 'استخدام تطبيقاتنا', s1D: 'حمّل FileGuard و RACCOURCIS و Navio مجاناً بأداء سريع واستهلاك منخفض للموارد.', s1L: 'عرض الكتالوج ←',
+          s2T: 'تطوير تطبيقك الخاص', s2D: 'إنشاء مواقع ومتاجر وبوابات إدارة وتطبيقات Android وأدوات Windows مخصصة.', s2L: 'اطلب عرض سعر ←',
+          s3T: 'تدقيق وتأمين المشاريع', s3D: 'تأمين CSP/CSRF/XSS/SSRF والترحيل إلى Cloudflare Workers/D1 ومراجعة الكود.', s3L: 'احجز تدقيقاً ←',
+          s4T: 'شراكات وتطويرات', s4D: 'ميزة جديدة أو ملاحظة تقنية؟ تواصل مباشرة مع المطور دون وسطاء.', s4L: 'إرسال طلب ←',
+          prodKicker: 'الأعمال والمنتجات', prodTitle: 'تطبيقات جاهزة للتحميل', prodSub: 'تُنشر جميع الإصدارات عبر GitHub Releases مع التحقق من السلامة.',
+          badgeNew: 'جديد',
           fgDesc: 'مدير ملفات محلي وأداة تدقيق للتخزين على Windows مع تصفية متقدمة ومعاينة آمنة وكشف التكرار دون كشف ملفاتك الحساسة.',
-          fgPt1: 'تصفح سريع: الأقراص، المصغرات، معاينة الوسائط والنصوص والفرز',
-          fgPt2: 'تصفية متقدمة حسب النوع (تطبيقات، APK، أرشيف، وسائط، كود) والامتداد',
-          fgPt3: 'صلاحيات المسؤول (UAC) المنظمة: أقفال النظام وسلة المحذوفات افتراضياً',
-          fgPt4: 'كشف التكرار بدقة SHA-256 وتقارير قابلة للتصدير (.md / .json)',
-          fgDlBtn: 'تحميل FileGuard v2.1 (.zip)', fgNotesBtn: 'ملاحظات الإصدار و SHA-256',
-          fgNote: 'فك الضغط ثم شغّل FileGuard.bat أو FileGuard_Admin.bat',
-          raccDesc: 'بيئة تطوير تعمل بدون إنترنت لتسريع إنتاج الكود عبر نماذج موجهة ومحركات تشغيل مدمجة و4 لغات.',
-          raccPt1: 'أكثر من 185 اختصاراً متعدد اللغات و11 وحدة تعليمية مدمجة',
-          raccPt2: 'محركات محلية جاهزة للتشغيل (HTML/JS, React, Python 3, SQLite 3)',
-          raccPt3: 'متاح لأنظمة Windows (مثبت أو محمول) و Android (APK)',
-          raccPt4: 'توزيع موثوق وتحديثات عبر GitHub Releases',
-          raccSetupBtn: 'مثبت Windows', raccPortBtn: 'نسخة محمولة', raccApkBtn: 'تحميل Android APK v1.6.3',
-          navioDesc: 'متصفح عمودي بملء الشاشة لاكتشاف المنصات الموثوقة والمتاجر المحلية المصنفة حسب الدولة والمنطقة والفئة.',
-          navioPt1: 'فهرسة منظمة: 16 منطقة، 170 دولة و17 فئة موضوعية',
-          navioPt2: 'بحث اختياري عن الخدمات والمتاجر القريبة من موقعك',
-          navioPt3: 'أكواد شارات محمية وموثقة (HTML, PHP, WordPress, React)',
-          navioPt4: 'تطبيق Android خفيف (33 كيلوبايت) مناسب لشبكات الجوال',
-          navioApkBtn: 'تحميل Navio APK v1.0.0', navioNotesBtn: 'تفاصيل الإصدار على GitHub',
-          pfKicker: 'معرض الأعمال والملف', pfTitle: 'هندسة عملية ومشاريع مختارة', pfDesc: 'بنية واضحة وتشغيل محلي ومعايير أمان عالية في كل إصدار.',
-          robotStatus: 'وحدة NOVA · جاهزة',
-          pfRole: 'المؤسس ومطور متكامل · NOVA KING TECH',
-          pfBio: 'مطور مستقل في نيامي (النيجر). أصمم وأؤمّن وأطلق برمجيات سريعة للويب وWindows وAndroid مع أولوية للتحكم المحلي بالبيانات.',
-          cap1Title: 'تطبيقات الويب والحافة', cap1Desc: 'مواقع سريعة ومنصات أعمال وواجهات API (Cloudflare Workers, D1/SQLite, PHP).',
-          cap2Title: 'برمجيات سطح المكتب والموبايل', cap2Desc: 'أدوات Windows دون إنترنت وElectron وPWA وحزم Android APK خفيفة.',
-          cap3Title: 'التأمين وتدقيق الأمان', cap3Desc: 'سياسات CSP الصارمة وحماية CSRF/XSS/SSRF والتحقق بـ SHA-256.',
-          pfC1: 'مستكشف محلي مع تصفية متقدمة وصلاحيات UAC منظمة وحماية 3 مستويات وتقارير .md / .json.',
-          pfC2: 'بيئة برمجة دون إنترنت تضم أكثر من 185 اختصاراً و11 وحدة تعليمية و4 لغات.',
-          pfC3: 'فهرس منظم يغطي 16 منطقة و170 دولة مع بحث قريب اختياري وشارات محمية.',
-          pfC4: 'بوابة متعددة اللغات مع عرض إقلاع صوتي ومرئي متزامن (Canvas 2D + Web Audio) وSEO كامل.',
-          pfViewRel: 'الإصدار ←', pfViewDl: 'تحميل ←', pfViewGh: 'GitHub ←',
-          pfCustomNote: 'مشاريع خاصة وحسب الطلب: متاجر إلكترونية وبوابات إدارة وتدقيق أمني عند التواصل المباشر.',
-          whyKicker: 'المعايير الهندسية', whyTitle: 'مصمم للاعتمادية اليومية',
-          p1Title: 'وضوح فوري', p1Desc: 'واجهات نقية تركز على المهمة مباشرة دون إعدادات زائدة أو تعقيد.',
-          p2Title: 'تحكم محلي وخصوصية', p2Desc: 'أولوية للتشغيل دون إنترنت: ملفاتك وبياناتك تبقى بالكامل على جهازك.',
-          p3Title: 'دعم مباشر وتطوير مستمر', p3Desc: 'هل يحتاج فريقك إلى أداة مخصصة؟ تواصل مباشرة مع المطور عبر واتساب أو GitHub.',
-          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY', contactTitle: 'هل تخطط لمشروع برمجي لعملك؟',
-          contactDesc: 'استوديو مستقل في نيامي (النيجر). يصدر NOVA KING TECH أدوات عملية ويطور تطبيقات مخصصة وموثوقة.',
-          waBtn: 'واتساب · +227 84 09 38 14', issueBtn: 'إبلاغ عن مشكلة / اقتراح ميزة',
-          footSub: 'حلول برمجية بسيطة وموثوقة', footFeedback: 'الملاحظات',
-          modalTitle: 'جارٍ تجهيز التحميل', dlNow: 'تحميل الآن', close: 'إغلاق',
+          fgPt1: 'الأقراص، المصغرات والمعاينة السريعة', fgPt2: 'تصفية Apps, APK, ZIP, الوسائط والكود', fgPt3: 'وضع المسؤول (UAC) وأقفال النظام', fgPt4: 'كشف التكرار SHA-256 وتقارير .md/.json',
+          fgDlBtn: 'تحميل v2.1 (.zip)', fgNotesBtn: 'الملاحظات و SHA-256',
+          raccDesc: 'بيئة برمجة دون إنترنت لتسريع إنتاج الكود عبر نماذج موجهة ومحركات مدمجة و4 لغات.',
+          raccPt1: 'أكثر من 185 اختصاراً متعدد اللغات', raccPt2: '11 وحدة تعليمية مدمجة', raccPt3: 'HTML/JS, React, Python 3, SQLite 3', raccPt4: 'تحديثات عبر GitHub Releases',
+          raccSetupBtn: 'مثبت Windows', raccPortBtn: 'نسخة محمولة', raccApkBtn: 'APK أندرويد v1.6.3',
+          navioDesc: 'متصفح عمودي بملء الشاشة لاكتشاف المنصات الموثوقة والمتاجر المحلية مع تحديد موقع اختياري وشارات آمنة.',
+          navioPt1: '16 منطقة، 170 دولة، 17 فئة', navioPt2: 'بحث قريب اختياري', navioPt3: 'شارات HTML, PHP, WordPress, React', navioPt4: 'APK بحجم 33 كيلوبايت لشبكات الجوال',
+          navioApkBtn: 'تحميل Navio APK', navioNotesBtn: 'عرض الإصدار',
+          abKicker: 'نبذة عني', abTitle: 'بناء أدوات مفيدة وبسيطة ودائمة',
+          abQuote: '«البرنامج الجيد لا يبهرك بتعقيده، بل يوفر وقتك من الدقيقة الأولى ويحترم بياناتك.»',
+          abP1: 'أعمل من نيامي (النيجر) على تطوير تطبيقات سريعة وآمنة للويب والموبايل وسطح المكتب مناسبة للواقع اليومي.',
+          abP2: 'تجمع NOVA KING TECH أدواتي العامة المجانية ومشاريع العملاء الخاصة حسب الطلب.',
+          faqTitle: 'الأسئلة الشائعة',
+          q1: 'هل التطبيقات مجانية؟', a1: 'نعم، FileGuard v2.1 و RACCOURCIS و Navio متاحة مجاناً من روابط GitHub الرسمية.',
+          q2: 'هل يعمل FileGuard بدون إنترنت؟', a2: 'نعم، يعمل محلياً 100٪ على جهازك عبر Node.js LTS دون إرسال ملفاتك لأي مكان.',
+          q3: 'كيف أثبت ملفات APK على أندرويد؟', a3: 'حمّل الملف واضغط لفتحه ثم اسمح بالتثبيت من المتصفح عند الطلب.',
+          q4: 'كيف أطلب مشروعاً أو تدقيقاً مخصصاً؟', a4: 'راسلني مباشرة عبر واتساب على +227 84 09 38 14 بوصف مختصر لاحتياجك.',
+          ctaKicker: 'تواصل مباشر', ctaTitle: 'لديك مشروع أو أداة تريد بناءها؟', ctaDesc: 'تواصل عبر واتساب أو GitHub للوصول إلى حل بسيط وموثوق.',
+          footFeedback: 'الملاحظات', modalTitle: 'جارٍ تجهيز التحميل', dlNow: 'تحميل الآن', close: 'إغلاق',
           annBadge: 'إعلان', annCtaDefault: 'عرض', annFallback: '',
           waitMsg: function (s) { return 'سيبدأ التحميل خلال ' + s + ' ث...'; },
           readyMsg: 'بدأ التحميل. استخدم الزر أدناه عند الحاجة.',
         },
         ha: {
-          dir: 'ltr', brandSub: 'Software Studio', navApps: 'Kayayyaki', navPortfolio: 'Ayyuka', navWhy: 'Manufa', navContact: 'Tuntuɓa',
-          bootWait: 'Sauti da hoto tare cikin daidaito',
-          launchBtn: '▶ Fara Shiga (Sauti + Gabatarwa)',
+          dir: 'ltr', navServices: 'Ayyuka', navProducts: 'Manhajoji', navAbout: 'Game da ni',
+          bootWait: 'Sauti da hoto tare cikin daidaito', launchBtn: '▶ Fara Shiga (Sauti + Gabatarwa)',
           lockNote: 'Sauti da animation suna aiki tare ba tare da rabuwa ba',
           introReplay: '↻ Sake kunnawa', introReady: 'TSARI A SHIRYE',
-          heroBadge: 'NOVA KING TECH · Niamey · Ginin manhajoji',
-          heroTitleA: 'Manhajoji masu inganci don', heroTitleB: 'hanzarta aikinka.',
-          heroDesc: 'Muna gina manhajoji marasa nauyi, masu inganci don Windows da Android — don rubuta code cikin sauri, tsara fayiloli da gano amintattun shafuka.',
-          heroCtaApps: 'Duba kundin manhajoji', heroCtaPf: 'Duba ayyuka',
-          statApps: 'Manhajoji', statLocal: 'Aiki a na’ura', statLangs: 'Harsuna', statFree: 'Kyauta',
-          appsKicker: 'KUNDIN KAYAYYAKI', appsTitle: 'Kayan aiki a shirye don aikin yau da kullum', appsDesc: 'Kowace manhaja tana warware matsala ta hakika ba tare da cin ƙarfin na’ura ba.',
-          fltAll: 'Duka', badgeNew: 'Sabo', badgeNew2: 'Waya',
-          fgDesc: 'Manhajar sarrafa fayiloli da binciken ma’ajiya don Windows tare da tacewa mai zurfi, duba hotuna cikin aminci da gano kwafi iri ɗaya.',
-          fgPt1: 'Bincike mai sauri: diski, hotuna ƙanana, duba media/rubutu da tsarawa',
-          fgPt2: 'Tacewa ta nau’i (Apps, APK, Archives, Media, Code) da extension',
-          fgPt3: 'Yanayin Admin (UAC) mai tsaro: makullin tsari da kwandon shara',
-          fgPt4: 'Gano kwafi iri ɗaya SHA-256 da fitar da rahoto (.md / .json)',
-          fgDlBtn: 'Sauke FileGuard v2.1 (.zip)', fgNotesBtn: 'Bayani & SHA-256',
-          fgNote: 'Fidda ZIP sannan ka buɗe FileGuard.bat ko FileGuard_Admin.bat',
-          raccDesc: 'Wurin rubuta code ba tare da intanet ba don hanzarta aiki: fom masu ja-goranci, injuna a ciki da harsuna 4.',
-          raccPt1: 'Gajerun hanyoyi 185+ da darussa 11 masu tsari a ciki',
-          raccPt2: 'Injunan aiki a shirye (HTML/JS, React, Python 3, SQLite 3)',
-          raccPt3: 'Akwai na Windows (Setup ko Portable) da Android (APK)',
-          raccPt4: 'Rarrabawa da sabuntawa masu tsaro ta GitHub Releases',
-          raccSetupBtn: 'Win Setup', raccPortBtn: 'Win Portable', raccApkBtn: 'Sauke Android APK v1.6.3',
-          navioDesc: 'Manhajar binciken shafukan yanar gizo a tsaye: gano amintattun shafuka da shagunan gida ta ƙasa, yanki da rukuni.',
-          navioPt1: 'Tsari mai kyau: yankuna 16, ƙasashe 170 da rukunai 17',
-          navioPt2: 'Binciken kusa da kai na zaɓi don gano ayyukan yankinka',
-          navioPt3: 'Lambar badge amintacciya don HTML, PHP, WordPress da React',
-          navioPt4: 'Android APK mai sauƙi (33 KB) don hanyoyin waya',
-          navioApkBtn: 'Sauke Navio APK v1.0.0', navioNotesBtn: 'Duba bayanin release a GitHub',
-          pfKicker: 'AYYUKA DA BAYANI', pfTitle: 'Ginin fasaha da ayyukanmu', pfDesc: 'Tsari mai kyau, aiki a na’ura da tsaro mai ƙarfi a kowane aiki.',
-          robotStatus: 'NA’URAR NOVA · A SHIRYE',
-          pfRole: 'WANDA YA KAFA · FULL-STACK · NOVA KING TECH',
-          pfBio: 'Mai haɓaka manhajoji a Niamey (Nijar). Ina tsara da kare manhajoji na Web, Windows da Android masu sauri da tsabta.',
-          cap1Title: 'Manhajojin Web & Edge', cap1Desc: 'Shafuka masu sauri da API (Cloudflare Workers, D1/SQLite, PHP).',
-          cap2Title: 'Desktop & Mobile', cap2Desc: 'Kayan aikin Windows offline, Electron, PWA da Android APK.',
-          cap3Title: 'Tsaro & Bincike', cap3Desc: 'CSP mai ƙarfi, kariyar CSRF/XSS/SSRF da SHA-256.',
-          pfC1: 'Sarrafa fayiloli mai zurfi tare da Admin UAC mai tsaro, gano kwafi SHA-256 da rahoton .md / .json.',
-          pfC2: 'Wurin rubuta code offline tare da gajerun hanyoyi 185+, darussa 11 da harsuna 4.',
-          pfC3: 'Fihirisar yankuna 16 da ƙasashe 170 tare da binciken kusa da kai da badge masu tsaro.',
-          pfC4: 'Shafin harsuna 4 tare da buɗewa mai sauti da hoto tare (Canvas 2D + Web Audio) da SEO.',
-          pfViewRel: 'Release →', pfViewDl: 'Sauke →', pfViewGh: 'GitHub →',
-          pfCustomNote: 'Ayyukan sirri da na musamman: shagunan yanar gizo, tsarin gudanarwa da duba tsaro idan an tuntuɓa.',
-          whyKicker: 'ƘA’IDOJIN AIKI', whyTitle: 'An gina don dorewa da inganci',
-          p1Title: 'Bayyananne nan take', p1Desc: 'Tsari mai tsabta ba tare da saituna masu yawa ba — buɗe ka fara aiki kai tsaye.',
-          p2Title: 'Iko a na’ura & tsaro', p2Desc: 'Aiki ba tare da intanet ba: fayilolinka da sirrinka suna zama a na’urarka kawai.',
-          p3Title: 'Tallafi kai tsaye & sabuntawa', p3Desc: 'Kana buƙatar manhaja ta musamman don aikinka? Tuntuɓi mai ginin kai tsaye ta WhatsApp ko GitHub.',
-          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY', contactTitle: 'Kana da shirin manhaja don kasuwancinka?',
-          contactDesc: 'Cibiyar haɓaka manhajoji a Niamey (Nijar). NOVA KING TECH yana gina manhajoji masu inganci.',
-          waBtn: 'WhatsApp · +227 84 09 38 14', issueBtn: 'Ba da rahoton matsala / shawara',
-          footSub: 'Manhajoji masu sauƙi kuma masu inganci', footFeedback: 'Ra’ayoyi',
-          modalTitle: 'Ana shirya saukewa', dlNow: 'Sauke yanzu', close: 'Rufe',
+          heroBadge: 'ALFRED JOHNNY · Niamey · A shirye don aiki',
+          heroTitleA: 'Manhajoji masu tsabta don', heroTitleB: 'aiki mai kyau.',
+          heroLead: 'Ina gina manhajoji masu amfani, masu sauri kuma masu tsaro don Windows, Android da Web don sauƙaƙe aikin yau da kullum.',
+          heroCta1: 'Duba manhajoji', heroCta2: 'Yi aiki tare',
+          proof1: 'Aiki a na’ura', proof2: 'Harsuna 4', proof3: 'Tallafi kai tsaye',
+          n1: 'Manhajoji masu aiki', n2: 'Gajerun hanyoyi a RACCOURCIS', n3: 'Ƙasashe a cikin Navio', n4: 'Harsunan da ake goyon baya',
+          srvKicker: 'HAƊIN GWIWA', srvTitle: 'Yadda zan iya taimaka maka', srvSub: 'Daga kayan aiki kyauta zuwa manhajar musamman don aikinka.',
+          s1T: 'Amfani da manhajojinmu', s1D: 'Sauke FileGuard, RACCOURCIS da Navio kyauta — masu sauƙi da sauri.', s1L: 'Duba kundin →',
+          s2T: 'Gina manhajarka', s2D: 'Shafukan web, shaguna, tsarin gudanarwa, Android APK da kayan Windows na musamman.', s2L: 'Nemi farashi →',
+          s3T: 'Bincike & tsaron shafi', s3D: 'Kariyar CSP/CSRF/XSS/SSRF, Cloudflare Workers/D1 da duba code kafin fitarwa.', s3L: 'Tsara bincike →',
+          s4T: 'Haɗin gwiwa & sabuntawa', s4D: 'Kana da sabuwar buƙata ko kuskure? Tuntuɓi mai ginin kai tsaye.', s4L: 'Aika buƙata →',
+          prodKicker: 'AYYUKA DA MANHAJOJI', prodTitle: 'Manhajoji a shirye don saukewa', prodSub: 'Dukkan fitarwa suna zuwa ta GitHub Releases da duba inganci.',
+          badgeNew: 'SABO',
+          fgDesc: 'Manhajar sarrafa fayiloli da binciken ma’ajiya don Windows tare da tacewa mai zurfi da gano kwafi iri ɗaya ba tare da fallasa sirri ba.',
+          fgPt1: 'Diski, hotuna ƙanana & Lightbox', fgPt2: 'Tace Apps, APK, ZIP, Media, Code', fgPt3: 'Admin (UAC) & makullin tsari', fgPt4: 'Kwafi SHA-256 & rahoton .md/.json',
+          fgDlBtn: 'Sauke v2.1 (.zip)', fgNotesBtn: 'Bayani & SHA-256',
+          raccDesc: 'Wurin rubuta code ba tare da intanet ba: fom masu ja-goranci, injuna a ciki da harsuna 4.',
+          raccPt1: 'Gajerun hanyoyi 185+', raccPt2: 'Darussa 11 a ciki', raccPt3: 'HTML/JS, React, Python 3, SQLite 3', raccPt4: 'Sabuntawa ta GitHub Releases',
+          raccSetupBtn: 'Windows Setup', raccPortBtn: 'Sigar Portable', raccApkBtn: 'APK Android v1.6.3',
+          navioDesc: 'Manhajar binciken shafuka a tsaye tare da binciken kusa da kai na zaɓi da badge masu tsaro.',
+          navioPt1: 'Yankuna 16, ƙasashe 170, rukunai 17', navioPt2: 'Binciken kusa da kai na zaɓi', navioPt3: 'Badge HTML, PHP, WordPress, React', navioPt4: 'APK 33 KB don waya',
+          navioApkBtn: 'Sauke Navio APK', navioNotesBtn: 'Duba release',
+          abKicker: 'GAME DA NI', abTitle: 'Gina kayan aiki masu amfani da tsabta',
+          abQuote: '«Manhaja mai kyau ba ta bayyana da rikitarwa: tana adana lokaci tun mintin farko kuma tana kare bayanan mai amfani.»',
+          abP1: 'A Niamey (Nijar), ina gina manhajoji na web, waya da kwamfuta masu sauri kuma masu tsaro.',
+          abP2: 'NOVA KING TECH yana haɗa manhajoji kyauta da ayyukan musamman ga kamfanoni da ’yan kasuwa.',
+          faqTitle: 'Tambayoyi akai-akai',
+          q1: 'Shin manhajojin kyauta ne?', a1: 'Eh, FileGuard v2.1, RACCOURCIS da Navio kyauta ne daga GitHub Releases.',
+          q2: 'Shin FileGuard yana aiki ba tare da intanet ba?', a2: 'Eh, yana aiki 100% a kwamfutarka (127.0.0.1) ta Node.js LTS.',
+          q3: 'Yaya ake saka APK na Android?', a3: 'Sauke APK daga nan, buɗe shi a Android sannan ka bada izinin sakawa idan an tambaya.',
+          q4: 'Yaya zan nemi aiki na musamman?', a4: 'Tura saƙo kai tsaye ta WhatsApp +227 84 09 38 14 da bayanin buƙatarka.',
+          ctaKicker: 'TUNTUƁA KAI TSAYE', ctaTitle: 'Kana da aikin da kake son farawa?', ctaDesc: 'Yi magana ta WhatsApp ko GitHub don samun mafita mai sauƙi da inganci.',
+          footFeedback: 'Ra’ayoyi', modalTitle: 'Ana shirya saukewa', dlNow: 'Sauke yanzu', close: 'Rufe',
           annBadge: 'SANARWA', annCtaDefault: 'Duba', annFallback: '',
           waitMsg: function (s) { return 'Saukewa za ta fara cikin daƙiƙa ' + s + '...'; },
           readyMsg: 'Saukewa ta fara. Yi amfani da maɓallin ƙasa idan ya zama dole.',
@@ -1334,28 +1082,21 @@
 
       var currentLang = 'fr';
       var remoteAnnouncement = null;
-
       function renderAnnouncement() {
-        var bar = document.getElementById('site-announcement');
-        var badge = document.getElementById('site-announcement-badge');
-        var txt = document.getElementById('site-announcement-text');
-        var lnk = document.getElementById('site-announcement-link');
+        var bar = document.getElementById('site-announcement'), badge = document.getElementById('site-announcement-badge');
+        var txt = document.getElementById('site-announcement-text'), lnk = document.getElementById('site-announcement-link');
         var dict = I18N[currentLang] || I18N.fr;
         if (!remoteAnnouncement || !remoteAnnouncement.enabled) { bar.classList.remove('visible'); return; }
         var localized = (remoteAnnouncement.texts && remoteAnnouncement.texts[currentLang]) || remoteAnnouncement.text || dict.annFallback;
         if (!localized) { bar.classList.remove('visible'); return; }
-        bar.className = 'site-announcement visible';
-        badge.textContent = dict.annBadge;
+        bar.className = 'site-announcement visible'; badge.textContent = dict.annBadge;
         txt.style.animation = 'none'; txt.textContent = localized; void txt.offsetWidth; txt.style.animation = '';
         if (remoteAnnouncement.linkUrl) {
           lnk.href = remoteAnnouncement.linkUrl;
           lnk.textContent = (remoteAnnouncement.linkLabels && remoteAnnouncement.linkLabels[currentLang]) || dict.annCtaDefault;
           lnk.style.display = 'inline-block';
-        } else {
-          lnk.style.display = 'none';
-        }
+        } else lnk.style.display = 'none';
       }
-
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'fr';
         try { localStorage.setItem('novakingtech.site.lang', currentLang); } catch (e) {}
@@ -1366,16 +1107,10 @@
           var key = el.getAttribute('data-i18n');
           if (typeof dict[key] === 'string') el.textContent = dict[key];
         });
-        document.querySelectorAll('.lang-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
-        });
+        document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === currentLang); });
         renderAnnouncement();
       }
-
-      document.querySelectorAll('.lang-btn').forEach(function (b) {
-        b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
-      });
-
+      document.querySelectorAll('.lang-btn').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); }); });
       var saved = null;
       try { saved = localStorage.getItem('novakingtech.site.lang') || localStorage.getItem('kingtech.site.lang') || localStorage.getItem('raccourcis.site.lang'); } catch (e) {}
       var navLang = (navigator.language || 'fr').toLowerCase();
@@ -1388,72 +1123,42 @@
       var yearEl = document.getElementById('foot-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // E-Motion: Scroll progress rail
+      // E-Motion: Scroll bar, spotlight hover, 3D robot tilt, staggered reveals
       var scrollBar = document.getElementById('e-scroll-bar');
       window.addEventListener('scroll', function () {
         var max = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-        if (scrollBar) scrollBar.style.width = pct.toFixed(2) + '%';
+        if (scrollBar) scrollBar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0).toFixed(2) + '%';
       }, { passive: true });
-
-      // E-Motion: Cursor-tracking spotlight on cards
-      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+      document.querySelectorAll('.spotlight').forEach(function (card) {
         card.addEventListener('mousemove', function (e) {
-          var rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         }, { passive: true });
       });
-
-      // E-Motion: Subtle 3D tilt on Animated Tech Robot card
       var robotTilt = document.getElementById('robot-tilt');
       if (robotTilt) {
         robotTilt.addEventListener('mousemove', function (e) {
           var r = robotTilt.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
+          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
           robotTilt.style.transform = 'perspective(900px) rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg)';
         }, { passive: true });
-        robotTilt.addEventListener('mouseleave', function () {
-          robotTilt.style.transform = '';
-        });
+        robotTilt.addEventListener('mouseleave', function () { robotTilt.style.transform = ''; });
       }
-
-      // Platform Filter Pills
-      document.querySelectorAll('.filter-pill').forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          var flt = pill.getAttribute('data-filter');
-          document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.toggle('active', p === pill); });
-          document.querySelectorAll('.app-card').forEach(function (card) {
-            var plats = (card.getAttribute('data-platforms') || '').split(' ');
-            card.style.display = (flt === 'all' || plats.includes(flt)) ? 'flex' : 'none';
-          });
-        });
-      });
-
-      // Staggered Scroll Reveals
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e, idx) {
-          if (e.isIntersecting) {
-            setTimeout(function () { e.target.classList.add('visible'); }, Math.min(idx * 60, 240));
-          }
-        });
+        entries.forEach(function (e, i) { if (e.isIntersecting) setTimeout(function () { e.target.classList.add('visible'); }, Math.min(i * 60, 220)); });
       }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-      // Load remote announcement from config.json
+      // Remote config & latest releases
       fetch('./config.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (cfg) {
-          if (cfg && cfg.announcement) { remoteAnnouncement = cfg.announcement; renderAnnouncement(); }
-        })
+        .then(function (cfg) { if (cfg && cfg.announcement) { remoteAnnouncement = cfg.announcement; renderAnnouncement(); } })
         .catch(function () {});
 
-      // Fetch latest RACCOURCIS release links dynamically
       var REPO = 'BLACKOPS722/BLACKOPS722.github.io';
       var RELEASE_FALLBACK = 'https://github.com/' + REPO + '/releases/latest';
-      var ANDROID_APK_VERSION = 'v1.6.3';
-      var latestVersion = 'v1.6.2';
+      var ANDROID_APK_VERSION = 'v1.6.3', latestVersion = 'v1.6.2';
       var downloadLinks = {
         winSetup: 'https://github.com/' + REPO + '/releases/download/v1.6.2/RACCOURCIS.Setup.1.6.2.exe',
         winPortable: 'https://github.com/' + REPO + '/releases/download/v1.6.2/RACCOURCIS.1.6.2.exe',
@@ -1471,24 +1176,15 @@
           if (portable) downloadLinks.winPortable = portable.browser_download_url;
           var verEl = document.getElementById('racc-ver');
           if (verEl) verEl.textContent = 'Win ' + latestVersion + ' · Android ' + ANDROID_APK_VERSION;
-        })
-        .catch(function () {});
+        }).catch(function () {});
 
-      // 5-second Download Modal (RACCOURCIS)
-      var modal = document.getElementById('ad-modal');
-      var modalFile = document.getElementById('modal-file');
-      var progressFill = document.getElementById('progress-fill');
-      var countdownText = document.getElementById('countdown-text');
-      var directBtn = document.getElementById('direct-download-btn');
-      var timerId = null;
-
+      // Download Modal
+      var modal = document.getElementById('ad-modal'), modalFile = document.getElementById('modal-file');
+      var progressFill = document.getElementById('progress-fill'), countdownText = document.getElementById('countdown-text');
+      var directBtn = document.getElementById('direct-download-btn'), timerId = null;
       function openDownloadModal(key) {
         var url = downloadLinks[key] || RELEASE_FALLBACK;
-        var labels = {
-          winSetup: 'RACCOURCIS ' + latestVersion + ' — Windows Setup (.exe)',
-          winPortable: 'RACCOURCIS ' + latestVersion + ' — Windows Portable (.exe)',
-          androidApk: 'RACCOURCIS ' + ANDROID_APK_VERSION + ' — Android (.apk)',
-        };
+        var labels = { winSetup: 'RACCOURCIS ' + latestVersion + ' — Windows Setup (.exe)', winPortable: 'RACCOURCIS ' + latestVersion + ' — Windows Portable (.exe)', androidApk: 'RACCOURCIS ' + ANDROID_APK_VERSION + ' — Android (.apk)' };
         modalFile.textContent = labels[key] || ('RACCOURCIS ' + latestVersion);
         directBtn.href = url; directBtn.style.display = 'none'; progressFill.style.width = '0%';
         modal.classList.add('open');
@@ -1496,15 +1192,9 @@
         countdownText.textContent = I18N[currentLang].waitMsg(left);
         clearInterval(timerId);
         timerId = setInterval(function () {
-          left -= 1;
-          progressFill.style.width = Math.min(100, ((total - left) / total) * 100) + '%';
+          left -= 1; progressFill.style.width = Math.min(100, ((total - left) / total) * 100) + '%';
           if (left > 0) countdownText.textContent = I18N[currentLang].waitMsg(left);
-          else {
-            clearInterval(timerId);
-            countdownText.textContent = I18N[currentLang].readyMsg;
-            directBtn.style.display = 'inline-flex';
-            window.location.href = url;
-          }
+          else { clearInterval(timerId); countdownText.textContent = I18N[currentLang].readyMsg; directBtn.style.display = 'inline-flex'; window.location.href = url; }
         }, 1000);
       }
       function closeModal() { clearInterval(timerId); modal.classList.remove('open'); }
@@ -1513,45 +1203,14 @@
       modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-      // =========================================================================
-      // LOCKED SYNCHRONIZED AUDIO + ORB RING-OF-LIGHT INTRO (~6.6s)
-      // Sound and visual ALWAYS start together and finish together as ONE unit.
-      // =========================================================================
-      var introEl = document.getElementById('kt-intro');
-      var vortexCanvas = document.getElementById('kt-vortex');
-      var orbSphere = document.getElementById('kt-orb-sphere');
-      var ringSvg = document.getElementById('kt-ring-svg');
-      var flareEl = document.getElementById('kt-flare');
-      var shock1 = document.getElementById('kt-shock-1');
-      var shock2 = document.getElementById('kt-shock-2');
-      var bootSubEl = document.getElementById('kt-boot-sub');
-      var fillEl = document.getElementById('kt-boot-fill');
-      var pctEl = document.getElementById('kt-boot-pct');
+      // Locked Synchronized Audio + Ring-of-Light Orb Intro (~6.6s)
+      var introEl = document.getElementById('kt-intro'), vortexCanvas = document.getElementById('kt-vortex');
+      var orbSphere = document.getElementById('kt-orb-sphere'), ringSvg = document.getElementById('kt-ring-svg');
+      var flareEl = document.getElementById('kt-flare'), shock1 = document.getElementById('kt-shock-1'), shock2 = document.getElementById('kt-shock-2');
+      var bootSubEl = document.getElementById('kt-boot-sub'), fillEl = document.getElementById('kt-boot-fill'), pctEl = document.getElementById('kt-boot-pct');
       var launchBtn = document.getElementById('kt-launch-btn');
-      var quads = [
-        document.getElementById('kt-q1'),
-        document.getElementById('kt-q2'),
-        document.getElementById('kt-q3'),
-        document.getElementById('kt-q4'),
-      ];
-
-      var introRaf = null;
-      var introTimers = [];
-      var introRunning = false;
-      var audioCtx = null;
-      var masterBus = null;
-      var reverbNode = null;
-      var activeNodes = [];
-
-      function createImpulse(ctx, seconds, decay) {
-        var rate = ctx.sampleRate, len = Math.floor(rate * seconds);
-        var buf = ctx.createBuffer(2, len, rate);
-        for (var ch = 0; ch < 2; ch++) {
-          var d = buf.getChannelData(ch);
-          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
-        }
-        return buf;
-      }
+      var quads = [document.getElementById('kt-q1'), document.getElementById('kt-q2'), document.getElementById('kt-q3'), document.getElementById('kt-q4')];
+      var introRaf = null, introTimers = [], introRunning = false, audioCtx = null, masterBus = null, reverbNode = null, activeNodes = [];
 
       function ensureAudio() {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -1559,94 +1218,57 @@
         if (!audioCtx) {
           audioCtx = new AC();
           var comp = audioCtx.createDynamicsCompressor();
-          comp.threshold.value = -8; comp.knee.value = 14; comp.ratio.value = 3;
-          comp.attack.value = 0.008; comp.release.value = 0.22;
-          var master = audioCtx.createGain();
-          master.gain.value = 0.96;
-          comp.connect(master); master.connect(audioCtx.destination);
-          masterBus = comp;
+          comp.threshold.value = -8; comp.knee.value = 14; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.22;
+          var master = audioCtx.createGain(); master.gain.value = 0.96;
+          comp.connect(master); master.connect(audioCtx.destination); masterBus = comp;
           reverbNode = audioCtx.createConvolver();
-          reverbNode.buffer = createImpulse(audioCtx, 2.2, 2.4);
-          var wet = audioCtx.createGain();
-          wet.gain.value = 0.34;
+          var len = Math.floor(audioCtx.sampleRate * 2.2), buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+          for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); }
+          reverbNode.buffer = buf;
+          var wet = audioCtx.createGain(); wet.gain.value = 0.34;
           reverbNode.connect(wet); wet.connect(masterBus);
         }
         return audioCtx;
       }
-
-      function stopAllAudio() {
-        activeNodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
-        activeNodes = [];
-      }
-
-      function stopTimers() {
-        if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
-        introTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
-        introTimers = [];
-      }
-
+      function stopAllAudio() { activeNodes.forEach(function (n) { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }); activeNodes = []; }
+      function stopTimers() { if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; } introTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); introTimers = []; }
       function playPad(ctx, freq, t0, dur, peak, f0, f1, det) {
         var o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
-        o1.type = 'triangle'; o2.type = 'sine';
-        o1.frequency.setValueAtTime(freq, t0);
-        o2.frequency.setValueAtTime(freq, t0);
+        o1.type = 'triangle'; o2.type = 'sine'; o1.frequency.setValueAtTime(freq, t0); o2.frequency.setValueAtTime(freq, t0);
         if (det) o1.detune.setValueAtTime(det, t0);
         var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.8;
         lp.frequency.setValueAtTime(f0, t0); lp.frequency.exponentialRampToValueAtTime(f1, t0 + dur * 0.55);
-        var g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(peak, t0 + Math.min(0.4, dur * 0.24));
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        o1.connect(lp); o2.connect(lp); lp.connect(g);
-        g.connect(masterBus); g.connect(reverbNode);
-        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.08); o2.stop(t0 + dur + 0.08);
-        activeNodes.push(o1, o2);
+        var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(peak, t0 + Math.min(0.4, dur * 0.24)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(masterBus); g.connect(reverbNode);
+        o1.start(t0); o2.start(t0); o1.stop(t0 + dur + 0.08); o2.stop(t0 + dur + 0.08); activeNodes.push(o1, o2);
       }
-
       function playWhoosh(ctx, t0, dur) {
-        var len = Math.floor(ctx.sampleRate * dur);
-        var buf = ctx.createBuffer(2, len, ctx.sampleRate);
-        for (var ch = 0; ch < 2; ch++) {
-          var d = buf.getChannelData(ch);
-          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-        }
+        var len = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; }
         var src = ctx.createBufferSource(); src.buffer = buf;
         var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.6;
-        bp.frequency.setValueAtTime(220, t0);
-        bp.frequency.exponentialRampToValueAtTime(1700, t0 + dur * 0.52);
-        bp.frequency.exponentialRampToValueAtTime(380, t0 + dur);
-        var g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(0.16, t0 + dur * 0.42);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        src.connect(bp); bp.connect(g); g.connect(masterBus); g.connect(reverbNode);
-        src.start(t0); src.stop(t0 + dur + 0.05);
-        activeNodes.push(src);
+        bp.frequency.setValueAtTime(220, t0); bp.frequency.exponentialRampToValueAtTime(1700, t0 + dur * 0.52); bp.frequency.exponentialRampToValueAtTime(380, t0 + dur);
+        var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.16, t0 + dur * 0.42); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(bp); bp.connect(g); g.connect(masterBus); g.connect(reverbNode); src.start(t0); src.stop(t0 + dur + 0.05); activeNodes.push(src);
       }
-
       function playChime(ctx, freq, t0, peak, dur) {
         var o = ctx.createOscillator(), oh = ctx.createOscillator();
-        o.type = 'sine'; oh.type = 'triangle';
-        o.frequency.setValueAtTime(freq, t0); oh.frequency.setValueAtTime(freq * 2, t0);
+        o.type = 'sine'; oh.type = 'triangle'; o.frequency.setValueAtTime(freq, t0); oh.frequency.setValueAtTime(freq * 2, t0);
         var g = ctx.createGain(), gh = ctx.createGain();
         g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(peak, t0 + 0.025); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         gh.gain.setValueAtTime(0.0001, t0); gh.gain.linearRampToValueAtTime(peak * 0.3, t0 + 0.015); gh.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.55);
         o.connect(g); oh.connect(gh); g.connect(masterBus); g.connect(reverbNode); gh.connect(reverbNode);
-        o.start(t0); oh.start(t0); o.stop(t0 + dur + 0.05); oh.stop(t0 + dur * 0.6 + 0.05);
-        activeNodes.push(o, oh);
+        o.start(t0); oh.start(t0); o.stop(t0 + dur + 0.05); oh.stop(t0 + dur * 0.6 + 0.05); activeNodes.push(o, oh);
       }
-
       function scheduleNovaScore(ctx) {
         var now = ctx.currentTime + 0.04;
         playWhoosh(ctx, now, 2.5);
         playPad(ctx, 55.00, now, 2.7, 0.24, 90, 340, 0);
         playPad(ctx, 110.00, now + 0.14, 2.5, 0.14, 160, 780, -5);
-        // 4 quadrant chimes locked to Q1..Q4
-        playChime(ctx, 329.63, now + 1.15, 0.16, 1.0);  // E4
-        playChime(ctx, 415.30, now + 1.75, 0.16, 1.0);  // G#4
-        playChime(ctx, 493.88, now + 2.35, 0.17, 1.1);  // B4
-        playChime(ctx, 659.25, now + 2.95, 0.19, 1.25); // E5
-        // Charge lift + light flare bloom
+        playChime(ctx, 329.63, now + 1.15, 0.16, 1.0);
+        playChime(ctx, 415.30, now + 1.75, 0.16, 1.0);
+        playChime(ctx, 493.88, now + 2.35, 0.17, 1.1);
+        playChime(ctx, 659.25, now + 2.95, 0.19, 1.25);
         playWhoosh(ctx, now + 2.95, 1.5);
         playPad(ctx, 164.81, now + 3.05, 1.7, 0.15, 280, 2200, 4);
         playPad(ctx, 82.41, now + 4.35, 2.7, 0.24, 140, 620, 0);
@@ -1658,208 +1280,74 @@
         playChime(ctx, 987.77, now + 4.55, 0.12, 1.9);
         playChime(ctx, 1318.51, now + 4.72, 0.09, 2.0);
       }
-
       function runVortex() {
         var ctx = vortexCanvas && vortexCanvas.getContext ? vortexCanvas.getContext('2d') : null;
         if (!ctx) return;
-        var w = vortexCanvas.width = window.innerWidth;
-        var h = vortexCanvas.height = window.innerHeight;
-        var cx = w / 2, cy = h / 2;
-        var ribbons = [];
+        var w = vortexCanvas.width = window.innerWidth, h = vortexCanvas.height = window.innerHeight, cx = w / 2, cy = h / 2, ribbons = [];
         for (var i = 0; i < 42; i++) {
-          ribbons.push({
-            angle: (Math.PI * 2 * i) / 42,
-            dist: 90 + Math.random() * Math.max(w, h) * 0.55,
-            speed: 0.018 + Math.random() * 0.026,
-            pull: 0.45 + Math.random() * 0.85,
-            len: 0.25 + Math.random() * 0.48,
-            // Unified Cyan / Indigo / Titanium ribbon palette
-            color: i % 3 === 0 ? 'rgba(56, 189, 248, ' : (i % 3 === 1 ? 'rgba(99, 102, 241, ' : 'rgba(226, 232, 240, '),
-            width: 1.2 + Math.random() * 2.1,
-          });
+          ribbons.push({ angle: (Math.PI * 2 * i) / 42, dist: 90 + Math.random() * Math.max(w, h) * 0.55, speed: 0.018 + Math.random() * 0.026, pull: 0.45 + Math.random() * 0.85, len: 0.25 + Math.random() * 0.48, color: i % 3 === 0 ? 'rgba(56,189,248,' : (i % 3 === 1 ? 'rgba(99,102,241,' : 'rgba(226,232,240,'), width: 1.2 + Math.random() * 2.1 });
         }
         function draw() {
           if (!introRunning) return;
-          ctx.fillStyle = 'rgba(5, 8, 17, 0.16)';
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(5,8,17,0.16)'; ctx.fillRect(0, 0, w, h);
           for (var i = 0; i < ribbons.length; i++) {
-            var r = ribbons[i];
-            r.angle += r.speed; r.dist -= r.pull;
+            var r = ribbons[i]; r.angle += r.speed; r.dist -= r.pull;
             if (r.dist < 56) { r.dist = Math.max(w, h) * 0.58; r.angle = Math.random() * Math.PI * 2; }
             var alpha = Math.min(0.75, Math.max(0.08, 1 - r.dist / (Math.max(w, h) * 0.65)));
-            ctx.beginPath();
-            ctx.strokeStyle = r.color + alpha.toFixed(2) + ')';
-            ctx.lineWidth = r.width;
-            ctx.arc(cx, cy, r.dist, r.angle - r.len, r.angle);
-            ctx.stroke();
+            ctx.beginPath(); ctx.strokeStyle = r.color + alpha.toFixed(2) + ')'; ctx.lineWidth = r.width;
+            ctx.arc(cx, cy, r.dist, r.angle - r.len, r.angle); ctx.stroke();
           }
           introRaf = requestAnimationFrame(draw);
         }
         introRaf = requestAnimationFrame(draw);
       }
-
-      function finishSynchronizedIntro() {
-        introRunning = false;
-        stopTimers();
-        stopAllAudio();
-        introEl.classList.add('done');
-        document.body.classList.remove('intro-locked');
-      }
-
-      function resetVisualState() {
+      function finishIntro() { introRunning = false; stopTimers(); stopAllAudio(); introEl.classList.add('done'); document.body.classList.remove('intro-locked'); }
+      function runAtomicSequence(ctx) {
         stopTimers(); stopAllAudio();
-        orbSphere.classList.remove('awake');
-        ringSvg.classList.remove('spin-fast');
-        flareEl.classList.remove('burst');
-        shock1.classList.remove('pulse');
-        shock2.classList.remove('pulse');
+        introRunning = true; launchBtn.classList.add('hidden');
+        document.body.classList.add('intro-locked'); introEl.classList.remove('done');
+        orbSphere.classList.remove('awake'); ringSvg.classList.remove('spin-fast'); flareEl.classList.remove('burst');
+        shock1.classList.remove('pulse'); shock2.classList.remove('pulse');
         quads.forEach(function (q) { q.classList.remove('on'); q.classList.remove('full'); });
-        fillEl.style.width = '0%';
-        pctEl.textContent = '0%';
+        fillEl.style.width = '0%'; pctEl.textContent = '0%';
         bootSubEl.textContent = (I18N[currentLang] && I18N[currentLang].bootWait) || 'Séquence audio-visuelle synchronisée';
         void flareEl.offsetWidth;
-      }
-
-      function runAtomicSequence(ctx) {
-        introRunning = true;
-        launchBtn.classList.add('hidden');
-        document.body.classList.add('intro-locked');
-        introEl.classList.remove('done');
-        resetVisualState();
-        introRunning = true;
-
-        // BOTH audio and visual start inside the exact same tick!
         if (ctx) scheduleNovaScore(ctx);
         runVortex();
-
-        introTimers.push(setTimeout(function () {
-          orbSphere.classList.add('awake');
-          bootSubEl.textContent = 'POWERING NOVA CORE';
-        }, 200));
-
+        introTimers.push(setTimeout(function () { orbSphere.classList.add('awake'); bootSubEl.textContent = 'POWERING NOVA CORE'; }, 200));
         [1150, 1750, 2350, 2950].forEach(function (ms, idx) {
-          introTimers.push(setTimeout(function () {
-            if (quads[idx]) quads[idx].classList.add('on');
-            bootSubEl.textContent = 'SECTOR ' + (idx + 1) + ' / 4 ONLINE';
-            if (idx === 0) shock1.classList.add('pulse');
-          }, ms));
+          introTimers.push(setTimeout(function () { if (quads[idx]) quads[idx].classList.add('on'); bootSubEl.textContent = 'SECTOR ' + (idx + 1) + ' / 4 ONLINE'; if (idx === 0) shock1.classList.add('pulse'); }, ms));
         });
-
-        introTimers.push(setTimeout(function () {
-          quads.forEach(function (q) { q.classList.add('full'); });
-          ringSvg.classList.add('spin-fast');
-          bootSubEl.textContent = 'SYNCHRONIZING MODULES';
-        }, 3400));
-
-        introTimers.push(setTimeout(function () {
-          flareEl.classList.add('burst');
-          shock2.classList.add('pulse');
-          bootSubEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME OPÉRATIONNEL';
-        }, 4350));
-
-        var pct = 0;
-        var progIv = setInterval(function () {
-          pct = Math.min(100, pct + 1);
-          fillEl.style.width = pct + '%';
-          pctEl.textContent = pct + '%';
-          if (pct >= 100) {
-            clearInterval(progIv);
-            introTimers.push(setTimeout(finishSynchronizedIntro, 900));
-          }
-        }, 57); // ~5.7s + 0.9s = ~6.6s atomic boot
+        introTimers.push(setTimeout(function () { quads.forEach(function (q) { q.classList.add('full'); }); ringSvg.classList.add('spin-fast'); bootSubEl.textContent = 'SYNCHRONIZING MODULES'; }, 3400));
+        introTimers.push(setTimeout(function () { flareEl.classList.add('burst'); shock2.classList.add('pulse'); bootSubEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME OPÉRATIONNEL'; }, 4350));
+        var pct = 0, progIv = setInterval(function () {
+          pct = Math.min(100, pct + 1); fillEl.style.width = pct + '%'; pctEl.textContent = pct + '%';
+          if (pct >= 100) { clearInterval(progIv); introTimers.push(setTimeout(finishIntro, 900)); }
+        }, 57);
         introTimers.push(progIv);
       }
-
-      function attemptAutoStart() {
-        var ctx = ensureAudio();
-        if (!ctx) {
-          // Web Audio unavailable — show button gracefully
-          launchBtn.classList.remove('hidden');
-          return;
-        }
-        if (ctx.state === 'running') {
-          runAtomicSequence(ctx);
-        } else {
-          ctx.resume().then(function () {
-            if (ctx.state === 'running') runAtomicSequence(ctx);
-            else launchBtn.classList.remove('hidden');
-          }).catch(function () {
-            launchBtn.classList.remove('hidden');
-          });
-          // Fallback: if browser keeps promise pending without gesture, show Launch button right away
-          setTimeout(function () {
-            if (!introRunning && ctx.state !== 'running') launchBtn.classList.remove('hidden');
-          }, 260);
-        }
-      }
-
       function startFromGesture() {
         var ctx = ensureAudio();
         if (!ctx) { runAtomicSequence(null); return; }
-        ctx.resume().then(function () {
-          runAtomicSequence(ctx);
-        }).catch(function () {
-          runAtomicSequence(ctx);
-        });
+        ctx.resume().then(function () { runAtomicSequence(ctx); }).catch(function () { runAtomicSequence(ctx); });
       }
-
+      (function attemptAutoStart() {
+        var ctx = ensureAudio();
+        if (!ctx) { launchBtn.classList.remove('hidden'); return; }
+        if (ctx.state === 'running') runAtomicSequence(ctx);
+        else {
+          ctx.resume().then(function () { if (ctx.state === 'running') runAtomicSequence(ctx); else launchBtn.classList.remove('hidden'); }).catch(function () { launchBtn.classList.remove('hidden'); });
+          setTimeout(function () { if (!introRunning && ctx.state !== 'running') launchBtn.classList.remove('hidden'); }, 260);
+        }
+      })();
       launchBtn.addEventListener('click', startFromGesture);
       var replayBtn = document.getElementById('btn-replay-intro');
       if (replayBtn) replayBtn.addEventListener('click', startFromGesture);
-
-      // Keep audio and visual locked together if tab is hidden during intro
       document.addEventListener('visibilitychange', function () {
         if (!audioCtx || !introRunning) return;
         if (document.hidden) audioCtx.suspend().catch(function () {});
         else audioCtx.resume().catch(function () {});
       });
-
-      // Boot sequence check
-      attemptAutoStart();
-
-      // Subtle Interactive Cyber Constellation behind the page (Unified Cyan / Indigo)
-      var bgC = document.getElementById('kt-bg-canvas');
-      var bCtx = bgC && bgC.getContext ? bgC.getContext('2d') : null;
-      if (bCtx) {
-        var bw = 0, bh = 0, nodes = [], mouse = { x: -9999, y: -9999 };
-        function resizeBg() {
-          bw = bgC.width = window.innerWidth; bh = bgC.height = window.innerHeight;
-          var count = Math.min(38, Math.max(16, Math.floor(bw / 36)));
-          nodes = [];
-          for (var i = 0; i < count; i++) {
-            nodes.push({ x: Math.random() * bw, y: Math.random() * bh, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: 1.2 + Math.random() * 1.4 });
-          }
-        }
-        resizeBg();
-        window.addEventListener('resize', resizeBg, { passive: true });
-        window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-        window.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; }, { passive: true });
-        function tickBg() {
-          bCtx.clearRect(0, 0, bw, bh);
-          for (var i = 0; i < nodes.length; i++) {
-            var n = nodes[i];
-            n.x += n.vx; n.y += n.vy;
-            if (n.x < 0 || n.x > bw) n.vx *= -1;
-            if (n.y < 0 || n.y > bh) n.vy *= -1;
-            bCtx.fillStyle = 'rgba(56, 189, 248, 0.65)';
-            bCtx.beginPath(); bCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); bCtx.fill();
-            for (var j = i + 1; j < nodes.length; j++) {
-              var m = nodes[j]; var dx = n.x - m.x, dy = n.y - m.y; var d = Math.sqrt(dx * dx + dy * dy);
-              if (d < 130) {
-                bCtx.strokeStyle = 'rgba(99, 102, 241, ' + ((1 - d / 130) * 0.24).toFixed(3) + ')';
-                bCtx.lineWidth = 1; bCtx.beginPath(); bCtx.moveTo(n.x, n.y); bCtx.lineTo(m.x, m.y); bCtx.stroke();
-              }
-            }
-            var mdx = n.x - mouse.x, mdy = n.y - mouse.y; var md = Math.sqrt(mdx * mdx + mdy * mdy);
-            if (md < 160) {
-              bCtx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - md / 160) * 0.42).toFixed(3) + ')';
-              bCtx.lineWidth = 1; bCtx.beginPath(); bCtx.moveTo(n.x, n.y); bCtx.lineTo(mouse.x, mouse.y); bCtx.stroke();
-            }
-          }
-          requestAnimationFrame(tickBg);
-        }
-        requestAnimationFrame(tickBg);
-      }
     })();
   </script>
 </body>
