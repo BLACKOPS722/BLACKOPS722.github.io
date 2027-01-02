@@ -331,6 +331,117 @@
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    /* Live Ambient Cyber Constellation Canvas */
+    #kt-bg-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none; opacity: 0.42;
+    }
+
+    /* Tech-Geek Welcome Boot Intro Overlay */
+    #kt-intro {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #0c162c 0%, #050811 72%);
+      overflow: hidden;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+    }
+    #kt-intro.done {
+      opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none;
+    }
+    #kt-matrix {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.38; pointer-events: none;
+    }
+    .kt-scanlines {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.24;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.08) 0px,
+        rgba(56, 189, 248, 0.08) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+    .kt-core {
+      position: relative; z-index: 2; width: min(92vw, 460px);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 28px 24px;
+    }
+    .kt-hud-ring {
+      position: relative; width: 132px; height: 132px;
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .kt-ring-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      animation: ktSpin 6s linear infinite;
+    }
+    .kt-ring-inner {
+      position: absolute; inset: 12px; border-radius: 50%;
+      border: 1.5px dashed rgba(16, 185, 129, 0.65);
+      animation: ktSpinRev 4.2s linear infinite;
+    }
+    .kt-emblem {
+      width: 68px; height: 68px; border-radius: 18px;
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.45), 0 0 70px rgba(99, 102, 241, 0.25);
+      animation: ktPulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes ktSpin { to { transform: rotate(360deg); } }
+    @keyframes ktSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes ktPulse {
+      from { transform: scale(0.95); filter: brightness(0.96); }
+      to { transform: scale(1.05); filter: brightness(1.18); }
+    }
+    .kt-title-boot {
+      font-family: var(--font-mono); font-size: clamp(1.85rem, 6vw, 2.55rem);
+      font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em;
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc 50%, #34d399);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+      margin-bottom: 10px;
+    }
+    .kt-term {
+      width: 100%; text-align: left; font-family: var(--font-mono);
+      font-size: 0.72rem; line-height: 1.65; color: #7dd3fc;
+      background: rgba(6, 12, 24, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+      min-height: 76px;
+      box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.08);
+    }
+    [dir='rtl'] .kt-term { text-align: right; }
+    .kt-term-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kt-term-line.ok { color: #6ee7b7; }
+    .kt-boot-bar {
+      width: 100%; height: 6px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.14); overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.22); margin-bottom: 8px;
+    }
+    .kt-boot-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #6366f1 55%, #10b981);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      transition: width 0.16s linear;
+    }
+    .kt-boot-meta {
+      width: 100%; display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8;
+    }
+    .kt-skip {
+      position: absolute; top: 18px; right: 20px; z-index: 4;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #cbd5e1; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: color 0.14s, border-color 0.14s;
+    }
+    .kt-skip:hover { color: #fff; border-color: #38bdf8; }
+    .replay-btn {
+      background: none; border: none; color: var(--muted); font-family: var(--font-mono);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    }
+    .replay-btn:hover { color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+    @media (prefers-reduced-motion: reduce) {
+      #kt-intro { display: none !important; }
+      #kt-bg-canvas { display: none !important; }
+    }
+
     @media (max-width: 980px) {
       .apps-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; }
@@ -347,6 +458,32 @@
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+  <canvas id="kt-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Tech-Geek Welcome Boot Intro -->
+  <div id="kt-intro" role="dialog" aria-label="KING TECH Welcome" aria-modal="true">
+    <canvas id="kt-matrix" aria-hidden="true"></canvas>
+    <div class="kt-scanlines" aria-hidden="true"></div>
+    <button id="kt-skip-btn" type="button" class="kt-skip" data-i18n="introSkip">Passer [ESC]</button>
+    <div class="kt-core">
+      <div class="kt-hud-ring" aria-hidden="true">
+        <svg class="kt-ring-svg" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="56" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
+          <path d="M60 4 A56 56 0 0 1 114 45" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 116 A56 56 0 0 1 6 75" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="kt-ring-inner"></div>
+        <img class="kt-emblem" src="./king-tech.svg" alt="KING TECH" />
+      </div>
+      <div id="kt-decode-title" class="kt-title-boot">K1NG T3CH</div>
+      <div id="kt-term" class="kt-term" aria-live="polite"></div>
+      <div class="kt-boot-bar"><div id="kt-boot-fill" class="kt-boot-fill"></div></div>
+      <div class="kt-boot-meta">
+        <span id="kt-boot-status">BOOT // 2027</span>
+        <span id="kt-boot-pct">0%</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Live Announcement Ticker (driven by ./config.json) -->
   <div id="site-announcement" class="site-announcement" role="status" aria-live="polite">
@@ -632,8 +769,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2027 <strong>KING TECH</strong> · ALFRED JOHNNY — <span data-i18n="footSub">Des apps simples pour faciliter le travail</span></span>
+      <span>© <span id="foot-year">2027</span> <strong>KING TECH</strong> · ALFRED JOHNNY — <span data-i18n="footSub">Des apps simples pour faciliter le travail</span></span>
       <span>
+        <button id="btn-replay-intro" type="button" class="replay-btn" data-i18n="introReplay">↻ Intro</button> ·
         <a href="#apps" data-i18n="navApps">Applications</a> ·
         <a href="https://github.com/BLACKOPS722/raccourcis-retours" target="_blank" rel="noopener noreferrer" data-i18n="footFeedback">Retours</a> ·
         <a href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -721,6 +859,9 @@
           modalTitle: 'Préparation du téléchargement',
           dlNow: 'Télécharger maintenant',
           close: 'Fermer',
+          introSkip: 'Passer [ESC]',
+          introReplay: '↻ Intro',
+          introReady: 'SYSTÈME PRÊT',
           annBadge: 'INFO',
           annCtaDefault: 'Voir',
           annFallback: '',
@@ -790,6 +931,9 @@
           modalTitle: 'Preparing download',
           dlNow: 'Download now',
           close: 'Close',
+          introSkip: 'Skip [ESC]',
+          introReplay: '↻ Intro',
+          introReady: 'SYSTEM READY',
           annBadge: 'INFO',
           annCtaDefault: 'Open',
           annFallback: '',
@@ -859,6 +1003,9 @@
           modalTitle: 'جارٍ تجهيز التحميل',
           dlNow: 'تحميل الآن',
           close: 'إغلاق',
+          introSkip: 'تخطي [ESC]',
+          introReplay: '↻ العرض',
+          introReady: 'النظام جاهز',
           annBadge: 'إعلان',
           annCtaDefault: 'عرض',
           annFallback: '',
@@ -928,6 +1075,9 @@
           modalTitle: 'Ana shirya saukewa',
           dlNow: 'Sauke yanzu',
           close: 'Rufe',
+          introSkip: 'Tsallake [ESC]',
+          introReplay: '↻ Gabatarwa',
+          introReady: 'TSARI A SHIRYE',
           annBadge: 'SANARWA',
           annCtaDefault: 'Duba',
           annFallback: '',
@@ -1109,7 +1259,207 @@
       });
       document.getElementById('modal-close').addEventListener('click', closeModal);
       modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+      // Dynamic copyright year
+      var yearEl = document.getElementById('foot-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Tech-Geek Welcome Boot Animation (Matrix rain + HUD decode + terminal log)
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var introEl = document.getElementById('kt-intro');
+      var matrixCanvas = document.getElementById('kt-matrix');
+      var termEl = document.getElementById('kt-term');
+      var decodeEl = document.getElementById('kt-decode-title');
+      var fillEl = document.getElementById('kt-boot-fill');
+      var pctEl = document.getElementById('kt-boot-pct');
+      var statusEl = document.getElementById('kt-boot-status');
+      var introRaf = null;
+      var introTimers = [];
+      var introActive = false;
+
+      function stopIntroTimers() {
+        if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
+        introTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+        introTimers = [];
+      }
+
+      function closeIntro() {
+        introActive = false;
+        stopIntroTimers();
+        if (introEl) introEl.classList.add('done');
+      }
+
+      function runMatrixRain() {
+        if (!matrixCanvas) return;
+        var ctx = matrixCanvas.getContext('2d');
+        if (!ctx) return;
+        var w = matrixCanvas.width = window.innerWidth;
+        var h = matrixCanvas.height = window.innerHeight;
+        var chars = '01KINGTECH<>/{}[]#$+';
+        var colW = 18;
+        var cols = Math.ceil(w / colW);
+        var drops = [];
+        for (var i = 0; i < cols; i++) drops.push(Math.floor(Math.random() * -28));
+        var last = 0;
+        function draw(ts) {
+          if (!introActive) return;
+          if (ts - last > 42) {
+            last = ts;
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.14)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.font = '700 13px JetBrains Mono, Consolas, monospace';
+            for (var c = 0; c < drops.length; c++) {
+              var ch = chars.charAt(Math.floor(Math.random() * chars.length));
+              var x = c * colW;
+              var y = drops[c] * colW;
+              ctx.fillStyle = (c % 5 === 0) ? '#34d399' : (c % 3 === 0 ? '#818cf8' : '#38bdf8');
+              ctx.fillText(ch, x, y);
+              if (y > h && Math.random() > 0.96) drops[c] = 0;
+              drops[c]++;
+            }
+          }
+          introRaf = requestAnimationFrame(draw);
+        }
+        introRaf = requestAnimationFrame(draw);
+      }
+
+      function startIntro() {
+        if (reducedMotion || !introEl) return;
+        stopIntroTimers();
+        introActive = true;
+        introEl.classList.remove('done');
+        while (termEl.firstChild) termEl.removeChild(termEl.firstChild);
+        fillEl.style.width = '0%';
+        pctEl.textContent = '0%';
+        statusEl.textContent = 'BOOT // ' + new Date().getFullYear();
+
+        runMatrixRain();
+
+        // Hacker glyph decode: K1NG T3CH -> KING TECH
+        var targetTitle = 'KING TECH';
+        var glyphs = '01X#KTG/_*';
+        var frame = 0;
+        var decodeIv = setInterval(function () {
+          frame++;
+          var out = '';
+          for (var i = 0; i < targetTitle.length; i++) {
+            if (targetTitle[i] === ' ') out += ' ';
+            else if (i < Math.floor(frame / 2.2)) out += targetTitle[i];
+            else out += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+          }
+          decodeEl.textContent = out;
+          if (frame > targetTitle.length * 2.5) {
+            decodeEl.textContent = targetTitle;
+            clearInterval(decodeIv);
+          }
+        }, 50);
+        introTimers.push(decodeIv);
+
+        // Terminal boot log lines
+        var lines = [
+          { t: 180, txt: '> INIT KING_TECH.OS // NIAMEY_NE', ok: false },
+          { t: 620, txt: '> MOUNT: RACCOURCIS · FILEGUARD · NAVIO', ok: false },
+          { t: 1120, txt: '> CORE: OFFLINE-FIRST · FAST & LIGHT [OK]', ok: true },
+          { t: 1620, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true },
+        ];
+        lines.forEach(function (ln) {
+          introTimers.push(setTimeout(function () {
+            var d = document.createElement('div');
+            d.className = 'kt-term-line' + (ln.ok ? ' ok' : '');
+            d.textContent = ln.txt;
+            termEl.appendChild(d);
+          }, ln.t));
+        });
+
+        // Smooth progress bar to 100% then curtain fade-out
+        var pct = 0;
+        var progIv = setInterval(function () {
+          pct = Math.min(100, pct + 5);
+          fillEl.style.width = pct + '%';
+          pctEl.textContent = pct + '%';
+          if (pct >= 100) {
+            clearInterval(progIv);
+            statusEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT';
+            introTimers.push(setTimeout(closeIntro, 420));
+          }
+        }, 85);
+        introTimers.push(progIv);
+      }
+
+      document.getElementById('kt-skip-btn').addEventListener('click', closeIntro);
+      var replayBtn = document.getElementById('btn-replay-intro');
+      if (replayBtn) replayBtn.addEventListener('click', startIntro);
+      startIntro();
+
+      // Subtle Interactive Cyber Constellation behind the page
+      if (!reducedMotion) {
+        var bgC = document.getElementById('kt-bg-canvas');
+        var bCtx = bgC && bgC.getContext ? bgC.getContext('2d') : null;
+        if (bCtx) {
+          var bw = 0, bh = 0;
+          var nodes = [];
+          var mouse = { x: -9999, y: -9999 };
+          function resizeBg() {
+            bw = bgC.width = window.innerWidth;
+            bh = bgC.height = window.innerHeight;
+            var count = Math.min(42, Math.max(18, Math.floor(bw / 34)));
+            nodes = [];
+            for (var i = 0; i < count; i++) {
+              nodes.push({
+                x: Math.random() * bw,
+                y: Math.random() * bh,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: 1.4 + Math.random() * 1.4,
+              });
+            }
+          }
+          resizeBg();
+          window.addEventListener('resize', resizeBg, { passive: true });
+          window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+          window.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; }, { passive: true });
+          function tickBg() {
+            bCtx.clearRect(0, 0, bw, bh);
+            for (var i = 0; i < nodes.length; i++) {
+              var n = nodes[i];
+              n.x += n.vx; n.y += n.vy;
+              if (n.x < 0 || n.x > bw) n.vx *= -1;
+              if (n.y < 0 || n.y > bh) n.vy *= -1;
+              bCtx.fillStyle = 'rgba(56, 189, 248, 0.72)';
+              bCtx.beginPath();
+              bCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+              bCtx.fill();
+              for (var j = i + 1; j < nodes.length; j++) {
+                var m = nodes[j];
+                var dx = n.x - m.x, dy = n.y - m.y;
+                var d = Math.sqrt(dx * dx + dy * dy);
+                if (d < 130) {
+                  bCtx.strokeStyle = 'rgba(99, 102, 241, ' + ((1 - d / 130) * 0.28).toFixed(3) + ')';
+                  bCtx.lineWidth = 1;
+                  bCtx.beginPath();
+                  bCtx.moveTo(n.x, n.y); bCtx.lineTo(m.x, m.y);
+                  bCtx.stroke();
+                }
+              }
+              var mdx = n.x - mouse.x, mdy = n.y - mouse.y;
+              var md = Math.sqrt(mdx * mdx + mdy * mdy);
+              if (md < 160) {
+                bCtx.strokeStyle = 'rgba(16, 185, 129, ' + ((1 - md / 160) * 0.42).toFixed(3) + ')';
+                bCtx.lineWidth = 1;
+                bCtx.beginPath();
+                bCtx.moveTo(n.x, n.y); bCtx.lineTo(mouse.x, mouse.y);
+                bCtx.stroke();
+              }
+            }
+            requestAnimationFrame(tickBg);
+          }
+          requestAnimationFrame(tickBg);
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeModal(); closeIntro(); }
+      });
     })();
   </script>
 </body>
