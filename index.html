@@ -527,14 +527,14 @@
     .kt-boot-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--ice)); box-shadow: 0 0 12px rgba(56,189,248,0.85); transition: width 0.1s linear; }
     .kt-boot-meta { width: min(76vw, 320px); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: #64748b; }
     .kt-launch-btn {
-      margin-top: 22px; padding: 13px 28px; border-radius: 999px;
+      margin-top: 22px; padding: 13px 34px; border-radius: 999px; min-height: 48px;
       background: linear-gradient(135deg, var(--cyan), var(--indigo)); border: 1px solid rgba(224,242,254,0.45);
-      color: #030712; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      color: #030712; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer;
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
       animation: ktLaunchPulse 1.8s ease-in-out infinite;
     }
-    .kt-launch-btn.hidden { display: none; }
+    .kt-launch-btn.hidden { opacity: 0; pointer-events: none; visibility: hidden; animation: none; }
     @keyframes ktLaunchPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.48), 0 14px 34px rgba(56,189,248,0.28); } 50% { box-shadow: 0 0 0 14px rgba(56,189,248,0), 0 18px 42px rgba(99,102,241,0.38); } }
-    .kt-lock-note { margin-top: 10px; font-family: var(--font-mono); font-size: 0.64rem; color: rgba(148,163,184,0.72); }
 
     @media (max-width: 980px) {
       .hero-split, .product-row, .story-grid, .collab-grid { grid-template-columns: 1fr; }
@@ -588,9 +588,6 @@
       <button id="kt-launch-btn" type="button" class="kt-launch-btn hidden" data-i18n="launchBtn">
         Bienvenue
       </button>
-      <div class="kt-lock-note" data-i18n="lockNote">
-        Cliquez pour entrer avec le son
-      </div>
     </div>
   </div>
 
@@ -939,7 +936,6 @@
         fr: {
           dir: 'ltr', navServices: 'Services', navProducts: 'Produits', navAbout: 'À propos',
           bootWait: 'Bienvenue chez NOVA KING TECH', launchBtn: 'Bienvenue',
-          lockNote: 'Cliquez pour entrer avec le son',
           introReplay: '↻ Bienvenue', introReady: 'BIENVENUE',
           heroBadge: 'ALFRED JOHNNY · Niamey · Disponible',
           heroTitleA: 'Des logiciels clairs pour', heroTitleB: 'mieux travailler.',
@@ -981,7 +977,6 @@
         en: {
           dir: 'ltr', navServices: 'Services', navProducts: 'Products', navAbout: 'About',
           bootWait: 'Welcome to NOVA KING TECH', launchBtn: 'Welcome',
-          lockNote: 'Click to enter with sound',
           introReplay: '↻ Welcome', introReady: 'WELCOME',
           heroBadge: 'ALFRED JOHNNY · Niamey · Available',
           heroTitleA: 'Clear software built to', heroTitleB: 'work better.',
@@ -1023,7 +1018,6 @@
         ar: {
           dir: 'rtl', navServices: 'الخدمات', navProducts: 'المنتجات', navAbout: 'نبذة',
           bootWait: 'مرحباً بك في NOVA KING TECH', launchBtn: 'مرحباً',
-          lockNote: 'انقر للدخول مع الصوت',
           introReplay: '↻ مرحباً', introReady: 'مرحباً بك',
           heroBadge: 'ALFRED JOHNNY · نيامي · متاح للعمل',
           heroTitleA: 'برمجيات واضحة', heroTitleB: 'لعمل أفضل.',
@@ -1065,7 +1059,6 @@
         ha: {
           dir: 'ltr', navServices: 'Ayyuka', navProducts: 'Manhajoji', navAbout: 'Game da ni',
           bootWait: 'Barka da zuwa NOVA KING TECH', launchBtn: 'Barka da zuwa',
-          lockNote: 'Danna don shiga da sauti',
           introReplay: '↻ Barka da zuwa', introReady: 'BARKA DA ZUWA',
           heroBadge: 'ALFRED JOHNNY · Niamey · A shirye don aiki',
           heroTitleA: 'Manhajoji masu tsabta don', heroTitleB: 'aiki mai kyau.',
@@ -1382,7 +1375,20 @@
         introRaf = requestAnimationFrame(draw);
       }
       requestAnimationFrame(paintStaticVortex);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { if (!introRunning && !introEl.classList.contains('done')) paintStaticVortex(); });
+      }
+      if (typeof ResizeObserver === 'function' && orbSphere && orbSphere.parentElement && orbSphere.parentElement.parentElement) {
+        var coreObs = new ResizeObserver(function () {
+          if (!introRunning && !introEl.classList.contains('done')) paintStaticVortex();
+        });
+        coreObs.observe(orbSphere.parentElement.parentElement);
+      }
       window.addEventListener('resize', function () { if (!introRunning && !introEl.classList.contains('done')) paintStaticVortex(); }, { passive: true });
+      function showLaunchBtn() {
+        launchBtn.classList.remove('hidden');
+        requestAnimationFrame(paintStaticVortex);
+      }
       function finishIntro() { introRunning = false; stopTimers(); stopAllAudio(); introEl.classList.add('done'); document.body.classList.remove('intro-locked'); }
       function runAtomicSequence(ctx) {
         stopTimers(); stopAllAudio();
@@ -1415,11 +1421,11 @@
       }
       (function attemptAutoStart() {
         var ctx = ensureAudio();
-        if (!ctx) { launchBtn.classList.remove('hidden'); return; }
+        if (!ctx) { showLaunchBtn(); return; }
         if (ctx.state === 'running') runAtomicSequence(ctx);
         else {
-          ctx.resume().then(function () { if (ctx.state === 'running') runAtomicSequence(ctx); else launchBtn.classList.remove('hidden'); }).catch(function () { launchBtn.classList.remove('hidden'); });
-          setTimeout(function () { if (!introRunning && ctx.state !== 'running') launchBtn.classList.remove('hidden'); }, 260);
+          ctx.resume().then(function () { if (ctx.state === 'running') runAtomicSequence(ctx); else showLaunchBtn(); }).catch(function () { showLaunchBtn(); });
+          setTimeout(function () { if (!introRunning && ctx.state !== 'running') showLaunchBtn(); }, 260);
         }
       })();
       launchBtn.addEventListener('click', startFromGesture);
