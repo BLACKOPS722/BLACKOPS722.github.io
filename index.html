@@ -4,18 +4,18 @@
   <script src="https://quge5.com/88/tag.min.js" data-zone="320657" async data-cfasync="false"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KING TECH — Des apps simples pour faciliter votre travail</title>
+  <title>NOVA KING TECH — Des apps simples pour faciliter votre travail</title>
   <meta
     name="description"
-    content="KING TECH par ALFRED JOHNNY : des applications simples, légères et rapides pour Windows et Android — RACCOURCIS, FileGuard v2.1 et Navio."
+    content="NOVA KING TECH par ALFRED JOHNNY : des applications simples, légères et rapides pour Windows et Android — RACCOURCIS, FileGuard v2.1 et Navio."
   />
-  <meta name="author" content="ALFRED JOHNNY — KING TECH" />
+  <meta name="author" content="ALFRED JOHNNY — NOVA KING TECH" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta property="og:title" content="KING TECH — Des apps simples pour faciliter votre travail" />
+  <meta property="og:title" content="NOVA KING TECH — Des apps simples pour faciliter votre travail" />
   <meta property="og:description" content="RACCOURCIS, FileGuard v2.1 et Navio : des logiciels légers et pratiques pour Windows et Android." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="./king-tech.svg" />
+  <link rel="icon" type="image/svg+xml" href="./nova-king-tech.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -424,6 +424,24 @@
       width: 100%; display: flex; justify-content: space-between;
       font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8;
     }
+    .kt-sound-btn {
+      position: absolute; top: 18px; left: 20px; z-index: 4;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: color 0.14s, border-color 0.14s, transform 0.14s;
+    }
+    .kt-sound-btn:hover { color: #fff; border-color: #34d399; transform: scale(1.03); }
+    .kt-sound-btn.muted { border-color: rgba(148, 163, 184, 0.35); color: #94a3b8; }
+    .kt-sound-btn.needs-click { animation: ktSoundPulse 1.1s ease-in-out infinite alternate; }
+    @keyframes ktSoundPulse {
+      from { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+      to { box-shadow: 0 0 18px rgba(16, 185, 129, 0.55); }
+    }
+    .kt-sound-hint {
+      margin-top: 10px; font-family: var(--font-mono); font-size: 0.68rem;
+      color: rgba(125, 211, 252, 0.78); letter-spacing: 0.04em;
+    }
     .kt-skip {
       position: absolute; top: 18px; right: 20px; z-index: 4;
       padding: 6px 14px; border-radius: 999px;
@@ -461,9 +479,10 @@
   <canvas id="kt-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- Tech-Geek Welcome Boot Intro -->
-  <div id="kt-intro" role="dialog" aria-label="KING TECH Welcome" aria-modal="true">
+  <div id="kt-intro" role="dialog" aria-label="NOVA KING TECH Welcome" aria-modal="true">
     <canvas id="kt-matrix" aria-hidden="true"></canvas>
     <div class="kt-scanlines" aria-hidden="true"></div>
+    <button id="kt-sound-btn" type="button" class="kt-sound-btn" data-i18n="soundOn">🔊 Son ON</button>
     <button id="kt-skip-btn" type="button" class="kt-skip" data-i18n="introSkip">Passer [ESC]</button>
     <div class="kt-core">
       <div class="kt-hud-ring" aria-hidden="true">
@@ -471,17 +490,19 @@
           <circle cx="60" cy="60" r="56" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
           <path d="M60 4 A56 56 0 0 1 114 45" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
           <path d="M60 116 A56 56 0 0 1 6 75" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M104 94 A56 56 0 0 1 30 107" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <div class="kt-ring-inner"></div>
-        <img class="kt-emblem" src="./king-tech.svg" alt="KING TECH" />
+        <img class="kt-emblem" src="./nova-king-tech.svg" alt="NOVA KING TECH" />
       </div>
-      <div id="kt-decode-title" class="kt-title-boot">K1NG T3CH</div>
+      <div id="kt-decode-title" class="kt-title-boot">N0VA K1NG T3CH</div>
       <div id="kt-term" class="kt-term" aria-live="polite"></div>
       <div class="kt-boot-bar"><div id="kt-boot-fill" class="kt-boot-fill"></div></div>
       <div class="kt-boot-meta">
         <span id="kt-boot-status">BOOT // 2027</span>
         <span id="kt-boot-pct">0%</span>
       </div>
+      <div id="kt-sound-hint" class="kt-sound-hint" data-i18n="soundHint">Touchez l’écran pour activer l’audio synchro</div>
     </div>
   </div>
 
@@ -496,9 +517,9 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./">
-        <img src="./king-tech.svg" alt="Logo KING TECH" />
+        <img src="./nova-king-tech.svg" alt="Logo NOVA KING TECH" />
         <span class="brand-text">
-          <span class="brand-name">KING TECH</span>
+          <span class="brand-name">NOVA KING TECH</span>
           <span class="brand-sub" data-i18n="brandSub">Apps simples</span>
         </span>
       </a>
@@ -524,7 +545,7 @@
       <div class="container">
         <div class="hero-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span data-i18n="heroBadge">KING TECH · Niamey · Outils pratiques</span>
+          <span data-i18n="heroBadge">NOVA KING TECH · Niamey · Outils pratiques</span>
         </div>
         <h1>
           <span data-i18n="heroTitleA">Des apps simples pour</span>
@@ -711,7 +732,7 @@
       </div>
     </section>
 
-    <!-- Why KING TECH -->
+    <!-- Why NOVA KING TECH -->
     <section id="pourquoi" class="section">
       <div class="container">
         <div class="section-head reveal">
@@ -745,10 +766,10 @@
       <div class="container">
         <div class="contact-panel reveal">
           <div>
-            <div class="kicker" data-i18n="contactKicker">KING TECH · ALFRED JOHNNY</div>
+            <div class="kicker" data-i18n="contactKicker">NOVA KING TECH · ALFRED JOHNNY</div>
             <h2 data-i18n="contactTitle">Une idée d'outil pour faciliter votre travail ?</h2>
             <p data-i18n="contactDesc">
-              Développeur indépendant basé à Niamey (Niger). KING TECH publie des apps utilitaires prêtes à l'emploi et réalise aussi des applications web, mobiles et desktop simples et fiables.
+              Développeur indépendant basé à Niamey (Niger). NOVA KING TECH publie des apps utilitaires prêtes à l'emploi et réalise aussi des applications web, mobiles et desktop simples et fiables.
             </p>
           </div>
           <div class="contact-links">
@@ -769,7 +790,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="foot-year">2027</span> <strong>KING TECH</strong> · ALFRED JOHNNY — <span data-i18n="footSub">Des apps simples pour faciliter le travail</span></span>
+      <span>© <span id="foot-year">2027</span> <strong>NOVA KING TECH</strong> · ALFRED JOHNNY — <span data-i18n="footSub">Des apps simples pour faciliter le travail</span></span>
       <span>
         <button id="btn-replay-intro" type="button" class="replay-btn" data-i18n="introReplay">↻ Intro</button> ·
         <a href="#apps" data-i18n="navApps">Applications</a> ·
@@ -802,7 +823,7 @@
           navApps: 'Applications',
           navWhy: 'Pourquoi',
           navContact: 'Contact',
-          heroBadge: 'KING TECH · Niamey · Outils pratiques',
+          heroBadge: 'NOVA KING TECH · Niamey · Outils pratiques',
           heroTitleA: 'Des apps simples pour',
           heroTitleB: 'faciliter votre travail.',
           heroDesc: 'Nous concevons des logiciels légers, rapides et faciles à prendre en main pour Windows et Android — prêts à l’emploi pour coder, organiser vos fichiers et gagner du temps chaque jour.',
@@ -849,9 +870,9 @@
           p2Desc: 'Priorité au fonctionnement local : vos fichiers et mots de passe restent sur votre appareil, jamais envoyés ailleurs.',
           p3Title: 'Évolutions rapides & support direct',
           p3Desc: 'Besoin d’une fonction ou d’une app sur mesure pour votre activité ? Contact direct sur WhatsApp ou GitHub.',
-          contactKicker: 'KING TECH · ALFRED JOHNNY',
+          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
           contactTitle: 'Une idée d’outil pour faciliter votre travail ?',
-          contactDesc: 'Développeur indépendant basé à Niamey (Niger). KING TECH publie des apps utilitaires prêtes à l’emploi et réalise aussi des applications web, mobiles et desktop simples et fiables.',
+          contactDesc: 'Développeur indépendant basé à Niamey (Niger). NOVA KING TECH publie des apps utilitaires prêtes à l’emploi et réalise aussi des applications web, mobiles et desktop simples et fiables.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
           issueBtn: 'Signaler un bug / proposer une idée',
           footSub: 'Des apps simples pour faciliter le travail',
@@ -862,6 +883,10 @@
           introSkip: 'Passer [ESC]',
           introReplay: '↻ Intro',
           introReady: 'SYSTÈME PRÊT',
+          soundOn: '🔊 Son ON',
+          soundOff: '🔇 Son OFF',
+          soundHint: 'Touchez l’écran pour activer l’audio synchro',
+          soundActive: 'Audio spatial synchro actif',
           annBadge: 'INFO',
           annCtaDefault: 'Voir',
           annFallback: '',
@@ -874,7 +899,7 @@
           navApps: 'Apps',
           navWhy: 'Why us',
           navContact: 'Contact',
-          heroBadge: 'KING TECH · Niamey · Practical tools',
+          heroBadge: 'NOVA KING TECH · Niamey · Practical tools',
           heroTitleA: 'Simple apps built to',
           heroTitleB: 'make work easier.',
           heroDesc: 'We build lightweight, fast, easy-to-use software for Windows and Android — ready to help you code, organize files, and save time every day.',
@@ -921,9 +946,9 @@
           p2Desc: 'Local-first design: your files and secrets stay on your device, never uploaded anywhere.',
           p3Title: 'Fast updates & direct support',
           p3Desc: 'Need a feature or a custom app for your work? Reach out directly on WhatsApp or GitHub.',
-          contactKicker: 'KING TECH · ALFRED JOHNNY',
+          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
           contactTitle: 'Need a simple tool to speed up your workflow?',
-          contactDesc: 'Independent developer based in Niamey (Niger). KING TECH publishes ready-to-use utility apps and builds simple, reliable web, mobile and desktop software.',
+          contactDesc: 'Independent developer based in Niamey (Niger). NOVA KING TECH publishes ready-to-use utility apps and builds simple, reliable web, mobile and desktop software.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
           issueBtn: 'Report a bug / suggest an idea',
           footSub: 'Simple apps to make work easier',
@@ -934,6 +959,10 @@
           introSkip: 'Skip [ESC]',
           introReplay: '↻ Intro',
           introReady: 'SYSTEM READY',
+          soundOn: '🔊 Sound ON',
+          soundOff: '🔇 Sound OFF',
+          soundHint: 'Tap anywhere to enable synced audio',
+          soundActive: 'Synced spatial audio active',
           annBadge: 'INFO',
           annCtaDefault: 'Open',
           annFallback: '',
@@ -946,7 +975,7 @@
           navApps: 'التطبيقات',
           navWhy: 'لماذا نحن',
           navContact: 'تواصل',
-          heroBadge: 'KING TECH · نيامي · أدوات عملية',
+          heroBadge: 'NOVA KING TECH · نيامي · أدوات عملية',
           heroTitleA: 'تطبيقات بسيطة',
           heroTitleB: 'لتسهيل عملك اليومي.',
           heroDesc: 'نطور برامج خفيفة وسريعة وسهلة الاستخدام لأنظمة Windows و Android — جاهزة للبرمجة وتنظيم الملفات وتوفير وقتك كل يوم.',
@@ -993,9 +1022,9 @@
           p2Desc: 'ملفاتك تبقى على جهازك فقط ولا تُرسل إلى أي مكان.',
           p3Title: 'تطوير سريع ودعم مباشر',
           p3Desc: 'هل تحتاج أداة خاصة لعملك؟ تواصل معنا مباشرة عبر واتساب أو GitHub.',
-          contactKicker: 'KING TECH · ALFRED JOHNNY',
+          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
           contactTitle: 'لديك فكرة أداة لتسهيل عملك؟',
-          contactDesc: 'مطور مستقل في نيامي (النيجر). يقدم KING TECH تطبيقات عملية جاهزة ويطور تطبيقات ويب وموبايل وسطح مكتب بسيطة وموثوقة.',
+          contactDesc: 'مطور مستقل في نيامي (النيجر). يقدم NOVA KING TECH تطبيقات عملية جاهزة ويطور تطبيقات ويب وموبايل وسطح مكتب بسيطة وموثوقة.',
           waBtn: 'واتساب · +227 84 09 38 14',
           issueBtn: 'إبلاغ عن خطأ / اقتراح فكرة',
           footSub: 'تطبيقات بسيطة لتسهيل العمل',
@@ -1006,6 +1035,10 @@
           introSkip: 'تخطي [ESC]',
           introReplay: '↻ العرض',
           introReady: 'النظام جاهز',
+          soundOn: '🔊 الصوت ON',
+          soundOff: '🔇 الصوت OFF',
+          soundHint: 'المس الشاشة لتفعيل الصوت المتزامن',
+          soundActive: 'الصوت المتزامن مفعل',
           annBadge: 'إعلان',
           annCtaDefault: 'عرض',
           annFallback: '',
@@ -1018,7 +1051,7 @@
           navApps: 'Manhajoji',
           navWhy: 'Dalili',
           navContact: 'Tuntuɓa',
-          heroBadge: 'KING TECH · Niamey · Kayan aiki masu amfani',
+          heroBadge: 'NOVA KING TECH · Niamey · Kayan aiki masu amfani',
           heroTitleA: 'Manhajoji masu sauƙi don',
           heroTitleB: 'sauƙaƙe aikinka.',
           heroDesc: 'Muna ƙirƙirar manhajoji marasa nauyi, masu sauri kuma masu sauƙin amfani don Windows da Android — don code, tsara fayiloli da adana lokaci kowace rana.',
@@ -1065,9 +1098,9 @@
           p2Desc: 'Fayilolinka suna nan a na’urarka kawai, ba a tura su ko ina.',
           p3Title: 'Sabuntawa & taimako kai tsaye',
           p3Desc: 'Kana buƙatar manhaja ta musamman don aikinka? Tuntuɓe mu ta WhatsApp ko GitHub.',
-          contactKicker: 'KING TECH · ALFRED JOHNNY',
+          contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
           contactTitle: 'Kana da ra’ayin kayan aiki don aikinka?',
-          contactDesc: 'Mai ƙirƙirar manhajoji a Niamey (Nijar). KING TECH yana fitar da manhajoji masu sauƙi don amfanin yau da kullum.',
+          contactDesc: 'Mai ƙirƙirar manhajoji a Niamey (Nijar). NOVA KING TECH yana fitar da manhajoji masu sauƙi don amfanin yau da kullum.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
           issueBtn: 'Ba da rahoton matsala / shawara',
           footSub: 'Manhajoji masu sauƙi don sauƙaƙe aiki',
@@ -1078,6 +1111,10 @@
           introSkip: 'Tsallake [ESC]',
           introReplay: '↻ Gabatarwa',
           introReady: 'TSARI A SHIRYE',
+          soundOn: '🔊 Sauti ON',
+          soundOff: '🔇 Sauti OFF',
+          soundHint: 'Taɓa allo don kunna sautin daidaitawa',
+          soundActive: 'Sautin yana kunne',
           annBadge: 'SANARWA',
           annCtaDefault: 'Duba',
           annFallback: '',
@@ -1126,7 +1163,7 @@
 
       function applyLang(lang) {
         currentLang = I18N[lang] ? lang : 'fr';
-        try { localStorage.setItem('kingtech.site.lang', currentLang); } catch (e) {}
+        try { localStorage.setItem('novakingtech.site.lang', currentLang); } catch (e) {}
         var dict = I18N[currentLang];
         document.documentElement.lang = currentLang;
         document.documentElement.dir = dict.dir;
@@ -1138,6 +1175,7 @@
           b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
         });
         renderAnnouncement();
+        if (soundBtn) updateSoundBtn(Boolean(soundBtn.classList.contains('needs-click')));
       }
 
       document.querySelectorAll('.lang-btn').forEach(function (b) {
@@ -1145,7 +1183,7 @@
       });
 
       var saved = null;
-      try { saved = localStorage.getItem('kingtech.site.lang') || localStorage.getItem('raccourcis.site.lang'); } catch (e) {}
+      try { saved = localStorage.getItem('novakingtech.site.lang') || localStorage.getItem('kingtech.site.lang') || localStorage.getItem('raccourcis.site.lang'); } catch (e) {}
       var navLang = (navigator.language || 'fr').toLowerCase();
       if (saved && I18N[saved]) applyLang(saved);
       else if (navLang.startsWith('ar')) applyLang('ar');
@@ -1178,6 +1216,7 @@
           if (cfg && cfg.announcement) {
             remoteAnnouncement = cfg.announcement;
             renderAnnouncement();
+        if (soundBtn) updateSoundBtn(Boolean(soundBtn.classList.contains('needs-click')));
           }
         })
         .catch(function () {});
@@ -1264,7 +1303,7 @@
       var yearEl = document.getElementById('foot-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Tech-Geek Welcome Boot Animation (Matrix rain + HUD decode + terminal log)
+      // Tech-Geek Welcome Boot Animation (~4.4s) + Synchronized Web Audio Synthesizer
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var introEl = document.getElementById('kt-intro');
       var matrixCanvas = document.getElementById('kt-matrix');
@@ -1273,9 +1312,81 @@
       var fillEl = document.getElementById('kt-boot-fill');
       var pctEl = document.getElementById('kt-boot-pct');
       var statusEl = document.getElementById('kt-boot-status');
+      var soundBtn = document.getElementById('kt-sound-btn');
+      var soundHint = document.getElementById('kt-sound-hint');
       var introRaf = null;
       var introTimers = [];
       var introActive = false;
+      var soundEnabled = true;
+      try {
+        if (localStorage.getItem('novakingtech.sound') === '0') soundEnabled = false;
+      } catch (e) {}
+      var audioCtx = null;
+
+      function ensureAudioCtx() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function updateSoundBtn(needsClick) {
+        if (!soundBtn) return;
+        var dict = I18N[currentLang] || I18N.fr;
+        soundBtn.textContent = soundEnabled ? (dict.soundOn || '🔊 Son ON') : (dict.soundOff || '🔇 Son OFF');
+        soundBtn.classList.toggle('muted', !soundEnabled);
+        soundBtn.classList.toggle('needs-click', Boolean(soundEnabled && needsClick));
+        if (soundHint) {
+          soundHint.textContent = !soundEnabled
+            ? ''
+            : (needsClick ? (dict.soundHint || 'Touchez l’écran pour activer l’audio synchro') : (dict.soundActive || 'Audio synchro actif'));
+        }
+      }
+
+      function playTone(freq, startDelay, dur, type, gainPeak, endFreq) {
+        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        try {
+          var t0 = audioCtx.currentTime + startDelay;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(gainPeak || 0.06, t0 + Math.min(0.03, dur * 0.25));
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.04);
+        } catch (e) {}
+      }
+
+      function playPowerSweep() {
+        // Futuristic OS power-up sweep (rising sub + airy fifth)
+        playTone(72, 0, 0.9, 'sawtooth', 0.025, 220);
+        playTone(144, 0.05, 0.85, 'sine', 0.04, 440);
+      }
+
+      function playTermBeep(pitch) {
+        playTone(pitch || 880, 0, 0.08, 'triangle', 0.045, (pitch || 880) * 1.18);
+      }
+
+      function playDecodeTick(step) {
+        playTone(520 + (step % 7) * 95, 0, 0.04, 'square', 0.015);
+      }
+
+      function playReadyChord() {
+        // Clean harmonic sci-fi wake chord (Dmaj9 shimmer)
+        playTone(293.66, 0.00, 1.15, 'sine', 0.055);
+        playTone(440.00, 0.06, 1.10, 'triangle', 0.038);
+        playTone(554.37, 0.12, 1.05, 'sine', 0.042);
+        playTone(659.25, 0.18, 1.10, 'sine', 0.036);
+        playTone(880.00, 0.24, 1.25, 'sine', 0.028);
+      }
 
       function stopIntroTimers() {
         if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
@@ -1295,7 +1406,7 @@
         if (!ctx) return;
         var w = matrixCanvas.width = window.innerWidth;
         var h = matrixCanvas.height = window.innerHeight;
-        var chars = '01KINGTECH<>/{}[]#$+';
+        var chars = '01NOVAKINGTECH<>/{}[]#$+';
         var colW = 18;
         var cols = Math.ceil(w / colW);
         var drops = [];
@@ -1303,9 +1414,9 @@
         var last = 0;
         function draw(ts) {
           if (!introActive) return;
-          if (ts - last > 42) {
+          if (ts - last > 40) {
             last = ts;
-            ctx.fillStyle = 'rgba(5, 8, 17, 0.14)';
+            ctx.fillStyle = 'rgba(5, 8, 17, 0.13)';
             ctx.fillRect(0, 0, w, h);
             ctx.font = '700 13px JetBrains Mono, Consolas, monospace';
             for (var c = 0; c < drops.length; c++) {
@@ -1323,7 +1434,7 @@
         introRaf = requestAnimationFrame(draw);
       }
 
-      function startIntro() {
+      function startIntro(fromUserGesture) {
         if (reducedMotion || !introEl) return;
         stopIntroTimers();
         introActive = true;
@@ -1333,34 +1444,46 @@
         pctEl.textContent = '0%';
         statusEl.textContent = 'BOOT // ' + new Date().getFullYear();
 
+        if (soundEnabled) {
+          ensureAudioCtx();
+          var running = Boolean(audioCtx && audioCtx.state === 'running');
+          updateSoundBtn(!running);
+          if (running || fromUserGesture) {
+            playPowerSweep();
+          }
+        } else {
+          updateSoundBtn(false);
+        }
+
         runMatrixRain();
 
-        // Hacker glyph decode: K1NG T3CH -> KING TECH
-        var targetTitle = 'KING TECH';
-        var glyphs = '01X#KTG/_*';
+        // Hacker glyph decode: N0VA K1NG T3CH -> NOVA KING TECH
+        var targetTitle = 'NOVA KING TECH';
+        var glyphs = '01X#NVKTG/_*';
         var frame = 0;
         var decodeIv = setInterval(function () {
           frame++;
           var out = '';
           for (var i = 0; i < targetTitle.length; i++) {
             if (targetTitle[i] === ' ') out += ' ';
-            else if (i < Math.floor(frame / 2.2)) out += targetTitle[i];
+            else if (i < Math.floor(frame / 2.6)) out += targetTitle[i];
             else out += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
           }
           decodeEl.textContent = out;
-          if (frame > targetTitle.length * 2.5) {
+          if (frame % 3 === 0) playDecodeTick(frame);
+          if (frame > targetTitle.length * 2.9) {
             decodeEl.textContent = targetTitle;
             clearInterval(decodeIv);
           }
-        }, 50);
+        }, 58);
         introTimers.push(decodeIv);
 
-        // Terminal boot log lines
+        // Terminal boot log lines with synchronized telemetry beeps
         var lines = [
-          { t: 180, txt: '> INIT KING_TECH.OS // NIAMEY_NE', ok: false },
-          { t: 620, txt: '> MOUNT: RACCOURCIS · FILEGUARD · NAVIO', ok: false },
-          { t: 1120, txt: '> CORE: OFFLINE-FIRST · FAST & LIGHT [OK]', ok: true },
-          { t: 1620, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true },
+          { t: 260, txt: '> INIT NOVA_KING_TECH.OS // NIAMEY_NE', ok: false, f: 660 },
+          { t: 1050, txt: '> MOUNT: RACCOURCIS · FILEGUARD · NAVIO', ok: false, f: 784 },
+          { t: 1950, txt: '> CORE: OFFLINE-FIRST · FAST & LIGHT [OK]', ok: true, f: 988 },
+          { t: 2950, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true, f: 1175 },
         ];
         lines.forEach(function (ln) {
           introTimers.push(setTimeout(function () {
@@ -1368,28 +1491,57 @@
             d.className = 'kt-term-line' + (ln.ok ? ' ok' : '');
             d.textContent = ln.txt;
             termEl.appendChild(d);
+            playTermBeep(ln.f);
           }, ln.t));
         });
 
-        // Smooth progress bar to 100% then curtain fade-out
+        // Smooth progress bar over ~3.8s + 0.65s chord hold = ~4.45s total
         var pct = 0;
         var progIv = setInterval(function () {
-          pct = Math.min(100, pct + 5);
+          pct = Math.min(100, pct + 2);
           fillEl.style.width = pct + '%';
           pctEl.textContent = pct + '%';
           if (pct >= 100) {
             clearInterval(progIv);
             statusEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT';
-            introTimers.push(setTimeout(closeIntro, 420));
+            playReadyChord();
+            introTimers.push(setTimeout(closeIntro, 680));
           }
-        }, 85);
+        }, 76);
         introTimers.push(progIv);
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          try { localStorage.setItem('novakingtech.sound', soundEnabled ? '1' : '0'); } catch (er) {}
+          if (soundEnabled) {
+            ensureAudioCtx();
+            updateSoundBtn(false);
+            playTermBeep(880);
+            playPowerSweep();
+          } else {
+            updateSoundBtn(false);
+          }
+        });
+      }
+
+      if (introEl) {
+        introEl.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('button')) return;
+          if (soundEnabled) {
+            ensureAudioCtx();
+            updateSoundBtn(false);
+            playPowerSweep();
+          }
+        });
       }
 
       document.getElementById('kt-skip-btn').addEventListener('click', closeIntro);
       var replayBtn = document.getElementById('btn-replay-intro');
-      if (replayBtn) replayBtn.addEventListener('click', startIntro);
-      startIntro();
+      if (replayBtn) replayBtn.addEventListener('click', function () { startIntro(true); });
+      startIntro(false);
 
       // Subtle Interactive Cyber Constellation behind the page
       if (!reducedMotion) {
