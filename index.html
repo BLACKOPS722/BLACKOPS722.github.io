@@ -375,6 +375,61 @@
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #6366f1); transition: width 0.9s linear; }
     .modal-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
+    /* Portfolio Section */
+    .portfolio-grid {
+      display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 20px; align-items: start;
+    }
+    .profile-card {
+      background: linear-gradient(160deg, rgba(17, 26, 46, 0.94), rgba(10, 15, 29, 0.94));
+      border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .profile-head img {
+      width: 58px; height: 58px; border-radius: 15px; object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .profile-name { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.01em; }
+    .profile-role { font-size: 0.78rem; color: var(--cyan); font-weight: 700; }
+    .profile-bio { font-size: 0.86rem; color: #cbd5e1; }
+    .stack-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stack-box {
+      background: rgba(6, 10, 20, 0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .stack-box-title {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--emerald); margin-bottom: 6px;
+    }
+    .stack-box p { font-size: 0.76rem; color: #cbd5e1; line-height: 1.5; font-family: var(--font-mono); }
+
+    .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .case-card:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.45); }
+    .case-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .case-kind {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      color: var(--cyan); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .case-card h3 { font-size: 1.06rem; font-weight: 800; }
+    .case-card p { font-size: 0.82rem; color: var(--muted); }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px; }
+    .case-tags span {
+      font-size: 0.66rem; font-family: var(--font-mono); padding: 2px 7px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .case-link { font-size: 0.78rem; font-weight: 700; color: var(--emerald); text-decoration: none; }
+    .case-link:hover { text-decoration: underline; }
+    .portfolio-note {
+      grid-column: 1 / -1; padding: 14px 18px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 0.82rem; color: #cbd5e1;
+    }
+
     /* Reveal animation */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -382,128 +437,173 @@
     /* Live Ambient Cyber Constellation Canvas */
     #kt-bg-canvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: -1; pointer-events: none; opacity: 0.42;
+      z-index: -1; pointer-events: none; opacity: 0.36;
     }
 
-    /* Tech-Geek Welcome Boot Intro Overlay */
+    /* Xbox 360-Inspired Ring-of-Light Orb Boot Intro (~6.8s) */
     #kt-intro {
       position: fixed; inset: 0; z-index: 200;
       display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 45%, #0c162c 0%, #050811 72%);
+      background: radial-gradient(circle at 50% 50%, #071915 0%, #02050b 65%, #000 100%);
       overflow: hidden;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
     }
     #kt-intro.done {
-      opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none;
+      opacity: 0; transform: scale(1.08); visibility: hidden; pointer-events: none;
     }
-    #kt-matrix {
-      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.38; pointer-events: none;
+    #kt-vortex {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
     }
-    .kt-scanlines {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.24;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(56, 189, 248, 0.08) 0px,
-        rgba(56, 189, 248, 0.08) 1px,
-        transparent 1px,
-        transparent 4px
-      );
+    .kt-flare {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(74,222,128,0.55) 28%, rgba(56,189,248,0.28) 54%, transparent 74%);
+      transform: scale(0.05); opacity: 0; z-index: 1;
+    }
+    .kt-flare.burst {
+      animation: ktFlareBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes ktFlareBurst {
+      0% { transform: scale(0.1); opacity: 0; }
+      28% { transform: scale(2.8); opacity: 0.92; }
+      100% { transform: scale(9.5); opacity: 0; }
     }
     .kt-core {
-      position: relative; z-index: 2; width: min(92vw, 460px);
+      position: relative; z-index: 3; width: min(92vw, 480px);
       display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 28px 24px;
+      padding: 20px;
     }
-    .kt-hud-ring {
-      position: relative; width: 132px; height: 132px;
-      display: grid; place-items: center; margin-bottom: 18px;
+    .kt-orb-stage {
+      position: relative; width: 210px; height: 210px;
+      display: grid; place-items: center; margin-bottom: 24px;
+    }
+    .kt-shockwave {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.65);
+      opacity: 0; transform: scale(0.75); pointer-events: none;
+    }
+    .kt-shockwave.pulse {
+      animation: ktShock 1.1s ease-out forwards;
+    }
+    @keyframes ktShock {
+      0% { opacity: 0.9; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(2.35); }
     }
     .kt-ring-svg {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      animation: ktSpin 6s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.45));
+      transition: transform 0.8s ease;
     }
-    .kt-ring-inner {
-      position: absolute; inset: 12px; border-radius: 50%;
-      border: 1.5px dashed rgba(16, 185, 129, 0.65);
-      animation: ktSpinRev 4.2s linear infinite;
+    .kt-ring-svg.spin-fast {
+      animation: ktOrbSpin 1.35s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+    @keyframes ktOrbSpin { to { transform: rotate(360deg); } }
+    .kt-quad {
+      stroke: rgba(148, 163, 184, 0.16);
+      stroke-width: 10; stroke-linecap: round; fill: none;
+      transition: stroke 0.28s ease, filter 0.28s ease;
+    }
+    .kt-quad.on {
+      stroke: #4ade80;
+      filter: drop-shadow(0 0 14px #22c55e) drop-shadow(0 0 28px rgba(56, 189, 248, 0.8));
+    }
+    .kt-quad.full {
+      stroke: #a7f3d0;
+      filter: drop-shadow(0 0 20px #4ade80) drop-shadow(0 0 42px #38bdf8);
+    }
+    .kt-orb-sphere {
+      position: relative; width: 132px; height: 132px; border-radius: 50%;
+      display: grid; place-items: center;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255,255,255,0.42) 0%, rgba(226,232,240,0.16) 24%, rgba(15,23,42,0.92) 64%, #020617 100%);
+      border: 2px solid rgba(226, 232, 240, 0.35);
+      box-shadow:
+        inset 0 -10px 24px rgba(0, 0, 0, 0.75),
+        inset 0 8px 18px rgba(255, 255, 255, 0.22),
+        0 0 48px rgba(34, 197, 94, 0.28);
+      transform: scale(0.76); opacity: 0.2;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.1s ease, box-shadow 0.6s ease;
+    }
+    .kt-orb-sphere.awake {
+      transform: scale(1); opacity: 1;
+      box-shadow:
+        inset 0 -10px 24px rgba(0, 0, 0, 0.7),
+        inset 0 10px 22px rgba(255, 255, 255, 0.28),
+        0 0 60px rgba(34, 197, 94, 0.52),
+        0 0 110px rgba(56, 189, 248, 0.28);
     }
     .kt-emblem {
-      width: 82px; height: 82px; border-radius: 20px; object-fit: cover;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      box-shadow: 0 0 42px rgba(56, 189, 248, 0.45), 0 0 84px rgba(99, 102, 241, 0.28);
-      animation: ktPulse 2.2s ease-in-out infinite alternate;
+      width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
     }
-    @keyframes ktSpin { to { transform: rotate(360deg); } }
-    @keyframes ktSpinRev { to { transform: rotate(-360deg); } }
-    @keyframes ktPulse {
-      from { transform: scale(0.95); filter: brightness(0.96); }
-      to { transform: scale(1.05); filter: brightness(1.18); }
-    }
-    .kt-title-boot {
-      font-family: var(--font-mono); font-size: clamp(1.85rem, 6vw, 2.55rem);
-      font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em;
-      background: linear-gradient(90deg, #38bdf8, #a5b4fc 50%, #34d399);
+    .kt-wordmark {
+      font-size: clamp(1.55rem, 5.2vw, 2.35rem); font-weight: 900;
+      letter-spacing: 0.2em; padding-left: 0.2em;
+      background: linear-gradient(100deg, #94a3b8 0%, #f8fafc 32%, #4ade80 50%, #38bdf8 64%, #f8fafc 82%, #94a3b8 100%);
+      background-size: 240% 100%;
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      text-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
-      margin-bottom: 10px;
+      opacity: 0; transform: translateY(10px) scale(0.96);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ktSheen 3.2s linear infinite;
     }
-    .kt-term {
-      width: 100%; text-align: left; font-family: var(--font-mono);
-      font-size: 0.72rem; line-height: 1.65; color: #7dd3fc;
-      background: rgba(6, 12, 24, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
-      min-height: 76px;
-      box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.08);
+    .kt-wordmark.show { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes ktSheen {
+      0% { background-position: 180% 50%; }
+      100% { background-position: -60% 50%; }
     }
-    [dir='rtl'] .kt-term { text-align: right; }
-    .kt-term-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kt-term-line.ok { color: #6ee7b7; }
+    .kt-boot-sub {
+      margin-top: 6px; font-family: var(--font-mono); font-size: 0.74rem;
+      letter-spacing: 0.14em; color: rgba(148, 163, 184, 0.9); text-transform: uppercase;
+      min-height: 18px;
+    }
     .kt-boot-bar {
-      width: 100%; height: 6px; border-radius: 99px;
-      background: rgba(148, 163, 184, 0.14); overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.22); margin-bottom: 8px;
+      width: min(76vw, 300px); height: 4px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.18); overflow: hidden; margin: 18px 0 8px;
     }
     .kt-boot-fill {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #6366f1 55%, #10b981);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
-      transition: width 0.16s linear;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #a7f3d0);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.8);
+      transition: width 0.12s linear;
     }
     .kt-boot-meta {
-      width: 100%; display: flex; justify-content: space-between;
-      font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8;
+      width: min(76vw, 300px); display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.66rem; color: #94a3b8;
     }
+    .kt-audio-cta {
+      margin-top: 16px; padding: 9px 18px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(74, 222, 128, 0.75);
+      color: #dcfce7; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.14s, background 0.14s;
+      animation: ktSoundPulse 1.15s ease-in-out infinite alternate;
+    }
+    .kt-audio-cta:hover { transform: scale(1.04); background: rgba(16, 185, 129, 0.34); }
+    .kt-audio-cta.hidden { display: none; }
     .kt-sound-btn {
-      position: absolute; top: 18px; left: 20px; z-index: 4;
+      position: absolute; top: 18px; left: 20px; z-index: 5;
       padding: 6px 14px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      cursor: pointer; transition: color 0.14s, border-color 0.14s, transform 0.14s;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer;
     }
-    .kt-sound-btn:hover { color: #fff; border-color: #34d399; transform: scale(1.03); }
     .kt-sound-btn.muted { border-color: rgba(148, 163, 184, 0.35); color: #94a3b8; }
-    .kt-sound-btn.needs-click { animation: ktSoundPulse 1.1s ease-in-out infinite alternate; }
     @keyframes ktSoundPulse {
-      from { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
-      to { box-shadow: 0 0 18px rgba(16, 185, 129, 0.55); }
-    }
-    .kt-sound-hint {
-      margin-top: 10px; font-family: var(--font-mono); font-size: 0.68rem;
-      color: rgba(125, 211, 252, 0.78); letter-spacing: 0.04em;
+      from { box-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+      to { box-shadow: 0 0 22px rgba(74, 222, 128, 0.55); }
     }
     .kt-skip {
-      position: absolute; top: 18px; right: 20px; z-index: 4;
+      position: absolute; top: 18px; right: 20px; z-index: 5;
       padding: 6px 14px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #cbd5e1; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      cursor: pointer; transition: color 0.14s, border-color 0.14s;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      cursor: pointer;
     }
-    .kt-skip:hover { color: #fff; border-color: #38bdf8; }
+    .kt-skip:hover { color: #fff; border-color: #4ade80; }
     .replay-btn {
       background: none; border: none; color: var(--muted); font-family: var(--font-mono);
       font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 2px 6px; border-radius: 6px;
     }
-    .replay-btn:hover { color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+    .replay-btn:hover { color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
     @media (prefers-reduced-motion: reduce) {
       #kt-intro { display: none !important; }
       #kt-bg-canvas { display: none !important; }
@@ -512,6 +612,8 @@
     @media (max-width: 980px) {
       .apps-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
       .contact-panel { grid-template-columns: 1fr; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
     }
@@ -519,6 +621,7 @@
       .nav-links { display: none; }
       .hero { padding: 52px 0 36px; }
       .contact-panel { padding: 24px; }
+      .stack-groups { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -527,31 +630,37 @@
   <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="kt-bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Tech-Geek Welcome Boot Intro -->
-  <div id="kt-intro" role="dialog" aria-label="NOVA KING TECH Welcome" aria-modal="true">
-    <canvas id="kt-matrix" aria-hidden="true"></canvas>
-    <div class="kt-scanlines" aria-hidden="true"></div>
+  <!-- Xbox 360-Inspired Ring-of-Light Orb Boot Intro -->
+  <div id="kt-intro" role="dialog" aria-label="NOVA KING TECH Intro" aria-modal="true">
+    <canvas id="kt-vortex" aria-hidden="true"></canvas>
+    <div id="kt-flare" class="kt-flare" aria-hidden="true"></div>
     <button id="kt-sound-btn" type="button" class="kt-sound-btn" data-i18n="soundOn">🔊 Son ON</button>
     <button id="kt-skip-btn" type="button" class="kt-skip" data-i18n="introSkip">Passer [ESC]</button>
     <div class="kt-core">
-      <div class="kt-hud-ring" aria-hidden="true">
-        <svg class="kt-ring-svg" viewBox="0 0 120 120" fill="none">
-          <circle cx="60" cy="60" r="56" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
-          <path d="M60 4 A56 56 0 0 1 114 45" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-          <path d="M60 116 A56 56 0 0 1 6 75" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
-          <path d="M104 94 A56 56 0 0 1 30 107" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      <div class="kt-orb-stage" aria-hidden="true">
+        <div id="kt-shock-1" class="kt-shockwave"></div>
+        <div id="kt-shock-2" class="kt-shockwave"></div>
+        <svg id="kt-ring-svg" class="kt-ring-svg" viewBox="0 0 200 200">
+          <!-- 4 iconic Ring-of-Light quadrants -->
+          <path id="kt-q1" class="kt-quad" d="M 108 18 A 82 82 0 0 1 182 92"/>
+          <path id="kt-q2" class="kt-quad" d="M 182 108 A 82 82 0 0 1 108 182"/>
+          <path id="kt-q3" class="kt-quad" d="M 92 182 A 82 82 0 0 1 18 108"/>
+          <path id="kt-q4" class="kt-quad" d="M 18 92 A 82 82 0 0 1 92 18"/>
         </svg>
-        <div class="kt-ring-inner"></div>
-        <img class="kt-emblem" src="./nova-king-tech-logo.jpg" alt="NOVA KING TECH" />
+        <div id="kt-orb-sphere" class="kt-orb-sphere">
+          <img class="kt-emblem" src="./nova-king-tech-logo.jpg" alt="NOVA KING TECH" />
+        </div>
       </div>
-      <div id="kt-decode-title" class="kt-title-boot">N0VA K1NG T3CH</div>
-      <div id="kt-term" class="kt-term" aria-live="polite"></div>
+      <div id="kt-wordmark" class="kt-wordmark">NOVA KING TECH</div>
+      <div id="kt-boot-sub" class="kt-boot-sub">INITIALIZING CORE</div>
       <div class="kt-boot-bar"><div id="kt-boot-fill" class="kt-boot-fill"></div></div>
       <div class="kt-boot-meta">
-        <span id="kt-boot-status">BOOT // 2027</span>
+        <span id="kt-boot-status">ALFRED JOHNNY · 2027</span>
         <span id="kt-boot-pct">0%</span>
       </div>
-      <div id="kt-sound-hint" class="kt-sound-hint" data-i18n="soundHint">Touchez l’écran pour activer l’audio synchro</div>
+      <button id="kt-audio-cta" type="button" class="kt-audio-cta hidden" data-i18n="soundCta">
+        🔊 Activer le son et relancer
+      </button>
     </div>
   </div>
 
@@ -574,8 +683,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#apps" data-i18n="navApps">Applications</a>
-        <a href="#pourquoi" data-i18n="navWhy">Pourquoi</a>
+        <a href="#apps" data-i18n="navApps">Catalogue</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#pourquoi" data-i18n="navWhy">Approche</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
 
@@ -781,6 +891,105 @@
       </div>
     </section>
 
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker" data-i18n="pfKicker">PORTFOLIO</div>
+            <h2 class="section-title" data-i18n="pfTitle">ALFRED JOHNNY — Réalisations &amp; Stack</h2>
+            <p class="section-desc" data-i18n="pfDesc">Ingénierie pragmatique orientée performance, sécurité et exécution locale.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <aside class="profile-card reveal">
+            <div class="profile-head">
+              <img src="./nova-king-tech-logo.jpg" alt="ALFRED JOHNNY — NOVA KING TECH" />
+              <div>
+                <div class="profile-name">ALFRED JOHNNY</div>
+                <div class="profile-role" data-i18n="pfRole">Fondateur · NOVA KING TECH · Niamey</div>
+              </div>
+            </div>
+            <p class="profile-bio" data-i18n="pfBio">
+              Développeur indépendant full-stack, mobile et desktop basé à Niamey (Niger). J'accompagne la conception, la sécurisation et la mise en production de logiciels rapides, sobres et faciles à maintenir.
+            </p>
+            <div class="stack-groups">
+              <div class="stack-box">
+                <div class="stack-box-title">Frontend</div>
+                <p>TypeScript · React · Next.js · HTML/CSS · Tailwind</p>
+              </div>
+              <div class="stack-box">
+                <div class="stack-box-title">Backend &amp; Edge</div>
+                <p>Node.js · Cloudflare Workers · D1/SQLite · PHP · Python</p>
+              </div>
+              <div class="stack-box">
+                <div class="stack-box-title">Mobile &amp; Desktop</div>
+                <p>Android APK · PWA · Electron · WebView</p>
+              </div>
+              <div class="stack-box">
+                <div class="stack-box-title" data-i18n="pfSecTitle">Sécurité</div>
+                <p>CSP · CSRF · RBAC · Audit XSS/SSRF · SHA-256</p>
+              </div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/22784093814" target="_blank" rel="noopener noreferrer" data-i18n="pfHireBtn">
+              Discuter d'un projet
+            </a>
+          </aside>
+
+          <div class="cases-grid">
+            <article class="case-card reveal">
+              <div class="case-top">
+                <span class="case-kind">Windows · Utilitaire</span>
+                <span class="chip new">2027</span>
+              </div>
+              <h3>FileGuard v2.1</h3>
+              <p data-i18n="pfC1">Gestionnaire de fichiers local et audit de stockage avec filtres avancés, élévation UAC encadrée, verrous système 3 niveaux et déduplication SHA-256.</p>
+              <div class="case-tags"><span>Node.js</span><span>CSP</span><span>PowerShell</span><span>SHA-256</span></div>
+              <a class="case-link" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/fileguard-v2.1.0" target="_blank" rel="noopener noreferrer" data-i18n="pfViewRel">Voir la release →</a>
+            </article>
+
+            <article class="case-card reveal">
+              <div class="case-top">
+                <span class="case-kind">Windows &amp; Android</span>
+                <span class="chip win">v1.6</span>
+              </div>
+              <h3>RACCOURCIS</h3>
+              <p data-i18n="pfC2">Environnement de code hors ligne : 185+ raccourcis guidés, 11 modules de cours, moteurs embarqués et interface intégralement traduite en 4 langues.</p>
+              <div class="case-tags"><span>Electron</span><span>Android APK</span><span>Python</span><span>SQLite</span></div>
+              <a class="case-link" href="#apps" data-i18n="pfViewDl">Télécharger →</a>
+            </article>
+
+            <article class="case-card reveal">
+              <div class="case-top">
+                <span class="case-kind">Android &amp; Web</span>
+                <span class="chip apk">v1.0</span>
+              </div>
+              <h3>Navio</h3>
+              <p data-i18n="pfC3">Plateforme de découverte web verticale indexant 16 régions et 170 pays, avec recherche de proximité volontaire et badges sécurisés multi-CMS.</p>
+              <div class="case-tags"><span>React</span><span>Cloudflare</span><span>Android APK</span><span>Geo</span></div>
+              <a class="case-link" href="https://github.com/BLACKOPS722/BLACKOPS722.github.io/releases/tag/navio-v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="pfViewRel">Voir la release →</a>
+            </article>
+
+            <article class="case-card reveal">
+              <div class="case-top">
+                <span class="case-kind">Web · Marque</span>
+                <span class="chip">SEO</span>
+              </div>
+              <h3>NOVA KING TECH Hub</h3>
+              <p data-i18n="pfC4">Portail multilingue (FR/EN/AR/HA) avec animation d'ouverture inspirée console (Canvas + Web Audio), sitemap XML, JSON-LD et Google Search Console.</p>
+              <div class="case-tags"><span>HTML5</span><span>Canvas 2D</span><span>Web Audio</span><span>JSON-LD</span></div>
+              <a class="case-link" href="https://github.com/BLACKOPS722" target="_blank" rel="noopener noreferrer" data-i18n="pfViewGh">Profil GitHub →</a>
+            </article>
+
+            <div class="portfolio-note reveal" data-i18n="pfCustomNote">
+              Projets privés &amp; commandes sur mesure : boutiques e-commerce, portails de gestion et audits applicatifs réalisés sur devis — références présentées en échange direct.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Why NOVA KING TECH -->
     <section id="pourquoi" class="section">
       <div class="container">
@@ -870,6 +1079,7 @@
           dir: 'ltr',
           brandSub: 'Logiciels',
           navApps: 'Catalogue',
+          navPortfolio: 'Portfolio',
           navWhy: 'Approche',
           navContact: 'Contact',
           heroBadge: 'NOVA KING TECH · Niamey · Éditeur logiciel',
@@ -936,6 +1146,22 @@
           soundOff: '🔇 Son OFF',
           soundHint: 'Cliquez pour activer l’audio cinématique synchronisé',
           soundActive: 'Audio cinématique actif',
+          soundCta: '🔊 Activer le son et relancer',
+          pfKicker: 'PORTFOLIO',
+          pfTitle: 'ALFRED JOHNNY — Réalisations & Stack',
+          pfDesc: 'Ingénierie pragmatique orientée performance, sécurité et exécution locale.',
+          pfRole: 'Fondateur · NOVA KING TECH · Niamey',
+          pfBio: 'Développeur indépendant full-stack, mobile et desktop basé à Niamey (Niger). J’accompagne la conception, la sécurisation et la mise en production de logiciels rapides, sobres et faciles à maintenir.',
+          pfSecTitle: 'Sécurité',
+          pfHireBtn: 'Discuter d’un projet',
+          pfC1: 'Gestionnaire de fichiers local et audit de stockage avec filtres avancés, élévation UAC encadrée, verrous système 3 niveaux et déduplication SHA-256.',
+          pfC2: 'Environnement de code hors ligne : 185+ raccourcis guidés, 11 modules de cours, moteurs embarqués et interface intégralement traduite en 4 langues.',
+          pfC3: 'Plateforme de découverte web verticale indexant 16 régions et 170 pays, avec recherche de proximité volontaire et badges sécurisés multi-CMS.',
+          pfC4: 'Portail multilingue (FR/EN/AR/HA) avec animation d’ouverture inspirée console (Canvas + Web Audio), sitemap XML, JSON-LD et Google Search Console.',
+          pfViewRel: 'Voir la release →',
+          pfViewDl: 'Télécharger →',
+          pfViewGh: 'Profil GitHub →',
+          pfCustomNote: 'Projets privés & commandes sur mesure : boutiques e-commerce, portails de gestion et audits applicatifs réalisés sur devis — références présentées en échange direct.',
           annBadge: 'INFO',
           annCtaDefault: 'Voir',
           annFallback: '',
@@ -946,6 +1172,7 @@
           dir: 'ltr',
           brandSub: 'Software',
           navApps: 'Catalog',
+          navPortfolio: 'Portfolio',
           navWhy: 'Approach',
           navContact: 'Contact',
           heroBadge: 'NOVA KING TECH · Niamey · Software Publisher',
@@ -1012,6 +1239,22 @@
           soundOff: '🔇 Sound OFF',
           soundHint: 'Click anywhere to enable synced cinematic audio',
           soundActive: 'Cinematic audio active',
+          soundCta: '🔊 Enable sound & replay',
+          pfKicker: 'PORTFOLIO',
+          pfTitle: 'ALFRED JOHNNY — Selected Work & Stack',
+          pfDesc: 'Pragmatic engineering focused on performance, security, and local control.',
+          pfRole: 'Founder · NOVA KING TECH · Niamey',
+          pfBio: 'Independent full-stack, mobile, and desktop developer based in Niamey (Niger). I design, harden, and ship fast, maintainable software built for real-world reliability.',
+          pfSecTitle: 'Security',
+          pfHireBtn: 'Discuss a project',
+          pfC1: 'Local file manager and storage audit tool with advanced filtering, controlled UAC elevation, 3-tier system locks, and exact SHA-256 deduplication.',
+          pfC2: 'Offline coding environment with 185+ guided shortcuts, 11 built-in learning modules, bundled runtimes, and full 4-language interface.',
+          pfC3: 'Vertical web discovery platform indexing 16 regions and 170 countries, with opt-in proximity lookup and hardened multi-CMS badge snippets.',
+          pfC4: 'Multilingual hub (FR/EN/AR/HA) featuring a console-inspired boot intro (Canvas + Web Audio), XML sitemap, JSON-LD, and Search Console verification.',
+          pfViewRel: 'View release →',
+          pfViewDl: 'Download →',
+          pfViewGh: 'GitHub Profile →',
+          pfCustomNote: 'Private & custom engagements: e-commerce platforms, management portals, and application security audits available upon request.',
           annBadge: 'INFO',
           annCtaDefault: 'Open',
           annFallback: '',
@@ -1022,6 +1265,7 @@
           dir: 'rtl',
           brandSub: 'برمجيات',
           navApps: 'الكتالوج',
+          navPortfolio: 'الأعمال',
           navWhy: 'المنهجية',
           navContact: 'تواصل',
           heroBadge: 'NOVA KING TECH · نيامي · تطوير برمجيات',
@@ -1088,6 +1332,22 @@
           soundOff: '🔇 الصوت OFF',
           soundHint: 'انقر في أي مكان لتفعيل الصوت السينمائي المتزامن',
           soundActive: 'الصوت السينمائي مفعل',
+          soundCta: '🔊 تفعيل الصوت وإعادة التشغيل',
+          pfKicker: 'معرض الأعمال',
+          pfTitle: 'ALFRED JOHNNY — المشاريع والتقنيات',
+          pfDesc: 'هندسة برمجيات عملية تركز على الأداء والأمان والتشغيل المحلي.',
+          pfRole: 'المؤسس · NOVA KING TECH · نيامي',
+          pfBio: 'مطور مستقل للويب والموبايل وسطح المكتب في نيامي (النيجر). أساعد في تصميم وتأمين وإطلاق برامج سريعة وموثوقة وسهلة الصيانة.',
+          pfSecTitle: 'الأمان',
+          pfHireBtn: 'مناقشة مشروع',
+          pfC1: 'مدير ملفات محلي وأداة تدقيق للتخزين مع تصفية متقدمة وصلاحيات UAC منظمة وحماية 3 مستويات وكشف التكرار SHA-256.',
+          pfC2: 'بيئة برمجة بدون إنترنت: أكثر من 185 اختصاراً و11 وحدة تعليمية ومحركات تشغيل مدمجة و4 لغات كاملة.',
+          pfC3: 'منصة اكتشاف ويب عمودية تغطي 16 منطقة و170 دولة مع بحث موقع اختياري وشارات آمنة متعددة الأنظمة.',
+          pfC4: 'بوابة متعددة اللغات مع مقدمة إقلاع مستوحاة من أجهزة الألعاب (Canvas + Web Audio) وخريطة موقع XML وبيانات JSON-LD.',
+          pfViewRel: 'عرض الإصدار ←',
+          pfViewDl: 'تحميل ←',
+          pfViewGh: 'حساب GitHub ←',
+          pfCustomNote: 'مشاريع خاصة وحسب الطلب: متاجر إلكترونية وبوابات إدارة وتدقيق أمني متاحة عند التواصل المباشر.',
           annBadge: 'إعلان',
           annCtaDefault: 'عرض',
           annFallback: '',
@@ -1098,6 +1358,7 @@
           dir: 'ltr',
           brandSub: 'Manhajoji',
           navApps: 'Kundin',
+          navPortfolio: 'Ayyuka',
           navWhy: 'Manufa',
           navContact: 'Tuntuɓa',
           heroBadge: 'NOVA KING TECH · Niamey · Ginin manhajoji',
@@ -1164,6 +1425,22 @@
           soundOff: '🔇 Sauti OFF',
           soundHint: 'Danna ko ina don kunna sautin sinima',
           soundActive: 'Sautin sinima yana aiki',
+          soundCta: '🔊 Kunna sauti ka sake kunnawa',
+          pfKicker: 'AYYUKANMU',
+          pfTitle: 'ALFRED JOHNNY — Ayyuka da Fasaha',
+          pfDesc: 'Ginin manhajoji mai mayar da hankali kan sauri, tsaro da aiki a na’ura.',
+          pfRole: 'Wanda ya kafa · NOVA KING TECH · Niamey',
+          pfBio: 'Mai haɓaka manhajoji mai zaman kansa a Niamey (Nijar) don yanar gizo, waya da kwamfuta masu sauri kuma masu sauƙin kulawa.',
+          pfSecTitle: 'Tsaro',
+          pfHireBtn: 'Tattauna aiki',
+          pfC1: 'Manhajar sarrafa fayiloli da binciken ma’ajiya da tacewa mai zurfi, Admin UAC mai tsaro da gano kwafi SHA-256.',
+          pfC2: 'Wurin rubuta code offline: gajerun hanyoyi 185+, darussa 11 da harsuna 4 cikakku.',
+          pfC3: 'Manhajar binciken shafuka a yankuna 16 da ƙasashe 170 tare da binciken kusa da kai da badge masu tsaro.',
+          pfC4: 'Shafin harsuna 4 tare da buɗewa mai ban sha’awa (Canvas + Web Audio), sitemap XML da JSON-LD.',
+          pfViewRel: 'Duba release →',
+          pfViewDl: 'Sauke →',
+          pfViewGh: 'Shafin GitHub →',
+          pfCustomNote: 'Ayyukan sirri da na musamman: shagunan yanar gizo, tsarin gudanarwa da duba tsaro a samunsu idan an tuntuɓa.',
           annBadge: 'SANARWA',
           annCtaDefault: 'Duba',
           annFallback: '',
@@ -1224,7 +1501,7 @@
           b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
         });
         renderAnnouncement();
-        if (soundBtn) updateSoundBtn(Boolean(soundBtn.classList.contains('needs-click')));
+        if (soundBtn) updateSoundBtn(Boolean(audioCta && !audioCta.classList.contains('hidden')));
       }
 
       document.querySelectorAll('.lang-btn').forEach(function (b) {
@@ -1265,7 +1542,7 @@
           if (cfg && cfg.announcement) {
             remoteAnnouncement = cfg.announcement;
             renderAnnouncement();
-        if (soundBtn) updateSoundBtn(Boolean(soundBtn.classList.contains('needs-click')));
+        if (soundBtn) updateSoundBtn(Boolean(audioCta && !audioCta.classList.contains('hidden')));
           }
         })
         .catch(function () {});
@@ -1352,22 +1629,33 @@
       var yearEl = document.getElementById('foot-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Cinematic Tech-Geek Boot Intro (~7.4s) + Studio Web Audio Synthesizer (Reverb + Warm Pad + Glass Pings)
+      // Xbox 360-Inspired Ring-of-Light Orb Intro (~6.8s) + Fixed Reliable Studio Web Audio
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var introEl = document.getElementById('kt-intro');
-      var matrixCanvas = document.getElementById('kt-matrix');
-      var termEl = document.getElementById('kt-term');
-      var decodeEl = document.getElementById('kt-decode-title');
+      var vortexCanvas = document.getElementById('kt-vortex');
+      var orbSphere = document.getElementById('kt-orb-sphere');
+      var ringSvg = document.getElementById('kt-ring-svg');
+      var flareEl = document.getElementById('kt-flare');
+      var shock1 = document.getElementById('kt-shock-1');
+      var shock2 = document.getElementById('kt-shock-2');
+      var wordmarkEl = document.getElementById('kt-wordmark');
+      var bootSubEl = document.getElementById('kt-boot-sub');
       var fillEl = document.getElementById('kt-boot-fill');
       var pctEl = document.getElementById('kt-boot-pct');
-      var statusEl = document.getElementById('kt-boot-status');
       var soundBtn = document.getElementById('kt-sound-btn');
-      var soundHint = document.getElementById('kt-sound-hint');
+      var audioCta = document.getElementById('kt-audio-cta');
+      var quads = [
+        document.getElementById('kt-q1'),
+        document.getElementById('kt-q2'),
+        document.getElementById('kt-q3'),
+        document.getElementById('kt-q4'),
+      ];
+
       var introRaf = null;
       var introTimers = [];
       var introActive = false;
       var soundEnabled = true;
-      var introSoundStarted = false;
+      var activeNodes = [];
       try {
         if (localStorage.getItem('novakingtech.sound') === '0') soundEnabled = false;
       } catch (e) {}
@@ -1394,30 +1682,34 @@
         if (!audioCtx) {
           audioCtx = new AC();
           var comp = audioCtx.createDynamicsCompressor();
-          comp.threshold.value = -16;
-          comp.knee.value = 18;
-          comp.ratio.value = 4;
-          comp.attack.value = 0.01;
-          comp.release.value = 0.25;
+          comp.threshold.value = -8;
+          comp.knee.value = 14;
+          comp.ratio.value = 3;
+          comp.attack.value = 0.008;
+          comp.release.value = 0.22;
 
           var masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.85;
+          masterGain.gain.value = 0.95;
           comp.connect(masterGain);
           masterGain.connect(audioCtx.destination);
           masterBus = comp;
 
-          // Lush 2.4s synthetic stereo convolution reverb
           reverbNode = audioCtx.createConvolver();
-          reverbNode.buffer = createImpulseResponse(audioCtx, 2.4, 2.6);
+          reverbNode.buffer = createImpulseResponse(audioCtx, 2.2, 2.4);
           var wetGain = audioCtx.createGain();
-          wetGain.gain.value = 0.38;
+          wetGain.gain.value = 0.34;
           reverbNode.connect(wetGain);
           wetGain.connect(masterBus);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(function () {});
-        }
         return audioCtx;
+      }
+
+      function stopAllAudio() {
+        activeNodes.forEach(function (n) {
+          try { n.stop(); } catch (e) {}
+          try { n.disconnect(); } catch (e) {}
+        });
+        activeNodes = [];
       }
 
       function updateSoundBtn(needsClick) {
@@ -1425,102 +1717,137 @@
         var dict = I18N[currentLang] || I18N.fr;
         soundBtn.textContent = soundEnabled ? (dict.soundOn || '🔊 Son ON') : (dict.soundOff || '🔇 Son OFF');
         soundBtn.classList.toggle('muted', !soundEnabled);
-        soundBtn.classList.toggle('needs-click', Boolean(soundEnabled && needsClick));
-        if (soundHint) {
-          soundHint.textContent = !soundEnabled
-            ? ''
-            : (needsClick ? (dict.soundHint || 'Cliquez pour activer l’audio cinématique synchronisé') : (dict.soundActive || 'Audio cinématique actif'));
+        if (audioCta) {
+          audioCta.classList.toggle('hidden', !(soundEnabled && needsClick));
         }
       }
 
-      // Smooth filtered synth voice routed into both dry bus and stereo reverb
-      function playPadNote(freq, t0, dur, gainPeak, filterStart, filterEnd, detuneCents) {
-        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        var oscA = audioCtx.createOscillator();
-        var oscB = audioCtx.createOscillator();
-        oscA.type = 'triangle';
-        oscB.type = 'sine';
-        oscA.frequency.setValueAtTime(freq, t0);
-        oscB.frequency.setValueAtTime(freq, t0);
-        if (detuneCents) oscA.detune.setValueAtTime(detuneCents, t0);
-
-        var filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.Q.value = 2.2;
-        filter.frequency.setValueAtTime(filterStart || 220, t0);
-        filter.frequency.exponentialRampToValueAtTime(filterEnd || 1100, t0 + dur * 0.65);
-
-        var env = audioCtx.createGain();
-        env.gain.setValueAtTime(0.0001, t0);
-        env.gain.linearRampToValueAtTime(gainPeak, t0 + Math.min(0.45, dur * 0.25));
-        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-
-        oscA.connect(filter);
-        oscB.connect(filter);
-        filter.connect(env);
-        env.connect(masterBus);
-        env.connect(reverbNode);
-        oscA.start(t0); oscB.start(t0);
-        oscA.stop(t0 + dur + 0.08); oscB.stop(t0 + dur + 0.08);
-      }
-
-      function playGlassPing(freq, delaySec, gainPeak) {
-        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        var t0 = audioCtx.currentTime + (delaySec || 0);
-        var osc = audioCtx.createOscillator();
-        var over = audioCtx.createOscillator();
-        osc.type = 'sine';
-        over.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t0);
-        over.frequency.setValueAtTime(freq * 2, t0);
-
-        var g = audioCtx.createGain();
-        var go = audioCtx.createGain();
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.linearRampToValueAtTime(gainPeak || 0.045, t0 + 0.018);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
-        go.gain.setValueAtTime(0.0001, t0);
-        go.gain.linearRampToValueAtTime((gainPeak || 0.045) * 0.28, t0 + 0.012);
-        go.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
-
-        osc.connect(g);
-        over.connect(go);
-        g.connect(masterBus);
-        g.connect(reverbNode);
-        go.connect(reverbNode);
-        osc.start(t0); over.start(t0);
-        osc.stop(t0 + 0.7); over.stop(t0 + 0.4);
-      }
-
-      function playCinematicBootScore() {
+      // FIXED: Properly await AudioContext.resume() before scheduling ANY sound!
+      function unlockAndPlayBootScore() {
         if (!soundEnabled) return;
         var ctx = ensureAudioGraph();
-        if (!ctx || ctx.state !== 'running') return;
-        if (introSoundStarted) return;
-        introSoundStarted = true;
-        var now = ctx.currentTime;
+        if (!ctx) return;
+        var schedule = function () {
+          if (!introActive || !soundEnabled || ctx.state !== 'running') return;
+          updateSoundBtn(false);
+          stopAllAudio();
+          scheduleXboxStartupScore(ctx);
+        };
+        if (ctx.state === 'running') {
+          schedule();
+        } else {
+          ctx.resume().then(schedule).catch(function () {
+            updateSoundBtn(true);
+          });
+        }
+      }
 
-        // 1) Deep warm sub-bass swell + filtered analog power-up (0.0s -> 3.6s)
-        playPadNote(65.41, now + 0.02, 3.6, 0.14, 110, 420, 0);   // C2 sub
-        playPadNote(130.81, now + 0.12, 3.4, 0.08, 180, 760, -5); // C3
-        playPadNote(196.00, now + 0.25, 3.3, 0.06, 200, 980, 6);  // G3 fifth
+      function playSynthPad(ctx, freq, t0, dur, gainPeak, fStart, fEnd, detune) {
+        var o1 = ctx.createOscillator();
+        var o2 = ctx.createOscillator();
+        o1.type = 'triangle';
+        o2.type = 'sine';
+        o1.frequency.setValueAtTime(freq, t0);
+        o2.frequency.setValueAtTime(freq, t0);
+        if (detune) o1.detune.setValueAtTime(detune, t0);
 
-        // 2) Rising shimmering harmonic lift (3.0s -> 5.6s)
-        playPadNote(146.83, now + 2.9, 2.7, 0.075, 220, 1400, -4); // D3
-        playPadNote(220.00, now + 3.2, 2.4, 0.055, 280, 1800, 5);  // A3
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.Q.value = 1.8;
+        lp.frequency.setValueAtTime(fStart || 240, t0);
+        lp.frequency.exponentialRampToValueAtTime(fEnd || 1800, t0 + dur * 0.55);
 
-        // 3) Lush studio startup chord resolve (5.7s -> 8.2s) — Dmaj9 cinematic glow
-        playPadNote(73.42, now + 5.7, 2.5, 0.14, 120, 520, 0);    // D2 deep anchor
-        playPadNote(146.83, now + 5.7, 2.4, 0.075, 320, 1600, -4); // D3
-        playPadNote(220.00, now + 5.75, 2.35, 0.06, 380, 1800, 4); // A3
-        playPadNote(277.18, now + 5.8, 2.3, 0.05, 420, 2100, -3);  // C#4
-        playPadNote(329.63, now + 5.86, 2.25, 0.05, 480, 2400, 5); // E4
-        playPadNote(369.99, now + 5.92, 2.2, 0.045, 520, 2600, 0); // F#4
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainPeak, t0 + Math.min(0.4, dur * 0.24));
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
-        // Crystalline bell halo at 100%
-        playGlassPing(587.33, 5.85, 0.042);  // D5
-        playGlassPing(880.00, 6.02, 0.032);  // A5
-        playGlassPing(1108.73, 6.2, 0.024);  // C#6
+        o1.connect(lp); o2.connect(lp); lp.connect(g);
+        g.connect(masterBus); g.connect(reverbNode);
+        o1.start(t0); o2.start(t0);
+        o1.stop(t0 + dur + 0.08); o2.stop(t0 + dur + 0.08);
+        activeNodes.push(o1, o2);
+      }
+
+      function playOrbWhoosh(ctx, t0, dur) {
+        var bufLen = Math.floor(ctx.sampleRate * dur);
+        var buf = ctx.createBuffer(2, bufLen, ctx.sampleRate);
+        for (var ch = 0; ch < 2; ch++) {
+          var d = buf.getChannelData(ch);
+          for (var i = 0; i < bufLen; i++) d[i] = Math.random() * 2 - 1;
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 2.6;
+        bp.frequency.setValueAtTime(220, t0);
+        bp.frequency.exponentialRampToValueAtTime(1650, t0 + dur * 0.52);
+        bp.frequency.exponentialRampToValueAtTime(380, t0 + dur);
+
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.16, t0 + dur * 0.42);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        src.connect(bp); bp.connect(g);
+        g.connect(masterBus); g.connect(reverbNode);
+        src.start(t0); src.stop(t0 + dur + 0.05);
+        activeNodes.push(src);
+      }
+
+      function playRingChime(ctx, freq, t0, gainPeak, dur) {
+        var o = ctx.createOscillator();
+        var oH = ctx.createOscillator();
+        o.type = 'sine'; oH.type = 'triangle';
+        o.frequency.setValueAtTime(freq, t0);
+        oH.frequency.setValueAtTime(freq * 2, t0);
+
+        var g = ctx.createGain();
+        var gh = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainPeak || 0.16, t0 + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.95));
+        gh.gain.setValueAtTime(0.0001, t0);
+        gh.gain.linearRampToValueAtTime((gainPeak || 0.16) * 0.3, t0 + 0.015);
+        gh.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.95) * 0.55);
+
+        o.connect(g); oH.connect(gh);
+        g.connect(masterBus); g.connect(reverbNode);
+        gh.connect(reverbNode);
+        o.start(t0); oH.start(t0);
+        o.stop(t0 + (dur || 0.95) + 0.05);
+        oH.stop(t0 + (dur || 0.95) * 0.6 + 0.05);
+        activeNodes.push(o, oH);
+      }
+
+      function scheduleXboxStartupScore(ctx) {
+        var now = ctx.currentTime + 0.04;
+        // 1) Swirling liquid-orb vortex whoosh + deep sub swell (0.0s -> 2.6s)
+        playOrbWhoosh(ctx, now, 2.6);
+        playSynthPad(ctx, 55.00, now, 2.8, 0.24, 90, 320, 0);    // A1 sub pulse
+        playSynthPad(ctx, 110.00, now + 0.15, 2.6, 0.14, 160, 740, -5);
+
+        // 2) 4 glowing Ring-of-Light quadrant chimes (exact sync with Q1..Q4)
+        playRingChime(ctx, 329.63, now + 1.20, 0.15, 1.0);  // E4
+        playRingChime(ctx, 415.30, now + 1.80, 0.15, 1.0);  // G#4
+        playRingChime(ctx, 493.88, now + 2.40, 0.16, 1.1);  // B4
+        playRingChime(ctx, 659.25, now + 3.00, 0.18, 1.25); // E5
+
+        // 3) Ring charge riser & whoosh into flare (3.2s -> 4.6s)
+        playOrbWhoosh(ctx, now + 3.0, 1.55);
+        playSynthPad(ctx, 164.81, now + 3.1, 1.7, 0.15, 260, 2100, 4); // E3 lift
+
+        // 4) Iconic lush console wake chord bloom (Eadd9 / Emaj9) on flare (4.5s -> 7.2s)
+        playSynthPad(ctx, 82.41, now + 4.45, 2.8, 0.24, 140, 620, 0);    // E2
+        playSynthPad(ctx, 123.47, now + 4.48, 2.7, 0.14, 220, 960, -4);  // B2
+        playSynthPad(ctx, 164.81, now + 4.50, 2.65, 0.14, 340, 1800, 4); // E3
+        playSynthPad(ctx, 207.65, now + 4.55, 2.6, 0.12, 420, 2100, -3); // G#3
+        playSynthPad(ctx, 246.94, now + 4.60, 2.55, 0.12, 480, 2300, 5); // B3
+        playSynthPad(ctx, 369.99, now + 4.66, 2.45, 0.10, 560, 2600, 0); // F#4
+        playRingChime(ctx, 987.77, now + 4.65, 0.12, 1.9);  // B5 crystalline shimmer
+        playRingChime(ctx, 1318.51, now + 4.82, 0.09, 2.0); // E6 sparkle
       }
 
       function stopIntroTimers() {
@@ -1532,37 +1859,48 @@
       function closeIntro() {
         introActive = false;
         stopIntroTimers();
+        stopAllAudio();
         if (introEl) introEl.classList.add('done');
       }
 
-      function runMatrixRain() {
-        if (!matrixCanvas) return;
-        var ctx = matrixCanvas.getContext('2d');
+      function runVortexCanvas() {
+        if (!vortexCanvas) return;
+        var ctx = vortexCanvas.getContext('2d');
         if (!ctx) return;
-        var w = matrixCanvas.width = window.innerWidth;
-        var h = matrixCanvas.height = window.innerHeight;
-        var chars = '01NOVAKINGTECH<>/{}[]#$+';
-        var colW = 18;
-        var cols = Math.ceil(w / colW);
-        var drops = [];
-        for (var i = 0; i < cols; i++) drops.push(Math.floor(Math.random() * -28));
-        var last = 0;
-        function draw(ts) {
+        var w = vortexCanvas.width = window.innerWidth;
+        var h = vortexCanvas.height = window.innerHeight;
+        var cx = w / 2, cy = h / 2;
+        var ribbons = [];
+        for (var i = 0; i < 42; i++) {
+          ribbons.push({
+            angle: (Math.PI * 2 * i) / 42,
+            dist: 90 + Math.random() * Math.max(w, h) * 0.55,
+            speed: 0.018 + Math.random() * 0.028,
+            pull: 0.45 + Math.random() * 0.85,
+            len: 0.25 + Math.random() * 0.5,
+            color: i % 3 === 0 ? 'rgba(74, 222, 128, ' : (i % 3 === 1 ? 'rgba(56, 189, 248, ' : 'rgba(226, 232, 240, '),
+            width: 1.2 + Math.random() * 2.2,
+          });
+        }
+        function draw() {
           if (!introActive) return;
-          if (ts - last > 40) {
-            last = ts;
-            ctx.fillStyle = 'rgba(5, 8, 17, 0.13)';
-            ctx.fillRect(0, 0, w, h);
-            ctx.font = '700 13px JetBrains Mono, Consolas, monospace';
-            for (var c = 0; c < drops.length; c++) {
-              var ch = chars.charAt(Math.floor(Math.random() * chars.length));
-              var x = c * colW;
-              var y = drops[c] * colW;
-              ctx.fillStyle = (c % 5 === 0) ? '#34d399' : (c % 3 === 0 ? '#818cf8' : '#38bdf8');
-              ctx.fillText(ch, x, y);
-              if (y > h && Math.random() > 0.96) drops[c] = 0;
-              drops[c]++;
+          ctx.fillStyle = 'rgba(2, 5, 11, 0.16)';
+          ctx.fillRect(0, 0, w, h);
+          for (var i = 0; i < ribbons.length; i++) {
+            var r = ribbons[i];
+            r.angle += r.speed;
+            r.dist -= r.pull;
+            if (r.dist < 56) {
+              r.dist = Math.max(w, h) * 0.58;
+              r.angle = Math.random() * Math.PI * 2;
             }
+            var a0 = r.angle - r.len;
+            var alpha = Math.min(0.75, Math.max(0.08, 1 - r.dist / (Math.max(w, h) * 0.65)));
+            ctx.beginPath();
+            ctx.strokeStyle = r.color + alpha.toFixed(2) + ')';
+            ctx.lineWidth = r.width;
+            ctx.arc(cx, cy, r.dist, a0, r.angle);
+            ctx.stroke();
           }
           introRaf = requestAnimationFrame(draw);
         }
@@ -1572,66 +1910,65 @@
       function startIntro(fromUserGesture) {
         if (reducedMotion || !introEl) return;
         stopIntroTimers();
+        stopAllAudio();
         introActive = true;
-        introSoundStarted = false;
         introEl.classList.remove('done');
-        while (termEl.firstChild) termEl.removeChild(termEl.firstChild);
+
+        // Reset all visual choreography states
+        orbSphere.classList.remove('awake');
+        ringSvg.classList.remove('spin-fast');
+        flareEl.classList.remove('burst');
+        shock1.classList.remove('pulse');
+        shock2.classList.remove('pulse');
+        wordmarkEl.classList.remove('show');
+        quads.forEach(function (q) { if (q) { q.classList.remove('on'); q.classList.remove('full'); } });
         fillEl.style.width = '0%';
         pctEl.textContent = '0%';
-        statusEl.textContent = 'BOOT // ' + new Date().getFullYear();
+        bootSubEl.textContent = 'INITIALIZING CORE';
+
+        // Trigger reflow so CSS animations replay cleanly
+        void flareEl.offsetWidth;
+
+        runVortexCanvas();
 
         if (soundEnabled) {
-          ensureAudioGraph();
-          var running = Boolean(audioCtx && audioCtx.state === 'running');
-          updateSoundBtn(!running);
-          if (running || fromUserGesture) {
-            playCinematicBootScore();
+          var ctx = ensureAudioGraph();
+          if (fromUserGesture || (ctx && ctx.state === 'running')) {
+            unlockAndPlayBootScore();
+          } else {
+            updateSoundBtn(true);
           }
         } else {
           updateSoundBtn(false);
         }
 
-        runMatrixRain();
+        // Exact Xbox 360-inspired choreography (~6.8s total)
+        introTimers.push(setTimeout(function () {
+          orbSphere.classList.add('awake');
+          bootSubEl.textContent = 'POWERING RING OF LIGHT';
+        }, 250));
 
-        // Hacker glyph decode paced across ~3.6s
-        var targetTitle = 'NOVA KING TECH';
-        var glyphs = '01X#NVKTG/_*';
-        var frame = 0;
-        var decodeIv = setInterval(function () {
-          frame++;
-          var out = '';
-          for (var i = 0; i < targetTitle.length; i++) {
-            if (targetTitle[i] === ' ') out += ' ';
-            else if (i < Math.floor(frame / 3.4)) out += targetTitle[i];
-            else out += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
-          }
-          decodeEl.textContent = out;
-          if (frame > targetTitle.length * 3.8) {
-            decodeEl.textContent = targetTitle;
-            clearInterval(decodeIv);
-          }
-        }, 72);
-        introTimers.push(decodeIv);
-
-        // Terminal boot log lines paced cleanly over ~6s with soft glassy pings
-        var lines = [
-          { t: 500, txt: '> INIT NOVA_KING_TECH.OS // NIAMEY_NE', ok: false, f: 523.25 },
-          { t: 1750, txt: '> VERIFY: FILEGUARD · RACCOURCIS · NAVIO', ok: false, f: 659.25 },
-          { t: 3150, txt: '> ENGINE: OFFLINE-FIRST · LOCAL INTEGRITY [OK]', ok: true, f: 783.99 },
-          { t: 4550, txt: '> RELEASE: ' + new Date().getFullYear() + ' EDITION · ONLINE', ok: false, f: 880.00 },
-          { t: 5750, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true, f: 1174.66 },
-        ];
-        lines.forEach(function (ln) {
+        [1200, 1800, 2400, 3000].forEach(function (ms, idx) {
           introTimers.push(setTimeout(function () {
-            var d = document.createElement('div');
-            d.className = 'kt-term-line' + (ln.ok ? ' ok' : '');
-            d.textContent = ln.txt;
-            termEl.appendChild(d);
-            playGlassPing(ln.f, 0, 0.036);
-          }, ln.t));
+            if (quads[idx]) quads[idx].classList.add('on');
+            bootSubEl.textContent = 'SECTOR ' + (idx + 1) + ' / 4 ONLINE';
+            if (idx === 0) shock1.classList.add('pulse');
+          }, ms));
         });
 
-        // Smooth progress bar over 6.4s + 1.0s chord sustain = ~7.4s total (strictly in 5-10s window!)
+        introTimers.push(setTimeout(function () {
+          quads.forEach(function (q) { if (q) q.classList.add('full'); });
+          ringSvg.classList.add('spin-fast');
+          bootSubEl.textContent = 'CHARGING NOVA CORE';
+        }, 3450));
+
+        introTimers.push(setTimeout(function () {
+          flareEl.classList.add('burst');
+          shock2.classList.add('pulse');
+          wordmarkEl.classList.add('show');
+          bootSubEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT';
+        }, 4450));
+
         var pct = 0;
         var progIv = setInterval(function () {
           pct = Math.min(100, pct + 1);
@@ -1639,11 +1976,9 @@
           pctEl.textContent = pct + '%';
           if (pct >= 100) {
             clearInterval(progIv);
-            statusEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT';
-            if (!introSoundStarted && soundEnabled) playCinematicBootScore();
-            introTimers.push(setTimeout(closeIntro, 1000));
+            introTimers.push(setTimeout(closeIntro, 950));
           }
-        }, 64);
+        }, 59); // 100 * 59ms = 5.9s + 0.95s hold = ~6.85s total
         introTimers.push(progIv);
       }
 
@@ -1653,24 +1988,28 @@
           soundEnabled = !soundEnabled;
           try { localStorage.setItem('novakingtech.sound', soundEnabled ? '1' : '0'); } catch (er) {}
           if (soundEnabled) {
-            ensureAudioGraph();
-            updateSoundBtn(false);
-            introSoundStarted = false;
-            playCinematicBootScore();
-            playGlassPing(659.25, 0, 0.04);
+            startIntro(true);
           } else {
+            stopAllAudio();
             updateSoundBtn(false);
           }
+        });
+      }
+
+      if (audioCta) {
+        audioCta.addEventListener('click', function (e) {
+          e.stopPropagation();
+          soundEnabled = true;
+          try { localStorage.setItem('novakingtech.sound', '1'); } catch (er) {}
+          startIntro(true);
         });
       }
 
       if (introEl) {
         introEl.addEventListener('click', function (e) {
           if (e.target.closest && e.target.closest('button')) return;
-          if (soundEnabled && !introSoundStarted) {
-            ensureAudioGraph();
-            updateSoundBtn(false);
-            playCinematicBootScore();
+          if (soundEnabled && audioCtx && audioCtx.state !== 'running') {
+            startIntro(true);
           }
         });
       }
