@@ -12,10 +12,10 @@
   <meta name="author" content="ALFRED JOHNNY — NOVA KING TECH" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta property="og:title" content="NOVA KING TECH — Des apps simples pour faciliter votre travail" />
-  <meta property="og:description" content="RACCOURCIS, FileGuard v2.1 et Navio : des logiciels légers et pratiques pour Windows et Android." />
+  <meta property="og:title" content="NOVA KING TECH — Logiciels fiables et pragmatiques pour Windows &amp; Android" />
+  <meta property="og:description" content="RACCOURCIS, FileGuard v2.1 et Navio : des outils conçus pour la productivité quotidienne, la clarté et la maîtrise locale de vos données." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="./nova-king-tech.svg" />
+  <link rel="icon" type="image/jpeg" href="./nova-king-tech-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -380,9 +380,10 @@
       animation: ktSpinRev 4.2s linear infinite;
     }
     .kt-emblem {
-      width: 68px; height: 68px; border-radius: 18px;
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.45), 0 0 70px rgba(99, 102, 241, 0.25);
-      animation: ktPulse 1.6s ease-in-out infinite alternate;
+      width: 82px; height: 82px; border-radius: 20px; object-fit: cover;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.45), 0 0 84px rgba(99, 102, 241, 0.28);
+      animation: ktPulse 2.2s ease-in-out infinite alternate;
     }
     @keyframes ktSpin { to { transform: rotate(360deg); } }
     @keyframes ktSpinRev { to { transform: rotate(-360deg); } }
@@ -493,7 +494,7 @@
           <path d="M104 94 A56 56 0 0 1 30 107" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <div class="kt-ring-inner"></div>
-        <img class="kt-emblem" src="./nova-king-tech.svg" alt="NOVA KING TECH" />
+        <img class="kt-emblem" src="./nova-king-tech-logo.jpg" alt="NOVA KING TECH" />
       </div>
       <div id="kt-decode-title" class="kt-title-boot">N0VA K1NG T3CH</div>
       <div id="kt-term" class="kt-term" aria-live="polite"></div>
@@ -517,7 +518,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="./">
-        <img src="./nova-king-tech.svg" alt="Logo NOVA KING TECH" />
+        <img src="./nova-king-tech-logo.jpg" alt="Logo NOVA KING TECH" />
         <span class="brand-text">
           <span class="brand-name">NOVA KING TECH</span>
           <span class="brand-sub" data-i18n="brandSub">Apps simples</span>
@@ -545,14 +546,14 @@
       <div class="container">
         <div class="hero-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span data-i18n="heroBadge">NOVA KING TECH · Niamey · Outils pratiques</span>
+          <span data-i18n="heroBadge">NOVA KING TECH · Niamey · Éditeur logiciel</span>
         </div>
         <h1>
-          <span data-i18n="heroTitleA">Des apps simples pour</span>
-          <span class="grad-text" data-i18n="heroTitleB">faciliter votre travail.</span>
+          <span data-i18n="heroTitleA">Des logiciels simples conçus pour</span>
+          <span class="grad-text" data-i18n="heroTitleB">accélérer votre travail.</span>
         </h1>
         <p data-i18n="heroDesc">
-          Nous concevons des logiciels légers, rapides et faciles à prendre en main pour Windows et Android — prêts à l'emploi pour coder, organiser vos fichiers et gagner du temps chaque jour.
+          Nous développons des outils légers, fiables et orientés usage réel pour Windows et Android — pour coder plus vite, structurer vos fichiers et découvrir des services web utiles sans complexité superflue.
         </p>
         <div class="hero-ctas">
           <a href="#apps" class="btn btn-primary" data-i18n="heroCtaApps">Découvrir nos apps</a>
@@ -616,13 +617,13 @@
               <div class="app-ver">v2.1 · ~31 Ko · Node.js LTS</div>
             </div>
             <p class="app-desc" data-i18n="fgDesc">
-              Gestionnaire de fichiers style Android pour Windows, avec filtres rapides (Apps, APK, ZIP…), Mode Administrateur sécurisé et nettoyage intelligent 100 % local.
+              Gestionnaire de fichiers local et utilitaire d'audit de stockage pour Windows. Naviguez par catégories et extensions, inspectez vos médias, détectez les doublons exacts et libérez de l'espace sans exposer vos données sensibles.
             </p>
             <ul class="app-points">
-              <li data-i18n="fgPt1">Cartes de stockage, grille de miniatures &amp; aperçu Lightbox</li>
-              <li data-i18n="fgPt2">Filtres Apps / Exe, APK, ZIP, Images, Vidéos, Code + extensions</li>
-              <li data-i18n="fgPt3">Mode Admin (UAC), verrou 3 niveaux &amp; Corbeille par défaut</li>
-              <li data-i18n="fgPt4">Détection de doublons SHA-256 &amp; export rapport .md / .json</li>
+              <li data-i18n="fgPt1">Exploration rapide : disques, miniatures, aperçu média/texte et tri multi-critères</li>
+              <li data-i18n="fgPt2">Filtrage avancé par type (Apps, APK, Archives, Médias, Code) et extension</li>
+              <li data-i18n="fgPt3">Élévation Administrateur (UAC) encadrée : verrous système et Corbeille par défaut</li>
+              <li data-i18n="fgPt4">Déduplication exacte SHA-256 et rapports exportables (.md / .json)</li>
             </ul>
             <div class="app-actions">
               <a
@@ -665,13 +666,13 @@
               <div class="app-ver" id="racc-ver">Win v1.6.2 · Android v1.6.3</div>
             </div>
             <p class="app-desc" data-i18n="raccDesc">
-              Studio de code hors ligne guidé par formulaires contextuels : produisez plus vite avec 185+ raccourcis multi-langages et 11 cours intégrés.
+              Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d'exécution embarqués et parcours pédagogiques intégrés en 4 langues.
             </p>
             <ul class="app-points">
-              <li data-i18n="raccPt1">100 % hors ligne avec moteurs embarqués (HTML, React, Python, SQLite)</li>
-              <li data-i18n="raccPt2">4 langues complètes : Français, English, العربية et Hausa</li>
-              <li data-i18n="raccPt3">Version Windows installable ou portable + APK Android</li>
-              <li data-i18n="raccPt4">Mises à jour signées via GitHub Releases</li>
+              <li data-i18n="raccPt1">Plus de 185 raccourcis multi-langages et 11 modules de cours intégrés</li>
+              <li data-i18n="raccPt2">Moteurs locaux prêts à l'emploi (HTML/JS, React, Python 3, SQLite 3)</li>
+              <li data-i18n="raccPt3">Disponible sous Windows (installateur ou portable) et Android (APK)</li>
+              <li data-i18n="raccPt4">Distribution vérifiée et mises à jour via GitHub Releases</li>
             </ul>
             <div class="app-actions">
               <div class="app-action-row">
@@ -701,13 +702,13 @@
               <div class="app-ver">v1.0.0 · 33 Ko · Android APK</div>
             </div>
             <p class="app-desc" data-i18n="navioDesc">
-              Navigateur vertical façon TikTok pour découvrir facilement des sites utiles et boutiques près de chez vous (16 régions, 170 pays).
+              Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges d'intégration web.
             </p>
             <ul class="app-points">
-              <li data-i18n="navioPt1">Défilement fluide par catégories, pays et langues</li>
-              <li data-i18n="navioPt2">Mode « Près de moi » pour trouver les boutiques locales</li>
-              <li data-i18n="navioPt3">Badges intégrables pour HTML, PHP, WordPress et React</li>
-              <li data-i18n="navioPt4">APK ultra-léger, interface simplifiée pour tous</li>
+              <li data-i18n="navioPt1">Indexation structurée : 16 régions, 170 pays et 17 catégories thématiques</li>
+              <li data-i18n="navioPt2">Recherche de proximité volontaire pour localiser les services de votre zone</li>
+              <li data-i18n="navioPt3">Extraits de badge vérifiés et sécurisés (HTML, PHP, WordPress, React)</li>
+              <li data-i18n="navioPt4">Application Android légère (33 Ko) conçue pour les connexions mobiles</li>
             </ul>
             <div class="app-actions">
               <a
@@ -819,63 +820,63 @@
       var I18N = {
         fr: {
           dir: 'ltr',
-          brandSub: 'Apps simples',
-          navApps: 'Applications',
-          navWhy: 'Pourquoi',
+          brandSub: 'Logiciels',
+          navApps: 'Catalogue',
+          navWhy: 'Approche',
           navContact: 'Contact',
-          heroBadge: 'NOVA KING TECH · Niamey · Outils pratiques',
-          heroTitleA: 'Des apps simples pour',
-          heroTitleB: 'faciliter votre travail.',
-          heroDesc: 'Nous concevons des logiciels légers, rapides et faciles à prendre en main pour Windows et Android — prêts à l’emploi pour coder, organiser vos fichiers et gagner du temps chaque jour.',
-          heroCtaApps: 'Découvrir nos apps',
-          heroCtaWa: 'Discuter sur WhatsApp',
-          statApps: 'Apps publiées',
-          statLocal: 'Hors ligne & local',
+          heroBadge: 'NOVA KING TECH · Niamey · Éditeur logiciel',
+          heroTitleA: 'Des logiciels simples conçus pour',
+          heroTitleB: 'accélérer votre travail.',
+          heroDesc: 'Nous développons des outils légers, fiables et orientés usage réel pour Windows et Android — pour coder plus vite, structurer vos fichiers et découvrir des services web utiles sans complexité superflue.',
+          heroCtaApps: 'Explorer le catalogue',
+          heroCtaWa: 'Contacter sur WhatsApp',
+          statApps: 'Applications actives',
+          statLocal: 'Exécution locale',
           statLangs: 'Langues (FR/EN/AR/HA)',
           statFree: 'Accès gratuit',
-          appsKicker: 'CATALOGUE',
-          appsTitle: 'Nos applications prêtes à télécharger',
-          appsDesc: 'Chaque outil résout un besoin précis sans surcharge ni complexité inutile.',
+          appsKicker: 'CATALOGUE PRODUITS',
+          appsTitle: 'Des outils ciblés, prêts pour la production',
+          appsDesc: 'Chaque application répond à un besoin métier concret avec une empreinte système réduite.',
           fltAll: 'Toutes',
           badgeNew: 'Nouveau',
           badgeNew2: 'Mobile',
-          fgDesc: 'Gestionnaire de fichiers style Android pour Windows, avec filtres rapides (Apps, APK, ZIP…), Mode Administrateur sécurisé et nettoyage intelligent 100 % local.',
-          fgPt1: 'Cartes de stockage, grille de miniatures & aperçu Lightbox',
-          fgPt2: 'Filtres Apps / Exe, APK, ZIP, Images, Vidéos, Code + extensions',
-          fgPt3: 'Mode Admin (UAC), verrou 3 niveaux & Corbeille par défaut',
-          fgPt4: 'Détection de doublons SHA-256 & export rapport .md / .json',
+          fgDesc: 'Gestionnaire de fichiers local et utilitaire d’audit de stockage pour Windows. Naviguez par catégories et extensions, inspectez vos médias, détectez les doublons exacts et libérez de l’espace sans exposer vos données sensibles.',
+          fgPt1: 'Exploration rapide : disques, miniatures, aperçu média/texte et tri multi-critères',
+          fgPt2: 'Filtrage avancé par type (Apps, APK, Archives, Médias, Code) et extension',
+          fgPt3: 'Élévation Administrateur (UAC) encadrée : verrous système et Corbeille par défaut',
+          fgPt4: 'Déduplication exacte SHA-256 et rapports exportables (.md / .json)',
           fgDlBtn: 'Télécharger FileGuard v2.1 (.zip)',
           fgNotesBtn: 'Notes de version & SHA-256',
           fgNote: 'Extrayez puis lancez FileGuard.bat ou FileGuard_Admin.bat',
-          raccDesc: 'Studio de code hors ligne guidé par formulaires contextuels : produisez plus vite avec 185+ raccourcis multi-langages et 11 cours intégrés.',
-          raccPt1: '100 % hors ligne avec moteurs embarqués (HTML, React, Python, SQLite)',
-          raccPt2: '4 langues complètes : Français, English, العربية et Hausa',
-          raccPt3: 'Version Windows installable ou portable + APK Android',
-          raccPt4: 'Mises à jour signées via GitHub Releases',
-          raccSetupBtn: 'Win Setup',
-          raccPortBtn: 'Win Portable',
-          raccApkBtn: 'Télécharger APK Android v1.6.3',
-          navioDesc: 'Navigateur vertical façon TikTok pour découvrir facilement des sites utiles et boutiques près de chez vous (16 régions, 170 pays).',
-          navioPt1: 'Défilement fluide par catégories, pays et langues',
-          navioPt2: 'Mode « Près de moi » pour trouver les boutiques locales',
-          navioPt3: 'Badges intégrables pour HTML, PHP, WordPress et React',
-          navioPt4: 'APK ultra-léger, interface simplifiée pour tous',
-          navioApkBtn: 'Télécharger Navio APK',
-          navioNotesBtn: 'Voir la release GitHub',
-          whyKicker: 'NOTRE APPROCHE',
-          whyTitle: 'Pensé pour travailler sans se compliquer la vie',
-          p1Title: 'Simple dès la première minute',
-          p1Desc: 'Des interfaces claires, sans réglages inutiles : vous ouvrez l’outil, vous voyez l’essentiel, vous avancez.',
-          p2Title: 'Léger, hors ligne & sécurisé',
-          p2Desc: 'Priorité au fonctionnement local : vos fichiers et mots de passe restent sur votre appareil, jamais envoyés ailleurs.',
-          p3Title: 'Évolutions rapides & support direct',
-          p3Desc: 'Besoin d’une fonction ou d’une app sur mesure pour votre activité ? Contact direct sur WhatsApp ou GitHub.',
+          raccDesc: 'Environnement de développement hors ligne conçu pour accélérer la production de code. Formulaires contextuels guidés, moteurs d’exécution embarqués et parcours pédagogiques intégrés en 4 langues.',
+          raccPt1: 'Plus de 185 raccourcis multi-langages et 11 modules de cours intégrés',
+          raccPt2: 'Moteurs locaux prêts à l’emploi (HTML/JS, React, Python 3, SQLite 3)',
+          raccPt3: 'Disponible sous Windows (installateur ou portable) et Android (APK)',
+          raccPt4: 'Distribution vérifiée et mises à jour via GitHub Releases',
+          raccSetupBtn: 'Installateur Win',
+          raccPortBtn: 'Version Portable',
+          raccApkBtn: 'Télécharger Android APK v1.6.3',
+          navioDesc: 'Navigateur de découverte web au format vertical plein écran. Explorez des plateformes vérifiées et des commerces locaux classés par pays, région et catégorie — avec géolocalisation volontaire et badges d’intégration web.',
+          navioPt1: 'Indexation structurée : 16 régions, 170 pays et 17 catégories thématiques',
+          navioPt2: 'Recherche de proximité volontaire pour localiser les services de votre zone',
+          navioPt3: 'Extraits de badge vérifiés et sécurisés (HTML, PHP, WordPress, React)',
+          navioPt4: 'Application Android légère (33 Ko) conçue pour les connexions mobiles',
+          navioApkBtn: 'Télécharger Navio APK v1.0.0',
+          navioNotesBtn: 'Détails de la release GitHub',
+          whyKicker: 'EXIGENCE TECHNIQUE',
+          whyTitle: 'Conçu pour la fiabilité au quotidien',
+          p1Title: 'Clarté immédiate',
+          p1Desc: 'Des interfaces épurées orientées tâche : aucune configuration superflue, accès direct aux fonctions essentielles.',
+          p2Title: 'Maîtrise locale & sécurité',
+          p2Desc: 'Exécution hors ligne prioritaire : vos fichiers, identifiants et documents demeurent strictement sur votre poste.',
+          p3Title: 'Support direct & itérations rapides',
+          p3Desc: 'Un besoin spécifique pour votre activité ou votre équipe ? Échange direct avec le développeur via WhatsApp ou GitHub.',
           contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
-          contactTitle: 'Une idée d’outil pour faciliter votre travail ?',
-          contactDesc: 'Développeur indépendant basé à Niamey (Niger). NOVA KING TECH publie des apps utilitaires prêtes à l’emploi et réalise aussi des applications web, mobiles et desktop simples et fiables.',
+          contactTitle: 'Un projet logiciel pour votre activité ?',
+          contactDesc: 'Studio indépendant basé à Niamey (Niger). NOVA KING TECH conçoit des utilitaires publics et accompagne le développement d’applications web, mobiles et desktop sur mesure.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
-          issueBtn: 'Signaler un bug / proposer une idée',
-          footSub: 'Des apps simples pour faciliter le travail',
+          issueBtn: 'Signaler un incident / proposer une évolution',
+          footSub: 'Solutions logicielles simples et fiables',
           footFeedback: 'Retours',
           modalTitle: 'Préparation du téléchargement',
           dlNow: 'Télécharger maintenant',
@@ -885,73 +886,73 @@
           introReady: 'SYSTÈME PRÊT',
           soundOn: '🔊 Son ON',
           soundOff: '🔇 Son OFF',
-          soundHint: 'Touchez l’écran pour activer l’audio synchro',
-          soundActive: 'Audio spatial synchro actif',
+          soundHint: 'Cliquez pour activer l’audio cinématique synchronisé',
+          soundActive: 'Audio cinématique actif',
           annBadge: 'INFO',
           annCtaDefault: 'Voir',
           annFallback: '',
           waitMsg: function (s) { return 'Votre téléchargement démarre dans ' + s + ' s...'; },
-          readyMsg: 'Téléchargement lancé ! Cliquez ci-dessous si besoin.',
+          readyMsg: 'Téléchargement lancé. Utilisez le bouton ci-dessous si nécessaire.',
         },
         en: {
           dir: 'ltr',
-          brandSub: 'Simple apps',
-          navApps: 'Apps',
-          navWhy: 'Why us',
+          brandSub: 'Software',
+          navApps: 'Catalog',
+          navWhy: 'Approach',
           navContact: 'Contact',
-          heroBadge: 'NOVA KING TECH · Niamey · Practical tools',
-          heroTitleA: 'Simple apps built to',
-          heroTitleB: 'make work easier.',
-          heroDesc: 'We build lightweight, fast, easy-to-use software for Windows and Android — ready to help you code, organize files, and save time every day.',
-          heroCtaApps: 'Explore our apps',
-          heroCtaWa: 'Chat on WhatsApp',
+          heroBadge: 'NOVA KING TECH · Niamey · Software Publisher',
+          heroTitleA: 'Simple software engineered to',
+          heroTitleB: 'accelerate your work.',
+          heroDesc: 'We build lightweight, reliable, real-world tools for Windows and Android — to write code faster, organize local storage with confidence, and discover verified web services.',
+          heroCtaApps: 'Browse catalog',
+          heroCtaWa: 'Contact on WhatsApp',
           statApps: 'Published apps',
-          statLocal: 'Offline & local',
+          statLocal: 'Local execution',
           statLangs: 'Languages (FR/EN/AR/HA)',
           statFree: 'Free access',
-          appsKicker: 'CATALOG',
-          appsTitle: 'Ready-to-download applications',
-          appsDesc: 'Each tool solves one real problem cleanly, without bloat or friction.',
+          appsKicker: 'PRODUCT CATALOG',
+          appsTitle: 'Focused tools ready for daily work',
+          appsDesc: 'Every application solves a concrete operational problem with a minimal footprint.',
           fltAll: 'All',
           badgeNew: 'New',
           badgeNew2: 'Mobile',
-          fgDesc: 'Android-style file manager for Windows with fast type filters (Apps, APK, ZIP…), safe Admin mode, and 100% local smart cleanup.',
-          fgPt1: 'Storage cards, thumbnail grid & Lightbox preview',
-          fgPt2: 'Filter Apps / Exe, APK, ZIP, Images, Videos, Code + extensions',
-          fgPt3: 'Admin mode (UAC), 3-tier locks & Recycle Bin by default',
-          fgPt4: 'Exact SHA-256 duplicate finder & .md / .json reports',
+          fgDesc: 'Local file manager and storage audit utility for Windows. Browse by category and extension, preview media safely, detect exact duplicates, and reclaim disk space without exposing sensitive files.',
+          fgPt1: 'Fast navigation: drives, image thumbnails, media/text preview and sorting',
+          fgPt2: 'Smart filtering by type (Apps, APK, Archives, Media, Code) and extension',
+          fgPt3: 'Controlled Admin elevation (UAC): system locks and Recycle Bin by default',
+          fgPt4: 'Exact SHA-256 deduplication and exportable audit reports (.md / .json)',
           fgDlBtn: 'Download FileGuard v2.1 (.zip)',
           fgNotesBtn: 'Release notes & SHA-256',
           fgNote: 'Extract then run FileGuard.bat or FileGuard_Admin.bat',
-          raccDesc: 'Offline coding studio guided by smart forms: build faster with 185+ multi-language shortcuts and 11 built-in courses.',
-          raccPt1: '100% offline with bundled engines (HTML, React, Python, SQLite)',
-          raccPt2: '4 full languages: French, English, Arabic & Hausa',
-          raccPt3: 'Windows Setup or Portable + Android APK',
-          raccPt4: 'Signed updates via GitHub Releases',
-          raccSetupBtn: 'Win Setup',
+          raccDesc: 'Offline development environment built to accelerate code creation. Guided contextual forms, embedded execution runtimes, and structured learning tracks in 4 languages.',
+          raccPt1: '185+ multi-language shortcuts and 11 built-in learning modules',
+          raccPt2: 'Ready-to-run local engines (HTML/JS, React, Python 3, SQLite 3)',
+          raccPt3: 'Available for Windows (installer or portable) and Android (APK)',
+          raccPt4: 'Verified distribution and updates via GitHub Releases',
+          raccSetupBtn: 'Win Installer',
           raccPortBtn: 'Win Portable',
           raccApkBtn: 'Download Android APK v1.6.3',
-          navioDesc: 'Vertical TikTok-style browser to discover useful websites and local shops near you (16 regions, 170 countries).',
-          navioPt1: 'Smooth scrolling by category, country & language',
-          navioPt2: '“Near me” mode to discover local shops',
-          navioPt3: 'Embeddable badges for HTML, PHP, WordPress & React',
-          navioPt4: 'Ultra-lightweight APK, simplified for everyone',
-          navioApkBtn: 'Download Navio APK',
-          navioNotesBtn: 'View GitHub release',
-          whyKicker: 'OUR APPROACH',
-          whyTitle: 'Built to get work done without the hassle',
-          p1Title: 'Simple from minute one',
-          p1Desc: 'Clear interfaces without unnecessary settings: open the app, see what matters, get moving.',
-          p2Title: 'Lightweight, offline & private',
-          p2Desc: 'Local-first design: your files and secrets stay on your device, never uploaded anywhere.',
-          p3Title: 'Fast updates & direct support',
-          p3Desc: 'Need a feature or a custom app for your work? Reach out directly on WhatsApp or GitHub.',
+          navioDesc: 'Full-screen vertical web discovery browser. Explore verified platforms and local businesses organized by country, region, and category — with opt-in geolocation and secure embeddable badges.',
+          navioPt1: 'Structured directory: 16 regions, 170 countries and 17 categories',
+          navioPt2: 'Opt-in proximity lookup to surface services near your area',
+          navioPt3: 'Verified, hardened badge snippets (HTML, PHP, WordPress, React)',
+          navioPt4: 'Lightweight Android APK (33 KB) tuned for mobile connections',
+          navioApkBtn: 'Download Navio APK v1.0.0',
+          navioNotesBtn: 'View GitHub release details',
+          whyKicker: 'ENGINEERING PRINCIPLES',
+          whyTitle: 'Designed for everyday reliability',
+          p1Title: 'Immediate clarity',
+          p1Desc: 'Clean, task-focused interfaces with zero unnecessary setup — open the tool and execute directly.',
+          p2Title: 'Local control & privacy',
+          p2Desc: 'Offline-first architecture: your files, credentials, and documents stay strictly on your device.',
+          p3Title: 'Direct support & fast iteration',
+          p3Desc: 'Need tailored tooling for your team or workflow? Reach the developer directly via WhatsApp or GitHub.',
           contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
-          contactTitle: 'Need a simple tool to speed up your workflow?',
-          contactDesc: 'Independent developer based in Niamey (Niger). NOVA KING TECH publishes ready-to-use utility apps and builds simple, reliable web, mobile and desktop software.',
+          contactTitle: 'Planning a software tool for your operations?',
+          contactDesc: 'Independent studio based in Niamey (Niger). NOVA KING TECH publishes utility software and delivers dependable custom web, mobile, and desktop applications.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
-          issueBtn: 'Report a bug / suggest an idea',
-          footSub: 'Simple apps to make work easier',
+          issueBtn: 'Report an issue / request a feature',
+          footSub: 'Simple, reliable software solutions',
           footFeedback: 'Feedback',
           modalTitle: 'Preparing download',
           dlNow: 'Download now',
@@ -961,73 +962,73 @@
           introReady: 'SYSTEM READY',
           soundOn: '🔊 Sound ON',
           soundOff: '🔇 Sound OFF',
-          soundHint: 'Tap anywhere to enable synced audio',
-          soundActive: 'Synced spatial audio active',
+          soundHint: 'Click anywhere to enable synced cinematic audio',
+          soundActive: 'Cinematic audio active',
           annBadge: 'INFO',
           annCtaDefault: 'Open',
           annFallback: '',
           waitMsg: function (s) { return 'Your download starts in ' + s + ' s...'; },
-          readyMsg: 'Download started! Click below if needed.',
+          readyMsg: 'Download initiated. Use the button below if needed.',
         },
         ar: {
           dir: 'rtl',
-          brandSub: 'تطبيقات بسيطة',
-          navApps: 'التطبيقات',
-          navWhy: 'لماذا نحن',
+          brandSub: 'برمجيات',
+          navApps: 'الكتالوج',
+          navWhy: 'المنهجية',
           navContact: 'تواصل',
-          heroBadge: 'NOVA KING TECH · نيامي · أدوات عملية',
-          heroTitleA: 'تطبيقات بسيطة',
-          heroTitleB: 'لتسهيل عملك اليومي.',
-          heroDesc: 'نطور برامج خفيفة وسريعة وسهلة الاستخدام لأنظمة Windows و Android — جاهزة للبرمجة وتنظيم الملفات وتوفير وقتك كل يوم.',
-          heroCtaApps: 'استكشف التطبيقات',
+          heroBadge: 'NOVA KING TECH · نيامي · تطوير برمجيات',
+          heroTitleA: 'برمجيات عملية مصممة',
+          heroTitleB: 'لتسريع عملك اليومي.',
+          heroDesc: 'نطور أدوات خفيفة وموثوقة وموجهة للاستخدام الفعلي على Windows و Android — للبرمجة السريعة وتنظيم الملفات محلياً واكتشاف الخدمات الرقمية الموثوقة.',
+          heroCtaApps: 'استعرض الكتالوج',
           heroCtaWa: 'تواصل عبر واتساب',
           statApps: 'تطبيقات منشورة',
-          statLocal: 'دون إنترنت ومحلي',
+          statLocal: 'تشغيل محلي',
           statLangs: 'لغات (FR/EN/AR/HA)',
           statFree: 'مجاني',
-          appsKicker: 'الكتالوج',
-          appsTitle: 'تطبيقاتنا الجاهزة للتحميل',
-          appsDesc: 'كل أداة تحل حاجة محددة بوضوح ودون تعقيد.',
+          appsKicker: 'كتالوج المنتجات',
+          appsTitle: 'أدوات متخصصة جاهزة للعمل اليومي',
+          appsDesc: 'يعالج كل تطبيق حاجة تشغيلية واضحة بأقل استهلاك للموارد.',
           fltAll: 'الكل',
           badgeNew: 'جديد',
           badgeNew2: 'موبايل',
-          fgDesc: 'مدير ملفات بأسلوب أندرويد لويندوز مع تصفية سريعة (Apps, APK, ZIP…) ووضع مسؤول آمن وتنظيف ذكي محلي 100٪.',
-          fgPt1: 'بطاقات التخزين، شبكة الصور المصغرة ومعاينة سريعة',
-          fgPt2: 'تصفية التطبيقات، APK، ZIP، الصور، الفيديو والكود',
-          fgPt3: 'وضع المسؤول (UAC)، حماية 3 مستويات وسلة المحذوفات',
-          fgPt4: 'كشف الملفات المكررة SHA-256 وتقارير .md / .json',
+          fgDesc: 'مدير ملفات محلي وأداة تدقيق للتخزين على Windows. تصفح حسب الفئة والامتداد، وعاين الوسائط بأمان، واكتشف الملفات المكررة بدقة دون كشف ملفاتك الحساسة.',
+          fgPt1: 'تصفح سريع: الأقراص، المصغرات، معاينة الوسائط والنصوص والفرز',
+          fgPt2: 'تصفية متقدمة حسب النوع (تطبيقات، APK، أرشيف، وسائط، كود) والامتداد',
+          fgPt3: 'صلاحيات المسؤول (UAC) المنظمة: أقفال النظام وسلة المحذوفات افتراضياً',
+          fgPt4: 'كشف التكرار بدقة SHA-256 وتقارير قابلة للتصدير (.md / .json)',
           fgDlBtn: 'تحميل FileGuard v2.1 (.zip)',
           fgNotesBtn: 'ملاحظات الإصدار و SHA-256',
           fgNote: 'فك الضغط ثم شغّل FileGuard.bat أو FileGuard_Admin.bat',
-          raccDesc: 'استوديو برمجة يعمل بدون إنترنت مع أكثر من 185 اختصاراً و11 درساً مدمجاً.',
-          raccPt1: 'يعمل 100٪ بدون إنترنت (HTML, React, Python, SQLite)',
-          raccPt2: '4 لغات كاملة: الفرنسية، الإنجليزية، العربية والهوسا',
-          raccPt3: 'نسخة ويندوز (تثبيت أو محمولة) + APK لأندرويد',
-          raccPt4: 'تحديثات موقعة عبر GitHub Releases',
-          raccSetupBtn: 'تثبيت Win',
+          raccDesc: 'بيئة تطوير تعمل بدون إنترنت لتسريع إنتاج الشيفرة البرمجية عبر نماذج تفاعلية موجهة ومحركات تشغيل مدمجة ووحدات تعليمية بـ 4 لغات.',
+          raccPt1: 'أكثر من 185 اختصاراً متعدد اللغات و11 وحدة تعليمية مدمجة',
+          raccPt2: 'محركات محلية جاهزة للتشغيل (HTML/JS, React, Python 3, SQLite 3)',
+          raccPt3: 'متاح لأنظمة Windows (مثبت أو محمول) و Android (APK)',
+          raccPt4: 'توزيع موثوق وتحديثات عبر GitHub Releases',
+          raccSetupBtn: 'مثبت Windows',
           raccPortBtn: 'نسخة محمولة',
-          raccApkBtn: 'تحميل APK أندرويد v1.6.3',
-          navioDesc: 'متصفح عمودي سريع لاكتشاف المواقع المفيدة والمتاجر القريبة منك (16 منطقة و170 دولة).',
-          navioPt1: 'تصفح سلس حسب الفئات والدول واللغات',
-          navioPt2: 'ميزة «بالقرب مني» لاكتشاف المتاجر المحلية',
-          navioPt3: 'شارات قابلة للتضمين لمواقع HTML و PHP و WordPress و React',
-          navioPt4: 'تطبيق APK خفيف جداً وسهل للجميع',
-          navioApkBtn: 'تحميل Navio APK',
-          navioNotesBtn: 'عرض الإصدار على GitHub',
-          whyKicker: 'نهجنا',
-          whyTitle: 'مصمم للعمل بسهولة وبدون تعقيد',
-          p1Title: 'بسيط من اللحظة الأولى',
-          p1Desc: 'واجهات واضحة بدون إعدادات زائدة: افتح التطبيق وأنجز عملك فوراً.',
-          p2Title: 'خفيف، محلي وآمن',
-          p2Desc: 'ملفاتك تبقى على جهازك فقط ولا تُرسل إلى أي مكان.',
-          p3Title: 'تطوير سريع ودعم مباشر',
-          p3Desc: 'هل تحتاج أداة خاصة لعملك؟ تواصل معنا مباشرة عبر واتساب أو GitHub.',
+          raccApkBtn: 'تحميل Android APK v1.6.3',
+          navioDesc: 'متصفح عمودي بملء الشاشة لاكتشاف المنصات الموثوقة والمتاجر المحلية المصنفة حسب الدولة والمنطقة والفئة، مع تحديد موقع اختياري وشارات تضمين آمنة.',
+          navioPt1: 'فهرسة منظمة: 16 منطقة، 170 دولة و17 فئة موضوعية',
+          navioPt2: 'بحث اختياري عن الخدمات والمتاجر القريبة من موقعك',
+          navioPt3: 'أكواد شارات محمية وموثقة (HTML, PHP, WordPress, React)',
+          navioPt4: 'تطبيق Android خفيف (33 كيلوبايت) مناسب لشبكات الجوال',
+          navioApkBtn: 'تحميل Navio APK v1.0.0',
+          navioNotesBtn: 'تفاصيل الإصدار على GitHub',
+          whyKicker: 'المعايير الهندسية',
+          whyTitle: 'مصمم للاعتمادية اليومية',
+          p1Title: 'وضوح فوري',
+          p1Desc: 'واجهات نقية تركز على المهمة مباشرة دون إعدادات زائدة أو تعقيد.',
+          p2Title: 'تحكم محلي وخصوصية',
+          p2Desc: 'أولوية للتشغيل دون إنترنت: ملفاتك وبياناتك تبقى بالكامل على جهازك.',
+          p3Title: 'دعم مباشر وتطوير مستمر',
+          p3Desc: 'هل يحتاج فريقك إلى أداة مخصصة؟ تواصل مباشرة مع المطور عبر واتساب أو GitHub.',
           contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
-          contactTitle: 'لديك فكرة أداة لتسهيل عملك؟',
-          contactDesc: 'مطور مستقل في نيامي (النيجر). يقدم NOVA KING TECH تطبيقات عملية جاهزة ويطور تطبيقات ويب وموبايل وسطح مكتب بسيطة وموثوقة.',
+          contactTitle: 'هل تخطط لمشروع برمجي لعملك؟',
+          contactDesc: 'استوديو مستقل في نيامي (النيجر). يصدر NOVA KING TECH أدوات عملية ويطور تطبيقات ويب وموبايل وسطح مكتب مخصصة وموثوقة.',
           waBtn: 'واتساب · +227 84 09 38 14',
-          issueBtn: 'إبلاغ عن خطأ / اقتراح فكرة',
-          footSub: 'تطبيقات بسيطة لتسهيل العمل',
+          issueBtn: 'إبلاغ عن مشكلة / اقتراح ميزة',
+          footSub: 'حلول برمجية بسيطة وموثوقة',
           footFeedback: 'الملاحظات',
           modalTitle: 'جارٍ تجهيز التحميل',
           dlNow: 'تحميل الآن',
@@ -1037,73 +1038,73 @@
           introReady: 'النظام جاهز',
           soundOn: '🔊 الصوت ON',
           soundOff: '🔇 الصوت OFF',
-          soundHint: 'المس الشاشة لتفعيل الصوت المتزامن',
-          soundActive: 'الصوت المتزامن مفعل',
+          soundHint: 'انقر في أي مكان لتفعيل الصوت السينمائي المتزامن',
+          soundActive: 'الصوت السينمائي مفعل',
           annBadge: 'إعلان',
           annCtaDefault: 'عرض',
           annFallback: '',
           waitMsg: function (s) { return 'سيبدأ التحميل خلال ' + s + ' ث...'; },
-          readyMsg: 'بدأ التحميل! اضغط الزر أدناه عند الحاجة.',
+          readyMsg: 'بدأ التحميل. استخدم الزر أدناه عند الحاجة.',
         },
         ha: {
           dir: 'ltr',
-          brandSub: 'Manhajoji masu sauƙi',
-          navApps: 'Manhajoji',
-          navWhy: 'Dalili',
+          brandSub: 'Manhajoji',
+          navApps: 'Kundin',
+          navWhy: 'Manufa',
           navContact: 'Tuntuɓa',
-          heroBadge: 'NOVA KING TECH · Niamey · Kayan aiki masu amfani',
+          heroBadge: 'NOVA KING TECH · Niamey · Ginin manhajoji',
           heroTitleA: 'Manhajoji masu sauƙi don',
-          heroTitleB: 'sauƙaƙe aikinka.',
-          heroDesc: 'Muna ƙirƙirar manhajoji marasa nauyi, masu sauri kuma masu sauƙin amfani don Windows da Android — don code, tsara fayiloli da adana lokaci kowace rana.',
-          heroCtaApps: 'Duba manhajojinmu',
-          heroCtaWa: 'Yi magana ta WhatsApp',
+          heroTitleB: 'hanzarta aikinka.',
+          heroDesc: 'Muna gina kayan aiki marasa nauyi, masu inganci don Windows da Android — don rubuta code cikin sauri, tsara fayiloli da gano amintattun shafuka ba tare da wahala ba.',
+          heroCtaApps: 'Duba kundin manhajoji',
+          heroCtaWa: 'Tuntuɓa ta WhatsApp',
           statApps: 'Manhajoji',
-          statLocal: 'Ba tare da intanet ba',
+          statLocal: 'Aiki a na’ura',
           statLangs: 'Harsuna (FR/EN/AR/HA)',
           statFree: 'Kyauta',
-          appsKicker: 'JERIN MANHAJOJI',
-          appsTitle: 'Manhajojinmu masu saukewa nan take',
-          appsDesc: 'Kowace manhaja tana magance matsala ɗaya kai tsaye ba tare da rikitarwa ba.',
+          appsKicker: 'KUNDIN KAYAYYAKI',
+          appsTitle: 'Kayan aiki a shirye don aikin yau da kullum',
+          appsDesc: 'Kowace manhaja tana warware matsala ta hakika ba tare da cin ƙarfin na’ura ba.',
           fltAll: 'Duka',
           badgeNew: 'Sabo',
           badgeNew2: 'Waya',
-          fgDesc: 'Manhajar sarrafa fayiloli kamar Android don Windows, tare da tacewa (Apps, APK, ZIP…), yanayin Admin mai tsaro da tsaftacewa 100% a kwamfuta.',
-          fgPt1: 'Katin ajiya, hotuna ƙanana da dubawa cikin sauƙi',
-          fgPt2: 'Tace Apps / Exe, APK, ZIP, Hotuna, Bidiyo, Code',
-          fgPt3: 'Yanayin Admin (UAC), kariya mataki 3 & kwandon shara',
-          fgPt4: 'Gano fayiloli iri ɗaya SHA-256 & rahoton .md / .json',
+          fgDesc: 'Manhajar sarrafa fayiloli da binciken ma’ajiya don Windows. Bincika ta rukuni da ƙarshen suna, duba hotuna cikin aminci, gano fayiloli iri ɗaya kuma ka ƙara sarari ba tare da fallasa sirrinka ba.',
+          fgPt1: 'Bincike mai sauri: diski, hotuna ƙanana, duba media/rubutu da tsarawa',
+          fgPt2: 'Tacewa ta nau’i (Apps, APK, Archives, Media, Code) da extension',
+          fgPt3: 'Yanayin Admin (UAC) mai tsaro: makullin tsari da kwandon shara',
+          fgPt4: 'Gano kwafi iri ɗaya SHA-256 da fitar da rahoto (.md / .json)',
           fgDlBtn: 'Sauke FileGuard v2.1 (.zip)',
           fgNotesBtn: 'Bayani & SHA-256',
-          fgNote: 'Bude ZIP sannan ka buɗe FileGuard.bat ko FileGuard_Admin.bat',
-          raccDesc: 'Wurin rubuta code ba tare da intanet ba: gajerun hanyoyi 185+ da darussa 11 a ciki.',
-          raccPt1: '100% offline (HTML, React, Python, SQLite)',
-          raccPt2: 'Harsuna 4: Faransanci, Turanci, Larabci & Hausa',
-          raccPt3: 'Windows Setup ko Portable + Android APK',
-          raccPt4: 'Sabuntawa masu tsaro ta GitHub Releases',
+          fgNote: 'Fidda ZIP sannan ka buɗe FileGuard.bat ko FileGuard_Admin.bat',
+          raccDesc: 'Wurin rubuta code ba tare da intanet ba don hanzarta aiki. Fom masu ja-goranci, injunan gudanarwa a ciki da darussa a harsuna 4.',
+          raccPt1: 'Gajerun hanyoyi 185+ da darussa 11 masu tsari a ciki',
+          raccPt2: 'Injunan aiki a shirye (HTML/JS, React, Python 3, SQLite 3)',
+          raccPt3: 'Akwai na Windows (Setup ko Portable) da Android (APK)',
+          raccPt4: 'Rarrabawa da sabuntawa masu tsaro ta GitHub Releases',
           raccSetupBtn: 'Win Setup',
           raccPortBtn: 'Win Portable',
           raccApkBtn: 'Sauke Android APK v1.6.3',
-          navioDesc: 'Binciken yanar gizo kamar TikTok don gano shafuka da shaguna kusa da kai (yankuna 16, ƙasashe 170).',
-          navioPt1: 'Gungurawa mai laushi ta rukuni, ƙasa da harshe',
-          navioPt2: 'Yanayin « Kusa da ni » don gano shagunan gida',
-          navioPt3: 'Badge don shafukan HTML, PHP, WordPress da React',
-          navioPt4: 'APK mai sauƙi ƙwarai don kowa',
-          navioApkBtn: 'Sauke Navio APK',
-          navioNotesBtn: 'Duba release a GitHub',
-          whyKicker: 'HANYARMU',
-          whyTitle: 'An gina don aiki cikin sauƙi ba tare da wahala ba',
-          p1Title: 'Mai sauƙi tun farko',
-          p1Desc: 'Tsari mai kyau ba tare da saituna masu yawa ba: buɗe manhaja ka fara aiki nan take.',
-          p2Title: 'Mara nauyi, offline & mai tsaro',
-          p2Desc: 'Fayilolinka suna nan a na’urarka kawai, ba a tura su ko ina.',
-          p3Title: 'Sabuntawa & taimako kai tsaye',
-          p3Desc: 'Kana buƙatar manhaja ta musamman don aikinka? Tuntuɓe mu ta WhatsApp ko GitHub.',
+          navioDesc: 'Manhajar binciken shafukan yanar gizo a tsaye. Gano amintattun shafuka da shagunan gida da aka tsara ta ƙasa, yanki da rukuni — tare da zaɓin gano wuri da badge masu tsaro.',
+          navioPt1: 'Tsari mai kyau: yankuna 16, ƙasashe 170 da rukunai 17',
+          navioPt2: 'Binciken kusa da kai na zaɓi don gano ayyukan yankinka',
+          navioPt3: 'Lambar badge amintacciya don HTML, PHP, WordPress da React',
+          navioPt4: 'Android APK mai sauƙi (33 KB) don hanyoyin waya',
+          navioApkBtn: 'Sauke Navio APK v1.0.0',
+          navioNotesBtn: 'Duba bayanin release a GitHub',
+          whyKicker: 'ƘA’IDOJIN AIKI',
+          whyTitle: 'An gina don dorewa da inganci',
+          p1Title: 'Bayyananne nan take',
+          p1Desc: 'Tsari mai tsabta ba tare da saituna masu yawa ba — buɗe ka fara aiki kai tsaye.',
+          p2Title: 'Iko a na’ura & tsaro',
+          p2Desc: 'Aiki ba tare da intanet ba: fayilolinka da sirrinka suna zama a na’urarka kawai.',
+          p3Title: 'Tallafi kai tsaye & sabuntawa',
+          p3Desc: 'Kana buƙatar manhaja ta musamman don aikinka? Tuntuɓi mai ginin kai tsaye ta WhatsApp ko GitHub.',
           contactKicker: 'NOVA KING TECH · ALFRED JOHNNY',
-          contactTitle: 'Kana da ra’ayin kayan aiki don aikinka?',
-          contactDesc: 'Mai ƙirƙirar manhajoji a Niamey (Nijar). NOVA KING TECH yana fitar da manhajoji masu sauƙi don amfanin yau da kullum.',
+          contactTitle: 'Kana da shirin manhaja don kasuwancinka?',
+          contactDesc: 'Cibiyar haɓaka manhajoji a Niamey (Nijar). NOVA KING TECH yana gina manhajoji na yanar gizo, waya da kwamfuta masu inganci.',
           waBtn: 'WhatsApp · +227 84 09 38 14',
           issueBtn: 'Ba da rahoton matsala / shawara',
-          footSub: 'Manhajoji masu sauƙi don sauƙaƙe aiki',
+          footSub: 'Manhajoji masu sauƙi kuma masu inganci',
           footFeedback: 'Ra’ayoyi',
           modalTitle: 'Ana shirya saukewa',
           dlNow: 'Sauke yanzu',
@@ -1113,13 +1114,13 @@
           introReady: 'TSARI A SHIRYE',
           soundOn: '🔊 Sauti ON',
           soundOff: '🔇 Sauti OFF',
-          soundHint: 'Taɓa allo don kunna sautin daidaitawa',
-          soundActive: 'Sautin yana kunne',
+          soundHint: 'Danna ko ina don kunna sautin sinima',
+          soundActive: 'Sautin sinima yana aiki',
           annBadge: 'SANARWA',
           annCtaDefault: 'Duba',
           annFallback: '',
           waitMsg: function (s) { return 'Saukewa za ta fara cikin daƙiƙa ' + s + '...'; },
-          readyMsg: 'Saukewa ta fara! Danna maɓallin ƙasa idan bai fara ba.',
+          readyMsg: 'Saukewa ta fara. Yi amfani da maɓallin ƙasa idan ya zama dole.',
         },
       };
 
@@ -1303,7 +1304,7 @@
       var yearEl = document.getElementById('foot-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      // Tech-Geek Welcome Boot Animation (~4.4s) + Synchronized Web Audio Synthesizer
+      // Cinematic Tech-Geek Boot Intro (~7.4s) + Studio Web Audio Synthesizer (Reverb + Warm Pad + Glass Pings)
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var introEl = document.getElementById('kt-intro');
       var matrixCanvas = document.getElementById('kt-matrix');
@@ -1318,15 +1319,53 @@
       var introTimers = [];
       var introActive = false;
       var soundEnabled = true;
+      var introSoundStarted = false;
       try {
         if (localStorage.getItem('novakingtech.sound') === '0') soundEnabled = false;
       } catch (e) {}
       var audioCtx = null;
+      var masterBus = null;
+      var reverbNode = null;
 
-      function ensureAudioCtx() {
+      function createImpulseResponse(ctx, seconds, decay) {
+        var rate = ctx.sampleRate;
+        var len = Math.floor(rate * seconds);
+        var buf = ctx.createBuffer(2, len, rate);
+        for (var ch = 0; ch < 2; ch++) {
+          var data = buf.getChannelData(ch);
+          for (var i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+          }
+        }
+        return buf;
+      }
+
+      function ensureAudioGraph() {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
-        if (!audioCtx) audioCtx = new AC();
+        if (!audioCtx) {
+          audioCtx = new AC();
+          var comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.knee.value = 18;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.01;
+          comp.release.value = 0.25;
+
+          var masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.85;
+          comp.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          masterBus = comp;
+
+          // Lush 2.4s synthetic stereo convolution reverb
+          reverbNode = audioCtx.createConvolver();
+          reverbNode.buffer = createImpulseResponse(audioCtx, 2.4, 2.6);
+          var wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.38;
+          reverbNode.connect(wetGain);
+          wetGain.connect(masterBus);
+        }
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(function () {});
         }
@@ -1342,50 +1381,98 @@
         if (soundHint) {
           soundHint.textContent = !soundEnabled
             ? ''
-            : (needsClick ? (dict.soundHint || 'Touchez l’écran pour activer l’audio synchro') : (dict.soundActive || 'Audio synchro actif'));
+            : (needsClick ? (dict.soundHint || 'Cliquez pour activer l’audio cinématique synchronisé') : (dict.soundActive || 'Audio cinématique actif'));
         }
       }
 
-      function playTone(freq, startDelay, dur, type, gainPeak, endFreq) {
+      // Smooth filtered synth voice routed into both dry bus and stereo reverb
+      function playPadNote(freq, t0, dur, gainPeak, filterStart, filterEnd, detuneCents) {
         if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        try {
-          var t0 = audioCtx.currentTime + startDelay;
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = type || 'sine';
-          osc.frequency.setValueAtTime(freq, t0);
-          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
-          gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(gainPeak || 0.06, t0 + Math.min(0.03, dur * 0.25));
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(t0);
-          osc.stop(t0 + dur + 0.04);
-        } catch (e) {}
+        var oscA = audioCtx.createOscillator();
+        var oscB = audioCtx.createOscillator();
+        oscA.type = 'triangle';
+        oscB.type = 'sine';
+        oscA.frequency.setValueAtTime(freq, t0);
+        oscB.frequency.setValueAtTime(freq, t0);
+        if (detuneCents) oscA.detune.setValueAtTime(detuneCents, t0);
+
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.value = 2.2;
+        filter.frequency.setValueAtTime(filterStart || 220, t0);
+        filter.frequency.exponentialRampToValueAtTime(filterEnd || 1100, t0 + dur * 0.65);
+
+        var env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(gainPeak, t0 + Math.min(0.45, dur * 0.25));
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        oscA.connect(filter);
+        oscB.connect(filter);
+        filter.connect(env);
+        env.connect(masterBus);
+        env.connect(reverbNode);
+        oscA.start(t0); oscB.start(t0);
+        oscA.stop(t0 + dur + 0.08); oscB.stop(t0 + dur + 0.08);
       }
 
-      function playPowerSweep() {
-        // Futuristic OS power-up sweep (rising sub + airy fifth)
-        playTone(72, 0, 0.9, 'sawtooth', 0.025, 220);
-        playTone(144, 0.05, 0.85, 'sine', 0.04, 440);
+      function playGlassPing(freq, delaySec, gainPeak) {
+        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        var t0 = audioCtx.currentTime + (delaySec || 0);
+        var osc = audioCtx.createOscillator();
+        var over = audioCtx.createOscillator();
+        osc.type = 'sine';
+        over.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        over.frequency.setValueAtTime(freq * 2, t0);
+
+        var g = audioCtx.createGain();
+        var go = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainPeak || 0.045, t0 + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+        go.gain.setValueAtTime(0.0001, t0);
+        go.gain.linearRampToValueAtTime((gainPeak || 0.045) * 0.28, t0 + 0.012);
+        go.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+
+        osc.connect(g);
+        over.connect(go);
+        g.connect(masterBus);
+        g.connect(reverbNode);
+        go.connect(reverbNode);
+        osc.start(t0); over.start(t0);
+        osc.stop(t0 + 0.7); over.stop(t0 + 0.4);
       }
 
-      function playTermBeep(pitch) {
-        playTone(pitch || 880, 0, 0.08, 'triangle', 0.045, (pitch || 880) * 1.18);
-      }
+      function playCinematicBootScore() {
+        if (!soundEnabled) return;
+        var ctx = ensureAudioGraph();
+        if (!ctx || ctx.state !== 'running') return;
+        if (introSoundStarted) return;
+        introSoundStarted = true;
+        var now = ctx.currentTime;
 
-      function playDecodeTick(step) {
-        playTone(520 + (step % 7) * 95, 0, 0.04, 'square', 0.015);
-      }
+        // 1) Deep warm sub-bass swell + filtered analog power-up (0.0s -> 3.6s)
+        playPadNote(65.41, now + 0.02, 3.6, 0.14, 110, 420, 0);   // C2 sub
+        playPadNote(130.81, now + 0.12, 3.4, 0.08, 180, 760, -5); // C3
+        playPadNote(196.00, now + 0.25, 3.3, 0.06, 200, 980, 6);  // G3 fifth
 
-      function playReadyChord() {
-        // Clean harmonic sci-fi wake chord (Dmaj9 shimmer)
-        playTone(293.66, 0.00, 1.15, 'sine', 0.055);
-        playTone(440.00, 0.06, 1.10, 'triangle', 0.038);
-        playTone(554.37, 0.12, 1.05, 'sine', 0.042);
-        playTone(659.25, 0.18, 1.10, 'sine', 0.036);
-        playTone(880.00, 0.24, 1.25, 'sine', 0.028);
+        // 2) Rising shimmering harmonic lift (3.0s -> 5.6s)
+        playPadNote(146.83, now + 2.9, 2.7, 0.075, 220, 1400, -4); // D3
+        playPadNote(220.00, now + 3.2, 2.4, 0.055, 280, 1800, 5);  // A3
+
+        // 3) Lush studio startup chord resolve (5.7s -> 8.2s) — Dmaj9 cinematic glow
+        playPadNote(73.42, now + 5.7, 2.5, 0.14, 120, 520, 0);    // D2 deep anchor
+        playPadNote(146.83, now + 5.7, 2.4, 0.075, 320, 1600, -4); // D3
+        playPadNote(220.00, now + 5.75, 2.35, 0.06, 380, 1800, 4); // A3
+        playPadNote(277.18, now + 5.8, 2.3, 0.05, 420, 2100, -3);  // C#4
+        playPadNote(329.63, now + 5.86, 2.25, 0.05, 480, 2400, 5); // E4
+        playPadNote(369.99, now + 5.92, 2.2, 0.045, 520, 2600, 0); // F#4
+
+        // Crystalline bell halo at 100%
+        playGlassPing(587.33, 5.85, 0.042);  // D5
+        playGlassPing(880.00, 6.02, 0.032);  // A5
+        playGlassPing(1108.73, 6.2, 0.024);  // C#6
       }
 
       function stopIntroTimers() {
@@ -1438,6 +1525,7 @@
         if (reducedMotion || !introEl) return;
         stopIntroTimers();
         introActive = true;
+        introSoundStarted = false;
         introEl.classList.remove('done');
         while (termEl.firstChild) termEl.removeChild(termEl.firstChild);
         fillEl.style.width = '0%';
@@ -1445,11 +1533,11 @@
         statusEl.textContent = 'BOOT // ' + new Date().getFullYear();
 
         if (soundEnabled) {
-          ensureAudioCtx();
+          ensureAudioGraph();
           var running = Boolean(audioCtx && audioCtx.state === 'running');
           updateSoundBtn(!running);
           if (running || fromUserGesture) {
-            playPowerSweep();
+            playCinematicBootScore();
           }
         } else {
           updateSoundBtn(false);
@@ -1457,7 +1545,7 @@
 
         runMatrixRain();
 
-        // Hacker glyph decode: N0VA K1NG T3CH -> NOVA KING TECH
+        // Hacker glyph decode paced across ~3.6s
         var targetTitle = 'NOVA KING TECH';
         var glyphs = '01X#NVKTG/_*';
         var frame = 0;
@@ -1466,24 +1554,24 @@
           var out = '';
           for (var i = 0; i < targetTitle.length; i++) {
             if (targetTitle[i] === ' ') out += ' ';
-            else if (i < Math.floor(frame / 2.6)) out += targetTitle[i];
+            else if (i < Math.floor(frame / 3.4)) out += targetTitle[i];
             else out += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
           }
           decodeEl.textContent = out;
-          if (frame % 3 === 0) playDecodeTick(frame);
-          if (frame > targetTitle.length * 2.9) {
+          if (frame > targetTitle.length * 3.8) {
             decodeEl.textContent = targetTitle;
             clearInterval(decodeIv);
           }
-        }, 58);
+        }, 72);
         introTimers.push(decodeIv);
 
-        // Terminal boot log lines with synchronized telemetry beeps
+        // Terminal boot log lines paced cleanly over ~6s with soft glassy pings
         var lines = [
-          { t: 260, txt: '> INIT NOVA_KING_TECH.OS // NIAMEY_NE', ok: false, f: 660 },
-          { t: 1050, txt: '> MOUNT: RACCOURCIS · FILEGUARD · NAVIO', ok: false, f: 784 },
-          { t: 1950, txt: '> CORE: OFFLINE-FIRST · FAST & LIGHT [OK]', ok: true, f: 988 },
-          { t: 2950, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true, f: 1175 },
+          { t: 500, txt: '> INIT NOVA_KING_TECH.OS // NIAMEY_NE', ok: false, f: 523.25 },
+          { t: 1750, txt: '> VERIFY: FILEGUARD · RACCOURCIS · NAVIO', ok: false, f: 659.25 },
+          { t: 3150, txt: '> ENGINE: OFFLINE-FIRST · LOCAL INTEGRITY [OK]', ok: true, f: 783.99 },
+          { t: 4550, txt: '> RELEASE: ' + new Date().getFullYear() + ' EDITION · ONLINE', ok: false, f: 880.00 },
+          { t: 5750, txt: '> ' + ((I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT') + ' [200]', ok: true, f: 1174.66 },
         ];
         lines.forEach(function (ln) {
           introTimers.push(setTimeout(function () {
@@ -1491,23 +1579,23 @@
             d.className = 'kt-term-line' + (ln.ok ? ' ok' : '');
             d.textContent = ln.txt;
             termEl.appendChild(d);
-            playTermBeep(ln.f);
+            playGlassPing(ln.f, 0, 0.036);
           }, ln.t));
         });
 
-        // Smooth progress bar over ~3.8s + 0.65s chord hold = ~4.45s total
+        // Smooth progress bar over 6.4s + 1.0s chord sustain = ~7.4s total (strictly in 5-10s window!)
         var pct = 0;
         var progIv = setInterval(function () {
-          pct = Math.min(100, pct + 2);
+          pct = Math.min(100, pct + 1);
           fillEl.style.width = pct + '%';
           pctEl.textContent = pct + '%';
           if (pct >= 100) {
             clearInterval(progIv);
             statusEl.textContent = (I18N[currentLang] && I18N[currentLang].introReady) || 'SYSTÈME PRÊT';
-            playReadyChord();
-            introTimers.push(setTimeout(closeIntro, 680));
+            if (!introSoundStarted && soundEnabled) playCinematicBootScore();
+            introTimers.push(setTimeout(closeIntro, 1000));
           }
-        }, 76);
+        }, 64);
         introTimers.push(progIv);
       }
 
@@ -1517,10 +1605,11 @@
           soundEnabled = !soundEnabled;
           try { localStorage.setItem('novakingtech.sound', soundEnabled ? '1' : '0'); } catch (er) {}
           if (soundEnabled) {
-            ensureAudioCtx();
+            ensureAudioGraph();
             updateSoundBtn(false);
-            playTermBeep(880);
-            playPowerSweep();
+            introSoundStarted = false;
+            playCinematicBootScore();
+            playGlassPing(659.25, 0, 0.04);
           } else {
             updateSoundBtn(false);
           }
@@ -1530,10 +1619,10 @@
       if (introEl) {
         introEl.addEventListener('click', function (e) {
           if (e.target.closest && e.target.closest('button')) return;
-          if (soundEnabled) {
-            ensureAudioCtx();
+          if (soundEnabled && !introSoundStarted) {
+            ensureAudioGraph();
             updateSoundBtn(false);
-            playPowerSweep();
+            playCinematicBootScore();
           }
         });
       }
